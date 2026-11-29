@@ -21,8 +21,8 @@ is what the screens use.
    buttons are imperative verbs (احجز، أكّد، ارفض).
 5. **Numbers and dates** follow the user's Odoo language settings; the translation never writes
    amounts or dates into a sentence by hand.
-6. Terms marked **❓ to decide** have more than one good translation: the maintainer picks one
-   before the translation starts, and this file is updated.
+6. Where a term had more than one good translation, the maintainer chose (2026-11-29); the
+   choice is final unless this file is changed.
 
 ## Core terms
 
@@ -44,7 +44,7 @@ is what the screens use.
 | Payment plan | نظام السداد | Template; "Plans offered": أنظمة السداد المتاحة |
 | Schedule | جدول السداد | "Generate schedule": إنشاء جدول السداد |
 | Down payment | المقدم | |
-| Installment | ❓ القسط | ❓ to decide: قسط (recommended, what contracts say) or دفعة. |
+| Installment | القسط | Chosen over دفعة: what the contracts say. |
 | Maintenance deposit | وديعة الصيانة | |
 | Frequency: monthly / quarterly / semi-annual / annual | شهري / ربع سنوي / نصف سنوي / سنوي | "Every 3 months": كل 3 شهور |
 | Due date | تاريخ الاستحقاق | |
@@ -53,7 +53,7 @@ is what the screens use.
 | Grace period | فترة السماح | |
 | Late fee | غرامة التأخير | |
 | Aging | أعمار المتأخرات | Buckets: 1–30، 31–60، 61–90، أكثر من 90 يومًا |
-| At risk | ❓ متعثر | ❓ to decide: متعثر (recommended) or معرّض للخطر. Staff only. |
+| At risk | متعثر | Chosen over معرّض للخطر. Staff only. |
 | Collections | التحصيل | |
 | Invoice | الفاتورة | |
 | Customer advances | دفعات مقدمة من العملاء | Accounting setting. |
@@ -71,7 +71,7 @@ is what the screens use.
 | Reservation | الحجز | The record; "My Reservations": حجوزاتي |
 | Reservation request | طلب الحجز | "Request reservation" (button): اطلب حجز |
 | Reservation amount | جدية الحجز | Never "عربون". |
-| Hold / on hold | ❓ محجوزة مؤقتًا | ❓ to decide: محجوزة مؤقتًا (recommended) or قيد المراجعة. Unit state between the agent's confirmation and the payment. |
+| Hold / on hold | محجوزة مؤقتًا | Chosen over قيد المراجعة. Unit state between the agent's confirmation and the payment. |
 | Hold until | محجوزة حتى | "Days left": الأيام المتبقية |
 | Hold days (setting) | مدة الحجز المؤقت (بالأيام) | |
 | Waiting requests | طلبات في الانتظار | |
@@ -84,7 +84,7 @@ portal tracker.
 | Record | English | Arabic |
 |---|---|---|
 | Reservation | Requested | مطلوب |
-| | Agent Confirmed | ❓ أكّده المندوب (recommended) / مؤكّد من المندوب |
+| | Agent Confirmed | أكّده المندوب |
 | | Reserved | محجوز |
 | | Converted | تحوّل إلى عقد |
 | | Rejected | مرفوض |
@@ -92,7 +92,7 @@ portal tracker.
 | Contract | Draft | مسودة |
 | | Confirmed | مؤكَّد |
 | | Delivered | تم التسليم |
-| | Closed | ❓ مُغلق / مكتمل السداد (recommended for the portal) |
+| | Closed | مكتمل السداد |
 | | Cancelled | ملغي |
 | Unit | Available | متاحة |
 | | On Hold | محجوزة مؤقتًا |
@@ -126,7 +126,7 @@ Portal tracker extras: "in progress": جارٍ · "What happens next": الخط�
 
 | English | Arabic | Notes |
 |---|---|---|
-| Sales agent | ❓ مندوب المبيعات | ❓ to decide: مندوب المبيعات (spec) or مستشار المبيعات (what many developers print on cards). "Your sales agent" on the portal: مندوب المبيعات الخاص بك |
+| Sales agent | مندوب المبيعات | Chosen over مستشار المبيعات. "Your sales agent" on the portal: مندوب المبيعات الخاص بك |
 | Sales manager | مدير المبيعات | |
 | Collections officer | مسؤول التحصيل | |
 | Accountant | المحاسب | |
@@ -155,7 +155,7 @@ Portal tracker extras: "in progress": جارٍ · "What happens next": الخط�
 | Deposit (a cheque) | إيداع |
 | Customer Portal (form tab) | بوابة العملاء |
 | Photos (the first is the cover) | الصور (الأولى هي صورة الغلاف) |
-| Floor plan | ❓ المسقط الأفقي (recommended) / الرسم الهندسي |
+| Floor plan | الرسم الهندسي |
 | Description (portal) | الوصف (للبوابة) |
 | Plans Offered | أنظمة السداد المتاحة |
 
