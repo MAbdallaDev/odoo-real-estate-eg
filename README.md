@@ -185,7 +185,8 @@ Before the first contract is confirmed:
 | Command | What it does |
 |---|---|
 | `make run` | Odoo on database `re_dev`, port 8019 (`ARGS="..."` passes extra options) |
-| `make demo` | Fresh `re_demo` database with the demo data; fails on any warning in the log |
+| `make demo` | Fresh `re_demo` database with the demo data of both addons; fails on any warning in the log |
+| `make demo-ci` | The same demo install inside Docker, exactly as CI checks it |
 | `make test` | Fresh `re_test` database, installs the module, runs its tests, checks the log |
 | `make coverage` | The same tests under `coverage.py`, then the coverage report |
 | `make test-ci` | The same test run inside Docker, exactly as CI runs it |
