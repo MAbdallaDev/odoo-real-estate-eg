@@ -48,8 +48,30 @@ class RealEstateContract(models.Model):
 
     # BR-56: the collections flag (BR-31) is internal.
     at_risk = fields.Boolean(groups="base.group_user")
+    # BR-56 (v1.1 fix): collections and cancellation figures are internal too.
+    late_fee_accrued = fields.Monetary(groups="base.group_user")
+    late_fee_unbilled = fields.Monetary(groups="base.group_user")
+    cancel_reason = fields.Text(groups="base.group_user")
+    retention_amount = fields.Monetary(groups="base.group_user")
+    refundable_amount = fields.Monetary(groups="base.group_user")
 
     def _mail_get_operation_for_mail_message_operation(self, message_operation):
         return _post_needs_write_for_customers(
             self, message_operation
         ) or super()._mail_get_operation_for_mail_message_operation(message_operation)
+
+
+class RealEstateInstallment(models.Model):
+    """BR-56 (v1.1 fix): the collections figures of a schedule line are for
+    staff; customers read the amounts, the due date, the state and whether
+    the line is overdue."""
+
+    _inherit = "real.estate.installment"
+
+    days_past_due = fields.Integer(groups="base.group_user")
+    aging_bucket = fields.Selection(groups="base.group_user")
+    late_fee_accrued = fields.Float(groups="base.group_user")
+    late_fee_billed = fields.Float(groups="base.group_user")
+    late_fee_unbilled = fields.Float(groups="base.group_user")
+    late_fee_display = fields.Monetary(groups="base.group_user")
+    late_fee_final = fields.Boolean(groups="base.group_user")

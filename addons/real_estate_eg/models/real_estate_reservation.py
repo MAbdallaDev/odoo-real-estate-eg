@@ -490,6 +490,34 @@ class RealEstateReservation(models.Model):
         expired._close_todo()
         return expired
 
+    @api.model
+    def _reject_waiting_requests(self, contracts):
+        """BR-49 (v1.1 fix): requests may wait on a held unit, in case the
+        hold ends. Once the unit has a contract, it is sold and they can never
+        be held: they are rejected, with a note saying why, and the agent's
+        to-do is closed. With no reservation this does nothing (v1)."""
+        contracts = contracts.filtered(lambda c: c.unit_id and c.state != "cancelled")
+        if not contracts:
+            return self.browse()
+        waiting = self.sudo().search(
+            [("unit_id", "in", contracts.unit_id.ids), ("state", "=", "requested")]
+        )
+        contract_by_unit = {contract.unit_id: contract for contract in contracts}
+        for reservation in waiting:
+            contract = contract_by_unit[reservation.unit_id]
+            reservation.message_post(
+                body=self.env._(
+                    "Rejected automatically: unit %(unit)s now has contract "
+                    "%(contract)s.",
+                    unit=reservation.unit_id.code,
+                    contract=contract.name,
+                ),
+                subtype_xmlid="mail.mt_note",
+            )
+        waiting.write({"state": "rejected"})
+        waiting._close_todo()
+        return waiting
+
     def _close_todo(self):
         """BR-51: the agent's to-do is done once the request is answered."""
         self.sudo().activity_feedback(["mail.mail_activity_data_todo"])

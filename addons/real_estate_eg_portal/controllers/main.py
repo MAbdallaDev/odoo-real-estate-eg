@@ -259,11 +259,15 @@ class PortalApi(http.Controller):
             "id": reservation.id,
             "reference": reservation.name,
             "state": reservation.state,
-            "unit": self._ref(reservation.unit_id, "code"),
+            # The unit's id and code only, read as superuser: once the
+            # request is closed and the unit held or sold for someone else,
+            # the unit rule hides it, but the customer's own reservation
+            # still names it. The unit itself stays hidden everywhere else.
+            "unit": self._ref(reservation.unit_id.sudo(), "code"),
             "project": self._ref(reservation.project_id),
             "amount": reservation.amount,
             "currency": reservation.currency_id.name,
-            "hold_until": reservation.date_expiry,
+            "hold_until": reservation.date_expiry or None,
             "contract_id": reservation.contract_id.id or None,
             "requested_on": reservation.create_date,
         }

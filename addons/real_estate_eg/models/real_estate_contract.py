@@ -292,7 +292,10 @@ class RealEstateContract(models.Model):
                     "real.estate.contract",
                     sequence_date=vals.get("date") or fields.Date.context_today(self),
                 ) or self.env._("New")
-        return super().create(vals_list)
+        contracts = super().create(vals_list)
+        # BR-49 (v1.1): the unit is sold; requests still waiting on it close.
+        self.env["real.estate.reservation"]._reject_waiting_requests(contracts)
+        return contracts
 
     def write(self, vals):
         not_draft = self.filtered(lambda c: c.state != "draft")
@@ -331,12 +334,24 @@ class RealEstateContract(models.Model):
         if vals.get("unit_id"):
             self._check_unit_not_held([vals["unit_id"]])
         # BR-54 (v1.1): only the reservation writes the link (as superuser).
-        if "reservation_id" in vals and not self.env.su:
+        # Writing the same value (e.g. an import file with the column) is
+        # not a change.
+        if (
+            "reservation_id" in vals
+            and not self.env.su
+            and any(
+                c.reservation_id.id != (vals["reservation_id"] or False) for c in self
+            )
+        ):
             raise AccessError(
                 self.env._("The reservation link is set by the reservation only.")
             )
         self._drop_stale_schedule(vals)
-        return super().write(vals)
+        res = super().write(vals)
+        if vals.get("unit_id"):
+            # BR-49 (v1.1): the draft moved to another unit, now sold.
+            self.env["real.estate.reservation"]._reject_waiting_requests(self)
+        return res
 
     def _drop_stale_schedule(self, vals):
         """A new unit (so a new price) or a new contract date makes a draft's

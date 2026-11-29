@@ -205,6 +205,22 @@ export class UnitDetail extends Component {
     return html ? markup(html) : "";
   }
 
+  /** BR-50: the unit's state as the customer sees it. */
+  get unitState() {
+    const states = {
+      available: [_t("Available"), "text-bg-success"],
+      on_hold: [_t("On hold"), "text-bg-warning"],
+      reserved: [_t("Reserved"), "text-bg-info"],
+      sold: [_t("Sold"), "text-bg-secondary"],
+      delivered: [_t("Delivered"), "text-bg-secondary"],
+    };
+    const [label, badge] = states[this.state.unit.state] || [
+      this.state.unit.state,
+      "text-bg-light",
+    ];
+    return {label, badge};
+  }
+
   get currentPlan() {
     return this.state.unit.plans[this.state.plan];
   }
