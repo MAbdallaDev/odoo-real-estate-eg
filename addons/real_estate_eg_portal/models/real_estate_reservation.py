@@ -61,12 +61,14 @@ class RealEstateReservation(models.Model):
     closed_on = fields.Datetime(readonly=True, copy=False)
 
     def write(self, vals):
-        res = super().write(vals)
         field = RESERVATION_STEP_FIELDS.get(vals.get("state"))
-        if field:
+        # Only the records whose state really changes get the date.
+        moving = self.filtered(lambda r: r.state != vals["state"]) if field else None
+        res = super().write(vals)
+        if moving:
             # As superuser: these are system fields, and a state change is
             # already written as superuser by the reservation's buttons.
-            self.sudo().write({field: fields.Datetime.now()})
+            moving.sudo().write({field: fields.Datetime.now()})
         return res
 
     def _mail_get_operation_for_mail_message_operation(self, message_operation):
@@ -92,9 +94,14 @@ class RealEstateContract(models.Model):
     closed_on = fields.Date(readonly=True, copy=False)
 
     def write(self, vals):
+        ending = (
+            self.filtered(lambda c: c.state != vals["state"])
+            if vals.get("state") in CONTRACT_END_STATES
+            else None
+        )
         res = super().write(vals)
-        if vals.get("state") in CONTRACT_END_STATES:
-            self.sudo().write({"closed_on": fields.Date.context_today(self)})
+        if ending:
+            ending.sudo().write({"closed_on": fields.Date.context_today(self)})
         return res
 
     def _mail_get_operation_for_mail_message_operation(self, message_operation):

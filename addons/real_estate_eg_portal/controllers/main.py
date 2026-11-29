@@ -262,8 +262,8 @@ class PortalApi(http.Controller):
             # The unit's id and code only, read as superuser: once the
             # request is closed and the unit held or sold for someone else,
             # the unit rule hides it, but the customer's own reservation
-            # still names it. The unit itself stays hidden everywhere else:
-            # nothing after this in the request reads it as the customer.
+            # still names it. The unit itself stays hidden: its details are
+            # read as the customer (see _visible_unit).
             "unit": self._ref(reservation.unit_id.sudo(), "code"),
             "project": self._ref(reservation.project_id),
             "amount": reservation.amount,
@@ -275,9 +275,10 @@ class PortalApi(http.Controller):
 
     @staticmethod
     def _mask(number):
-        """BR-64: an identity number with at least half of it, and at least
-        four characters, hidden: 29901•••••••17. A number of four characters
-        or fewer is hidden whole."""
+        """BR-65: an identity number with its middle hidden, showing at most
+        its first characters and its last two: 29901•••••••17 for a national
+        ID (about half hidden). A number of four characters or fewer is
+        hidden whole."""
         if not number:
             return None
         size = len(number)

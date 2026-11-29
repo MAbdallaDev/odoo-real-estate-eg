@@ -141,6 +141,10 @@ class TestWorkflowPages(HttpCase):
         self.assertTrue(self.request_a.closed_on)
         steps = self._get(f"reservations/{self.request_a.id}")["steps"]
         self.assertTrue(all(steps.values()), steps)
+        # Writing the same state again does not move the date.
+        closed_on = self.request_a.closed_on
+        self.request_a.sudo().write({"state": "rejected"})
+        self.assertEqual(self.request_a.closed_on, closed_on)
 
     def test_ac_18_closed_request_on_a_unit_taken_by_another(self):
         """The rejected request still lists its unit's code, but not the
@@ -186,9 +190,10 @@ class TestWorkflowPages(HttpCase):
         data = self._get(f"contracts/{self.contract.id}")
         self.assertEqual(data["steps"]["confirmed"], "2026-01-12")
         self.contract.sudo().write({"state": "cancelled"})
-        self.assertEqual(self.contract.closed_on, fields.Date.today())
+        today = fields.Date.context_today(self.contract)
+        self.assertEqual(self.contract.closed_on, today)
         data = self._get(f"contracts/{self.contract.id}")
-        self.assertEqual(data["steps"]["closed"], str(fields.Date.today()))
+        self.assertEqual(data["steps"]["closed"], str(today))
         self.assertIsNone(data["next_installment"])
 
     # ------------------------------------------------------------------

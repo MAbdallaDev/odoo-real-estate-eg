@@ -420,7 +420,7 @@ def openapi_spec():
                                 "identity": {
                                     "type": "string",
                                     "nullable": True,
-                                    "description": "Masked: 2990115••••••17.",
+                                    "description": "Masked: 29901•••••••17.",
                                 },
                                 "unit_details": {
                                     "allOf": [_ref("Unit")],

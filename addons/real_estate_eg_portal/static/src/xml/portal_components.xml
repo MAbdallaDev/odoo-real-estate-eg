@@ -641,7 +641,7 @@
         t-as="step"
         t-key="step.key"
         t-attf-class="o_re_step o_re_step_{{ step.status }}"
-        t-att-aria-current="step.status === 'now' ? 'step' : null"
+        t-att-aria-current="step.status === 'now' ? 'step' : false"
       >
                 <span class="o_re_step_dot" aria-hidden="true" />
                 <span class="o_re_step_label" t-esc="step.label" />
@@ -678,9 +678,8 @@
                         <t t-if="reservation.state === 'requested'">
                             <strong>Waiting for your sales agent</strong>
                             <div class="small">
-                                <t
-                  t-esc="reservation.agent or 'Your sales agent'"
-                /> will call
+                                <t t-if="reservation.agent" t-esc="reservation.agent" />
+                                <t t-else="">Your sales agent</t> will call
                                 you to agree the terms. Other customers may also have asked for
                                 this unit: the first one the agent confirms holds it.
                             </div>
