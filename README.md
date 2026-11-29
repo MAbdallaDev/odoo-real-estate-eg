@@ -118,10 +118,12 @@ With `real_estate_eg_portal` (v1.1), two customers have a portal account; open
 | Login | Customer | Try |
 |---|---|---|
 | `mona` | Mona Fictional Ragab | Available Units (photos, a unit page with plans and a floor plan: HNC-B08-1202), send a request; My Reservations: one waiting, one confirmed by the agent (on hold), one rejected; My Contracts: a contract paid on time |
-| `youssef` | Youssef Fictional Kamel | My Reservations: reserved, expired, converted into a draft contract; My Contracts: a contract at risk with overdue lines |
+| `youssef` | Youssef Fictional Kamel | My Reservations: reserved, expired, converted into a draft contract; My Contracts: that draft, and a confirmed contract with overdue lines |
 
-To call the API as a customer, turn on *Customer Account: API keys* in the settings, log in as
-`mona`, create a key on **My Account → Connection & Security**, then
+To call the API as a customer: as an administrator, in developer mode, tick
+**Settings → General Settings → API Keys → Customers can generate API Keys**; log in as
+`mona`, open `http://localhost:8019/my/security?debug=1`, click **New API Key** and confirm
+with the password `demo`; then
 `curl -H "Authorization: Bearer <key>" http://localhost:8019/api/v1/units`.
 
 ## Requirements

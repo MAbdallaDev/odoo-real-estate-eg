@@ -50,18 +50,24 @@ def load(env):
             }
         )
 
-    # Youssef: a hold that ended (BR-53). Made first, so the expiry job
-    # below expires only this one.
+    today = fields.Date.context_today(Reservation)
+    # The demo holds last a month, not the company's 3 days (BR-53), so a demo
+    # database kept for a few days still shows them held.
+    month_hold = {"date_expiry": today + timedelta(days=30)}
+
+    # Youssef: a hold that ended yesterday (BR-53), expired by the nightly
+    # job's own method. Made first, so the job expires only this one.
     expired = request(youssef, "cbp_a03_0701")
     expired.with_user(salma).action_agent_confirm()
-    Reservation._cron_expire(
-        fields.Date.context_today(Reservation) + timedelta(days=30)
-    )
+    expired.write({"date_expiry": today - timedelta(days=1)})
+    Reservation._cron_expire(today)
 
     # Mona: a request waiting for the agent's call.
     request(mona, "hnc_b08_1202", "Prefers a call after 5 pm.")
     # Mona: a request the agent confirmed; the unit is on hold for her.
-    request(mona, "pss_b06_0001").with_user(karim).action_agent_confirm()
+    on_hold = request(mona, "pss_b06_0001")
+    on_hold.with_user(karim).action_agent_confirm()
+    on_hold.write(month_hold)
 
     # Mona and Youssef ask for the same chalet; the agent confirms
     # Youssef and rejects Mona; Youssef pays the reservation amount.
@@ -71,7 +77,7 @@ def load(env):
     lost.with_user(karim).action_reject()
     # BR-52: the payment of the reservation amount is not part of the
     # demo's accounting, so the reserved state is written directly.
-    won.write({"state": "reserved"})
+    won.write({"state": "reserved", **month_hold})
 
     # Youssef: a reservation turned into a draft contract (BR-54).
     converted = request(youssef, "pss_b05_0002")
