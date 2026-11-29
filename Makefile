@@ -18,10 +18,11 @@ DEMO_LOG := odoo-demo.log
 ARGS     ?=
 CI_COMPOSE := docker compose -f docker/docker-compose.ci.yml
 CI_LOG   := odoo-ci.log
+CI_DEMO_LOG := odoo-ci-demo.log
 # Postgres role from odoo.conf, so dropdb connects as the same user as Odoo
 DB_USER   = $(shell sed -n 's/^db_user *= *//p' odoo.conf)
 
-.PHONY: help setup run test test-ci demo coverage shell lint release-apps
+.PHONY: help setup run test test-ci demo demo-ci coverage shell lint release-apps
 
 help: ## List targets
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  make %-12s %s\n", $$1, $$2}'
@@ -43,10 +44,10 @@ test: ## Fresh $(TEST_DB), install the module, run its tests, check the log
 	grep -E 'odoo\.tests\.result|post-tests in' $(TEST_LOG) | tail -n 2 || true; \
 	scripts/check_odoo_log.sh $(TEST_LOG) && exit $$status
 
-demo: ## Fresh $(DEMO_DB) with demo data (Nile Heights), then check the install log
+demo: ## Fresh $(DEMO_DB) with demo data (Nile Heights + portal customers), then check the log
 	dropdb -U $(DB_USER) --if-exists --force $(DEMO_DB)
-	@echo "Installing $(MODULE) with demo data in a fresh $(DEMO_DB) (full log: $(DEMO_LOG)) ..."
-	@status=0; $(ODOO) -d $(DEMO_DB) -i $(MODULE) --with-demo --stop-after-init $(ARGS) > $(DEMO_LOG) 2>&1 || status=$$?; \
+	@echo "Installing $(MODULES) with demo data in a fresh $(DEMO_DB) (full log: $(DEMO_LOG)) ..."
+	@status=0; $(ODOO) -d $(DEMO_DB) -i $(MODULES) --with-demo --stop-after-init $(ARGS) > $(DEMO_LOG) 2>&1 || status=$$?; \
 	scripts/check_odoo_log.sh $(DEMO_LOG) --no-tests && exit $$status
 
 coverage: ## Same as make test, measured by coverage.py (.coveragerc); prints the module's coverage
@@ -62,6 +63,14 @@ test-ci: ## Same test run as GitHub CI: Postgres + official Odoo 19 image in Doc
 	$(CI_COMPOSE) down -v --remove-orphans > /dev/null 2>&1 || true; \
 	grep -E 'odoo\.tests\.result|post-tests in' $(CI_LOG) | tail -n 2 || true; \
 	scripts/check_odoo_log.sh $(CI_LOG) && exit $$status
+
+demo-ci: ## Same as make demo, in the CI Docker image: both addons with demo data, clean log
+	@echo "Installing with demo data in Docker (full log: $(CI_DEMO_LOG)) ..."
+	@status=0; $(CI_COMPOSE) run --build --rm odoo odoo --database=re_demo \
+		--init=$(MODULES) --with-demo --stop-after-init --http-interface=127.0.0.1 \
+		> $(CI_DEMO_LOG) 2>&1 || status=$$?; \
+	$(CI_COMPOSE) down -v --remove-orphans > /dev/null 2>&1 || true; \
+	scripts/check_odoo_log.sh $(CI_DEMO_LOG) --no-tests && exit $$status
 
 # "shell" is an odoo-bin subcommand: it must come before -c, so $(ODOO) is not used here.
 shell: ## Odoo Python shell on database $(DB)

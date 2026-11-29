@@ -41,3 +41,17 @@ jobs:
         with:
           name: odoo-ci-log
           path: odoo-ci.log
+
+  # v1.1: both addons installed with their demo data (Nile Heights and the
+  # portal customers), as `make demo` does; the install log must be clean.
+  demo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: make demo-ci
+      - name: Keep the full Odoo log
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: odoo-ci-demo-log
+          path: odoo-ci-demo.log
