@@ -213,8 +213,7 @@
                 <strong>Request <t t-esc="props.reservation.reference" /> sent.</strong>
                 <div>
                     The sales agent of <t t-esc="props.reservation.project.name" /> will
-                    call you to agree the terms. The unit is held for you once you pay
-                    the reservation amount.
+                    call you to agree the terms. When the agent confirms, the unit is held for you for a few days while you pay the reservation amount.
                 </div>
                 <a
           class="btn btn-sm btn-success mt-2"
@@ -247,9 +246,9 @@
             /></h3>
                 </div>
                 <span
-          t-if="unit.state === 'available'"
-          class="badge text-bg-success fs-6"
-        >Available</span>
+          t-attf-class="badge fs-6 {{ unitState.badge }}"
+          t-esc="unitState.label"
+        />
             </div>
             <div class="row g-4">
                 <div class="col-lg-8">
@@ -488,8 +487,7 @@
                                 </button>
                                 <p class="small text-muted mt-2 mb-0">
                                     A request, not a booking: the project's sales agent
-                                    calls you. The unit is held for you once you pay the
-                                    reservation amount.
+                                    calls you. When the agent confirms, the unit is held for you for a few days while you pay the reservation amount.
                                 </p>
                             </t>
                         </div>
@@ -536,8 +534,7 @@
                         </div>
                         <p class="small text-muted">
                             This is a request, not a booking. The project's sales agent
-                            calls you to agree the terms; the unit is held for you once
-                            you pay the reservation amount.
+                            calls you to agree the terms. When the agent confirms, the unit is held for you for a few days while you pay the reservation amount.
                         </p>
                         <div
               t-if="state.error"

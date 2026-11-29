@@ -21,12 +21,19 @@ export function formatMoney(amount, currency) {
   return currency ? `${currency} ${number}` : number;
 }
 
-/** A date or datetime from the API ("2026-11-28" or "2026-11-28 10:00:00"). */
+/**
+ * A date or datetime from the API ("2026-11-28" or "2026-11-28 22:30:00").
+ * Odoo sends datetimes in UTC: they are shown on the customer's local day.
+ */
 export function formatDate(value) {
   if (!value) {
     return "";
   }
-  const date = new Date(`${String(value).slice(0, 10)}T00:00:00`);
+  const text = String(value);
+  const date =
+    text.length > 10
+      ? new Date(`${text.slice(0, 10)}T${text.slice(11, 19)}Z`)
+      : new Date(`${text}T00:00:00`);
   return date.toLocaleDateString(locale(), {
     year: "numeric",
     month: "short",
