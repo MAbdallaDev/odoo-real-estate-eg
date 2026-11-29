@@ -15,6 +15,7 @@ sequence after the installments stories (`naming.globalSequence` in `config.yaml
 | 12 | `12-portal-api/plan.md` | Customer portal REST API (v1.1) | — | installments 11 |
 | 13 | `13-portal-owl/plan.md` | Customer screens in OWL under `/my/...` (v1.1) | — | 12 |
 | 14 | `14-unit-details/plan.md` | Unit photos, plans offered and unit page (v1.1) | — | 13 |
+| 15 | `15-workflow-pages/plan.md` | Reservation page and workflows (v1.1) | — | 14 |
 
 ## Dependency notes
 
@@ -34,3 +35,6 @@ sequence after the installments stories (`naming.globalSequence` in `config.yaml
 - **Story 14** (US-17, BR-61–BR-63): photos (`real.estate.image`), floor plan, project description
   and plans offered, all added by `real_estate_eg_portal` (`_inherit`); the API serves the images
   under the customer's rights; the unit page `/my/real-estate/units/<id>`.
+- **Story 15** (US-18, BR-64–BR-65): a page per reservation and the workflow tracker
+  (`WorkflowSteps`, `static/src/js/workflow.js`) on the reservation and contract pages; step dates
+  stamped by the portal addon (`confirmed_on`, `reserved_on`, `closed_on`).

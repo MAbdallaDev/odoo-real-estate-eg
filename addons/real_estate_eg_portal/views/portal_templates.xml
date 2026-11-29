@@ -74,6 +74,12 @@
             <li t-if="page_name == 're_reservations'" class="breadcrumb-item active">
                 My Reservations
             </li>
+            <t t-if="page_name == 're_reservation'">
+                <li class="breadcrumb-item">
+                    <a href="/my/real-estate/reservations">My Reservations</a>
+                </li>
+                <li class="breadcrumb-item active" t-out="re_reservation.name" />
+            </t>
             <li t-if="page_name == 're_contracts'" class="breadcrumb-item active">
                 My Contracts
             </li>

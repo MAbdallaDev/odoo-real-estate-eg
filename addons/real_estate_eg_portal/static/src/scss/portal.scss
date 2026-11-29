@@ -209,4 +209,161 @@
   .o_re_modal {
     overflow-y: auto;
   }
+
+  // US-18 / BR-64: the workflow tracker. The current step pulses (a ring that
+  // grows and fades around a dot that breathes), except for viewers who ask
+  // for reduced motion.
+  .o_re_steps {
+    display: grid;
+    grid-template-columns: repeat(var(--re-steps, 4), minmax(0, 1fr));
+    gap: 0.25rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  .o_re_step {
+    position: relative;
+    padding-top: 1.9rem;
+    font-size: 0.85rem;
+    text-align: center;
+    color: $gray-600;
+
+    // The line to the neighbours.
+    &::before {
+      content: "";
+      position: absolute;
+      top: 0.55rem;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: $gray-200;
+    }
+
+    &:first-child::before {
+      left: 50%;
+    }
+
+    &:last-child::before {
+      right: 50%;
+    }
+
+    small {
+      display: block;
+      color: $gray-600;
+    }
+  }
+
+  .o_re_step_dot {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    z-index: 1;
+    width: 1.3rem;
+    height: 1.3rem;
+    transform: translateX(-50%);
+    border: 3px solid $gray-400;
+    border-radius: 50%;
+    background: $white;
+  }
+
+  .o_re_step_done {
+    color: $gray-900;
+
+    &::before {
+      background: $primary;
+    }
+
+    .o_re_step_dot {
+      border-color: $primary;
+      background: $primary;
+    }
+  }
+
+  .o_re_step_now {
+    color: $primary;
+    font-weight: 600;
+
+    &::before {
+      background: linear-gradient(90deg, $primary 50%, $gray-200 50%);
+    }
+
+    .o_re_step_dot {
+      border-color: $primary;
+
+      &::before,
+      &::after {
+        content: "";
+        position: absolute;
+        border-radius: 50%;
+      }
+
+      &::before {
+        inset: 3px;
+        background: $primary;
+        animation: o_re_dot 1.4s ease-in-out infinite;
+      }
+
+      &::after {
+        inset: -3px;
+        border: 3px solid $primary;
+        animation: o_re_ring 1.6s ease-out infinite;
+      }
+    }
+
+    .o_re_step_progress {
+      color: $primary;
+      font-weight: 400;
+    }
+  }
+
+  .o_re_step_stop {
+    color: $danger;
+
+    .o_re_step_dot {
+      border-color: $danger;
+      background: $danger;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .o_re_step_now .o_re_step_dot::before,
+    .o_re_step_now .o_re_step_dot::after {
+      animation: none;
+    }
+  }
+
+  .o_re_next {
+    padding: 0.8rem 1rem;
+    border-left: 4px solid $info;
+    border-radius: 0.4rem;
+    background: rgba($info, 0.1);
+
+    strong {
+      display: block;
+      margin-bottom: 0.2rem;
+    }
+  }
+}
+
+@keyframes o_re_ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+
+  100% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+}
+
+@keyframes o_re_dot {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+
+  50% {
+    opacity: 1;
+  }
 }

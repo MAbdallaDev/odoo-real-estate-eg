@@ -1,5 +1,18 @@
 from odoo import fields, models
 
+# BR-64 (US-18): the date each step of a reservation's workflow was reached,
+# for the customer's tracker. The request date is the record's create_date.
+RESERVATION_STEP_FIELDS = {
+    "agent_confirmed": "confirmed_on",
+    "reserved": "reserved_on",
+    "converted": "closed_on",
+    "rejected": "closed_on",
+    "expired": "closed_on",
+}
+# BR-64: the contract's draft, confirmation and delivery dates exist already
+# (create_date, confirmation_date, delivery_date); only its end is stamped.
+CONTRACT_END_STATES = ("closed", "cancelled")
+
 
 def _post_needs_write_for_customers(records, message_operation):
     """BR-56: customers only read their reservations and contracts. Odoo lets
@@ -37,6 +50,27 @@ class RealEstateReservation(models.Model):
     # (employees are all in base.group_user, so staff see no change).
     note = fields.Text(groups="base.group_user")
 
+    # BR-64 (US-18): when the reservation was confirmed by the agent,
+    # reserved by the manager, and closed (converted, rejected or expired).
+    # Stamped by the system when the state changes; reservations older than
+    # this version have none, and the tracker shows the step without a date.
+    confirmed_on = fields.Datetime(
+        string="Agent Confirmed On", readonly=True, copy=False
+    )
+    reserved_on = fields.Datetime(readonly=True, copy=False)
+    closed_on = fields.Datetime(readonly=True, copy=False)
+
+    def write(self, vals):
+        field = RESERVATION_STEP_FIELDS.get(vals.get("state"))
+        # Only the records whose state really changes get the date.
+        moving = self.filtered(lambda r: r.state != vals["state"]) if field else None
+        res = super().write(vals)
+        if moving:
+            # As superuser: these are system fields, and a state change is
+            # already written as superuser by the reservation's buttons.
+            moving.sudo().write({field: fields.Datetime.now()})
+        return res
+
     def _mail_get_operation_for_mail_message_operation(self, message_operation):
         return _post_needs_write_for_customers(
             self, message_operation
@@ -54,6 +88,21 @@ class RealEstateContract(models.Model):
     cancel_reason = fields.Text(groups="base.group_user")
     retention_amount = fields.Monetary(groups="base.group_user")
     refundable_amount = fields.Monetary(groups="base.group_user")
+
+    # BR-64 (US-18): when the contract was closed or cancelled; its draft,
+    # confirmation and delivery dates exist already.
+    closed_on = fields.Date(readonly=True, copy=False)
+
+    def write(self, vals):
+        ending = (
+            self.filtered(lambda c: c.state != vals["state"])
+            if vals.get("state") in CONTRACT_END_STATES
+            else None
+        )
+        res = super().write(vals)
+        if ending:
+            ending.sudo().write({"closed_on": fields.Date.context_today(self)})
+        return res
 
     def _mail_get_operation_for_mail_message_operation(self, message_operation):
         return _post_needs_write_for_customers(

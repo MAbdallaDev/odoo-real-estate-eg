@@ -26,7 +26,11 @@ plans its project is sold with, worked out on the unit's price. Managers add the
 photos, the floor plan, the project's description and its plans on the project
 and unit forms (tab *Customer Portal*).
 
-Business rules: US-15 to US-17, BR-55 to BR-63 in ``docs/business-requirements.md``.
+Each reservation and contract has a page showing where it stands (Requested →
+Agent confirmed → Reserved → Contract; Draft → Confirmed → Delivered → Closed)
+and what happens next.
+
+Business rules: US-15 to US-18, BR-55 to BR-65 in ``docs/business-requirements.md``.
 
 License
 =======

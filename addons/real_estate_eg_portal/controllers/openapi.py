@@ -114,6 +114,8 @@ REF = {
     "properties": {"id": {"type": "integer"}, "name": {"type": "string"}},
 }
 MONEY = {"type": "number"}
+DATE_OR_NULL = {"type": "string", "format": "date", "nullable": True}
+DATETIME_OR_NULL = {"type": "string", "format": "date-time", "nullable": True}
 
 
 UNIT_PROPERTIES = {
@@ -138,7 +140,7 @@ def openapi_spec():
         "info": {
             "title": "Real Estate Installments (Egypt): Customer API",
             "version": "1.0.0",
-            "description": "US-15, US-16, US-17. For customers with a portal account. "
+            "description": "US-15 to US-18. For customers with a portal account. "
             "Authenticate with an Odoo API key: Authorization: Bearer <key>. "
             "The portal pages call the same API with the browser session "
             "instead; a POST then needs the page's CSRF token in the "
@@ -229,14 +231,14 @@ def openapi_spec():
             "/reservations/{reservation_id}": {
                 "get": {
                     "summary": "One of my reservations",
-                    **_one("Reservation", "reservation_id"),
+                    **_one("ReservationDetails", "reservation_id"),
                 }
             },
             "/contracts": {"get": {"summary": "My contracts", **_list("Contract")}},
             "/contracts/{contract_id}": {
                 "get": {
                     "summary": "One of my contracts",
-                    **_one("Contract", "contract_id"),
+                    **_one("ContractDetails", "contract_id"),
                 }
             },
             "/installments": {
@@ -327,11 +329,7 @@ def openapi_spec():
                         "id": {"type": "integer"},
                         "name": {"type": "string"},
                         "location": {"type": "string", "nullable": True},
-                        "expected_delivery_date": {
-                            "type": "string",
-                            "format": "date",
-                            "nullable": True,
-                        },
+                        "expected_delivery_date": DATE_OR_NULL,
                         "reservation_amount": MONEY,
                         "currency": {"type": "string"},
                         "description": {
@@ -377,6 +375,75 @@ def openapi_spec():
                         "total": MONEY,
                     },
                 },
+                # BR-64 / BR-65: the detail endpoints add the workflow dates.
+                "ReservationDetails": {
+                    "allOf": [
+                        _ref("Reservation"),
+                        {
+                            "type": "object",
+                            "properties": {
+                                "steps": {
+                                    "type": "object",
+                                    "properties": {
+                                        "requested": DATETIME_OR_NULL,
+                                        "agent_confirmed": DATETIME_OR_NULL,
+                                        "reserved": DATETIME_OR_NULL,
+                                        "closed": DATETIME_OR_NULL,
+                                    },
+                                },
+                                "agent": {"type": "string", "nullable": True},
+                                "nationality": {
+                                    "type": "string",
+                                    "nullable": True,
+                                    "enum": ["egyptian", "foreign"],
+                                },
+                                "identity": {
+                                    "type": "string",
+                                    "nullable": True,
+                                    "description": "Masked: 29901•••••••17.",
+                                },
+                                "unit_details": {
+                                    "allOf": [_ref("Unit")],
+                                    "nullable": True,
+                                    "description": "Null once the unit is held "
+                                    "or sold for someone else.",
+                                },
+                            },
+                        },
+                    ]
+                },
+                "ContractDetails": {
+                    "allOf": [
+                        _ref("Contract"),
+                        {
+                            "type": "object",
+                            "properties": {
+                                "steps": {
+                                    "type": "object",
+                                    "properties": {
+                                        "draft": DATETIME_OR_NULL,
+                                        "confirmed": DATE_OR_NULL,
+                                        "delivered": DATE_OR_NULL,
+                                        "closed": DATE_OR_NULL,
+                                    },
+                                },
+                                "next_installment": {
+                                    "type": "object",
+                                    "nullable": True,
+                                    "properties": {
+                                        "label": {"type": "string"},
+                                        "date_due": {
+                                            "type": "string",
+                                            "format": "date",
+                                        },
+                                        "amount": MONEY,
+                                    },
+                                },
+                                "overdue_amount": MONEY,
+                            },
+                        },
+                    ]
+                },
                 "ReservationRequest": {
                     "type": "object",
                     "required": ["unit_id"],
@@ -411,11 +478,7 @@ def openapi_spec():
                         "project": REF,
                         "amount": MONEY,
                         "currency": {"type": "string"},
-                        "hold_until": {
-                            "type": "string",
-                            "format": "date",
-                            "nullable": True,
-                        },
+                        "hold_until": DATE_OR_NULL,
                         "contract_id": {"type": "integer", "nullable": True},
                         "requested_on": {"type": "string", "format": "date-time"},
                     },
@@ -426,7 +489,7 @@ def openapi_spec():
                         "id": {"type": "integer"},
                         "reference": {"type": "string"},
                         "state": {"type": "string"},
-                        "date": {"type": "string", "format": "date", "nullable": True},
+                        "date": DATE_OR_NULL,
                         "unit": REF,
                         "project": REF,
                         "price": MONEY,
@@ -443,11 +506,7 @@ def openapi_spec():
                         "label": {"type": "string"},
                         "line_type": {"type": "string"},
                         "number": {"type": "integer"},
-                        "date_due": {
-                            "type": "string",
-                            "format": "date",
-                            "nullable": True,
-                        },
+                        "date_due": DATE_OR_NULL,
                         "amount": MONEY,
                         "amount_paid": MONEY,
                         "amount_residual": MONEY,
