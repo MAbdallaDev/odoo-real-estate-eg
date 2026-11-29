@@ -75,3 +75,11 @@ generator refuses) is left out.
 
 As in Story 13, CI has no Chrome: the tests check the API, the rights and the page's server side;
 the gallery and the tabs are checked by hand on a local Odoo.
+
+## Explain-back questions
+
+Answer in your own words in [`../learning-log.md`](../learning-log.md#story-14--unit-photos-plans-offered-and-unit-page).
+
+1. Why are the photos served by `/api/v1/images/<id>` instead of Odoo's `/web/image`?
+2. The photo rule copies the unit rule through `unit_id`. What would a customer see if photos had no rule of their own?
+3. Why does the plan preview call `compute_schedule()` instead of computing the down payment and installments in the controller?

@@ -72,3 +72,11 @@ customer of at least the amount is linked. The payment field is an accounting fi
 `_cron_expire` runs in its own `ir.cron` instead of becoming a step of the v1 nightly job, so the
 v1 job's code and order (business document §5.5) stay as they were. A hold lasts until the end of
 `date_expiry`; the job expires it the next night.
+
+## Explain-back questions
+
+Answer in your own words in [`../learning-log.md`](../learning-log.md#story-11--reservations).
+
+1. A unit may have many requested reservations but only one held. Where is "only one held" enforced, and why there rather than only in the Confirm button?
+2. A live contract always decides a unit's state, and reservations are read only when there is none. What would break in v1 if reservations were read first?
+3. Requests waiting on a unit are rejected when its contract is confirmed, not when the agent confirms another request or when a draft contract is made. Why each time?
