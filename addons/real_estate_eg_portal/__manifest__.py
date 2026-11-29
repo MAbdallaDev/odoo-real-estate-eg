@@ -2,7 +2,7 @@
     "name": "Real Estate Installments (Egypt): Customer Portal",
     "summary": "Customer portal pages and REST API: available units, reservation "
     "requests, their contracts and installments",
-    "version": "19.0.1.3.0",
+    "version": "19.0.1.3.1",
     "category": "Real Estate",
     "license": "LGPL-3",
     "author": "Mostafa Abdallah",
@@ -19,6 +19,9 @@
         # US-16: the customer's pages under /my/real-estate/.
         "views/portal_templates.xml",
     ],
+    # v1.1: portal customers, photos, plans and reservations on top of
+    # real_estate_eg's demo company (only with demo data).
+    "demo": ["demo/real_estate_portal_demo.xml"],
     "assets": {
         "web.assets_frontend": [
             "real_estate_eg_portal/static/src/scss/portal.scss",

@@ -1,4 +1,6 @@
-from odoo import fields, models
+from odoo import api, fields, models
+
+from ..demo import real_estate_portal_demo
 
 # BR-64 (US-18): the date each step of a reservation's workflow was reached,
 # for the customer's tracker. The request date is the record's create_date.
@@ -75,6 +77,12 @@ class RealEstateReservation(models.Model):
         return _post_needs_write_for_customers(
             self, message_operation
         ) or super()._mail_get_operation_for_mail_message_operation(message_operation)
+
+    @api.model
+    def _demo_load_portal(self):
+        """The portal's demo (demo/real_estate_portal_demo.xml calls it, only
+        when the module is installed with demo data)."""
+        real_estate_portal_demo.load(self.env)
 
 
 class RealEstateContract(models.Model):

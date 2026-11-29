@@ -17,8 +17,9 @@ rebuilds it. This module does it once, on top of standard Odoo accounting.
 
 > **Status: v1.0.1** — all ten stories shipped, each through a reviewed pull request, and the
 > module is listed free on the
-> [Odoo Apps store](https://apps.odoo.com/apps/modules/19.0/real_estate_eg). See the
-> [Roadmap](#roadmap) and the [changelog](CHANGELOG.md).
+> [Odoo Apps store](https://apps.odoo.com/apps/modules/19.0/real_estate_eg). **v1.1**
+> (reservations and the customer portal) is built on the `release/1.1` branch and waits for
+> its local test before release. See the [Roadmap](#roadmap) and the [changelog](CHANGELOG.md).
 
 ![A 60-second click-through of the demo data](docs/images/demo.gif)
 
@@ -50,6 +51,25 @@ and the bilingual PDF. Built from real screenshots of `make demo`, one caption p
 - **Demo data:** an invented developer, *Nile Heights Developments*, with fifteen months of
   history.
 
+## What v1.1 adds
+
+- **Reservations** (حجز) before the contract: a customer's request goes to the project's sales
+  agent, who confirms it and puts the unit on hold; the manager marks it reserved once the
+  reservation amount is paid, and the agent turns it into a draft contract. Holds expire
+  nightly; requests waiting on a unit close once its contract is confirmed.
+- **A second addon, `real_estate_eg_portal`**, for customers (Odoo portal users):
+  - a **REST API** under `/api/v1/` (Odoo API keys, JSON errors, OpenAPI at
+    `/api/v1/openapi.json`): available units, reservation requests, the customer's
+    reservations, contracts and installments;
+  - **portal pages** under `/my/real-estate/` built with OWL on the same API (the browser
+    session plus a CSRF header): units with photos and project banners, a page per unit with
+    its gallery, floor plan and the project's payment plans worked out on its price, the
+    request form, and a page per reservation and per contract showing where it stands;
+  - **staff fields** for the portal: photos, floor plan, project description and the plans
+    each project is sold with.
+- Customers see only their own records, through Odoo access rights and record rules; staff
+  notes and collections figures stay internal. `real_estate_eg` works without the portal addon.
+
 The full specification — business rules `BR-xx`, user stories `US-xx` with acceptance
 criteria, and the invented developer whose numbers become the demo data and test
 fixtures — is in [`docs/business-requirements.md`](docs/business-requirements.md).
@@ -74,7 +94,7 @@ To read about it without installing anything, see its
 [quick start](#quick-start):
 
 ```bash
-make demo                    # fresh database re_demo with Nile Heights' demo data
+make demo                    # fresh database re_demo: Nile Heights + the portal customers
 make run DB=re_demo          # http://localhost:8019
 ```
 
@@ -91,6 +111,18 @@ these accounts are for a local demo database only.
 
 The demo company has contracts in every state, overdue and at-risk lines, billed late fees
 and cheques in every state, dated back from the day it is installed. Tests never use it.
+
+With `real_estate_eg_portal` (v1.1), two customers have a portal account; open
+`http://localhost:8019/my` and log in as one of them (password `demo`):
+
+| Login | Customer | Try |
+|---|---|---|
+| `mona` | Mona Fictional Ragab | Available Units (photos, a unit page with plans and a floor plan: HNC-B08-1202), send a request; My Reservations: one waiting, one confirmed by the agent (on hold), one rejected; My Contracts: a contract paid on time |
+| `youssef` | Youssef Fictional Kamel | My Reservations: reserved, expired, converted into a draft contract; My Contracts: a contract at risk with overdue lines |
+
+To call the API as a customer, turn on *Customer Account: API keys* in the settings, log in as
+`mona`, create a key on **My Account → Connection & Security**, then
+`curl -H "Authorization: Bearer <key>" http://localhost:8019/api/v1/units`.
 
 ## Requirements
 
@@ -232,10 +264,11 @@ Deliberately left out of v1; each is described, with what it would touch, in
 - **Post-dated cheque accounting** — journals for cheques under collection, entries on
   deposit and bounce.
 - **Importing existing contracts** with their schedules and payment history.
-- **Reservation amount**, **late-fee waiver**, **broker commissions**, **discounts and
-  plan-based pricing**, **resale / assignment**, **developer-delay rights**.
-- **Customer portal**, **online payment** (Fawry, Paymob, InstaPay), **multi-currency**.
-- **A REST API** over contracts, schedules and payment state — a separate project.
+- **Late-fee waiver**, **broker commissions**, **discounts and plan-based pricing**,
+  **resale / assignment**, **developer-delay rights**.
+- **Online payment** (Fawry, Paymob, InstaPay), **multi-currency**, a contract link without
+  login, login by mobile number + OTP, the portal in Arabic.
+- (Reservations, the customer portal and its REST API are in v1.1.)
 
 ## Roadmap
 
@@ -251,6 +284,12 @@ Deliberately left out of v1; each is described, with what it would touch, in
 | 08 | Bilingual Arabic / English contract PDF | done |
 | 09 | Post-dated cheques | done |
 | 10 | Ship v1.0.0: unit import, demo data | done |
+| 11 | v1.1: reservations | done (`release/1.1`) |
+| 12 | v1.1: customer portal REST API (`real_estate_eg_portal`) | done (`release/1.1`) |
+| 13 | v1.1: portal pages in OWL, session + CSRF auth | done (`release/1.1`) |
+| 14 | v1.1: unit photos, plans offered, unit page | done (`release/1.1`) |
+| 15 | v1.1: reservation page and workflows | done (`release/1.1`) |
+| 16 | v1.1: portal demo data, release notes; local test and release 1.1.0 | in progress |
 
 ## How this is built
 

@@ -8,6 +8,25 @@ numbering: `19.0.x.y.z` in the manifest, tagged `vx.y.z` in git.
 
 ### Added
 
+- **v1.1 — reservations** (US-14, BR-47–BR-54): requested → agent confirmed (unit on hold) →
+  reserved (reservation amount paid) → converted into a draft contract; rejection and nightly
+  expiry; one held reservation per unit; contracts refuse a unit held for someone else; each
+  project has a sales agent and a reservation amount; requests waiting on a unit are rejected
+  once its contract is confirmed.
+- **v1.1 — `real_estate_eg_portal`**, a new addon for customers (portal users):
+  - REST API under `/api/v1/` with Odoo API keys, JSON errors, pagination and an OpenAPI file
+    (US-15, BR-55–BR-58);
+  - portal pages in OWL on the same API, with the browser session and a CSRF header
+    (US-16, BR-59–BR-60);
+  - photos, floor plans, project descriptions, plans offered per project and a unit page
+    with the plans worked out on its price (US-17, BR-61–BR-63);
+  - a page per reservation and the workflow of reservations and contracts (US-18,
+    BR-64–BR-65);
+  - portal record rules: customers read only their own records; staff notes and collections
+    figures stay internal;
+  - demo data: two portal customers with reservations in every state, photos and plans.
+- CI: a second job installs both addons with their demo data (`make demo-ci`).
+
 - Odoo Apps listing: the module icon (`static/description/icon.png`, 100×100 like Odoo's own
   apps, with its SVG source), the store page (`static/description/index.html`) with real
   screenshots of the demo database, and a cover image in the manifest's `images`.
