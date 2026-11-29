@@ -633,6 +633,248 @@
         <div class="modal-backdrop show" />
     </t>
 
+    <!-- US-18 / BR-64: a workflow as a row of steps; the current one pulses. -->
+    <t t-name="real_estate_eg_portal.WorkflowSteps">
+        <ol class="o_re_steps mb-3" t-attf-style="--re-steps: {{ props.steps.length }}">
+            <li
+        t-foreach="props.steps"
+        t-as="step"
+        t-key="step.key"
+        t-attf-class="o_re_step o_re_step_{{ step.status }}"
+        t-att-aria-current="step.status === 'now' ? 'step' : null"
+      >
+                <span class="o_re_step_dot" aria-hidden="true" />
+                <span class="o_re_step_label" t-esc="step.label" />
+                <small t-if="step.date" t-esc="formatDate(step.date)" />
+                <small
+          t-if="step.status === 'now'"
+          class="o_re_step_progress"
+        >in progress</small>
+            </li>
+        </ol>
+    </t>
+
+    <!-- US-18 / BR-65: one reservation's page. -->
+    <t t-name="real_estate_eg_portal.ReservationDetail">
+        <t t-call="real_estate_eg_portal.Loading" />
+        <t t-set="reservation" t-value="state.reservation" />
+        <t t-if="reservation">
+            <div
+        class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-3"
+      >
+                <div>
+                    <div class="small text-muted text-uppercase">Reservation</div>
+                    <h3 class="mb-0" t-esc="reservation.reference" />
+                </div>
+                <span
+          t-attf-class="badge fs-6 {{ reservationState(reservation.state).badge }}"
+          t-esc="reservationState(reservation.state).label"
+        />
+            </div>
+            <WorkflowSteps steps="steps" />
+            <div class="row g-4">
+                <div class="col-lg-8">
+                    <div class="o_re_next mb-3">
+                        <t t-if="reservation.state === 'requested'">
+                            <strong>Waiting for your sales agent</strong>
+                            <div class="small">
+                                <t
+                  t-esc="reservation.agent or 'Your sales agent'"
+                /> will call
+                                you to agree the terms. Other customers may also have asked for
+                                this unit: the first one the agent confirms holds it.
+                            </div>
+                        </t>
+                        <t t-elif="reservation.state === 'agent_confirmed'">
+                            <strong>
+                                Pay the reservation amount
+                                <t t-if="reservation.hold_until">
+                                    by <t t-esc="formatDate(reservation.hold_until)" />
+                                </t>
+                            </strong>
+                            <div class="small">
+                                The unit is on hold for you. Pay
+                                <t
+                  t-esc="formatMoney(reservation.amount, reservation.currency)"
+                />
+                                at the sales office or by bank transfer; the sales manager then
+                                confirms your reservation. If it is not paid in time, the hold
+                                ends.
+                            </div>
+                        </t>
+                        <t t-elif="reservation.state === 'reserved'">
+                            <strong>Your contract is being prepared</strong>
+                            <div class="small">
+                                We received the reservation amount. Your agent prepares the
+                                contract and its payment schedule; you sign it at the sales
+                                office.
+                            </div>
+                        </t>
+                        <t t-elif="reservation.state === 'converted'">
+                            <strong>Your contract is ready</strong>
+                            <div class="small">
+                                Follow your payments and installments on the contract page.
+                            </div>
+                        </t>
+                        <t t-elif="reservation.state === 'expired'">
+                            <strong>The hold ended</strong>
+                            <div class="small">
+                                The reservation amount was not confirmed in time. You can send
+                                a new request for an available unit.
+                            </div>
+                        </t>
+                        <t t-else="">
+                            <strong>This request is closed</strong>
+                            <div class="small">
+                                You can browse the available units and send a new request.
+                            </div>
+                        </t>
+                    </div>
+
+                    <t t-set="unit" t-value="reservation.unit_details" />
+                    <div class="card overflow-hidden mb-3">
+                        <div class="d-flex flex-wrap">
+                            <img
+                t-if="unit and unit.image_url"
+                class="o_re_project_cover"
+                t-att-src="unit.image_url"
+                t-att-alt="reservation.unit.name"
+                loading="lazy"
+              />
+                            <div class="card-body o_re_project_text">
+                                <div
+                  class="small text-muted text-uppercase"
+                >The unit</div>
+                                <h6 class="mb-1">
+                                    <t t-if="unit"><t
+                      t-esc="unitTypeLabel(unit.unit_type)"
+                    /> </t>
+                                    <t t-esc="reservation.unit.name" />
+                                </h6>
+                                <div
+                  class="small text-muted mb-2"
+                  t-esc="reservation.project.name"
+                />
+                                <t t-if="unit">
+                                    <div class="small mb-2">
+                                        <t t-esc="unit.bedrooms" /> bedrooms ·
+                                        <t t-esc="unit.area" /> m² · floor <t
+                      t-esc="unit.floor"
+                    /> ·
+                                        <t
+                      t-esc="formatMoney(unit.list_price, unit.currency)"
+                    />
+                                    </div>
+                                    <a
+                    class="small"
+                    t-attf-href="/my/real-estate/units/{{ unit.id }}"
+                  >View the unit page</a>
+                                </t>
+                                <div t-else="" class="small text-muted">
+                                    This unit is no longer offered.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h5>Details</h5>
+                    <div class="o_re_facts">
+                        <div>
+                            <span>Requested on</span>
+                            <b t-esc="formatDate(reservation.requested_on)" />
+                        </div>
+                        <div t-if="reservation.hold_until">
+                            <span>Held until</span>
+                            <b t-esc="formatDate(reservation.hold_until)" />
+                        </div>
+                        <div>
+                            <span>Reservation amount</span>
+                            <b
+                t-esc="formatMoney(reservation.amount, reservation.currency)"
+              />
+                        </div>
+                        <div t-if="reservation.agent">
+                            <span>Your sales agent</span>
+                            <b t-esc="reservation.agent" />
+                        </div>
+                        <div t-if="reservation.nationality">
+                            <span>Nationality</span>
+                            <b
+                t-if="reservation.nationality === 'egyptian'"
+              >Egyptian</b>
+                            <b t-else="">Foreign</b>
+                        </div>
+                        <div t-if="reservation.identity">
+                            <span
+                t-if="reservation.nationality === 'foreign'"
+              >Passport number</span>
+                            <span t-else="">National ID</span>
+                            <b t-esc="reservation.identity" />
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4">
+                    <div class="card o_re_buy_box">
+                        <div class="card-body">
+                            <t
+                t-if="reservation.state === 'converted' and reservation.contract_id"
+              >
+                                <div class="small text-muted">Contract</div>
+                                <a
+                  class="btn btn-primary w-100 mt-2"
+                  t-attf-href="/my/real-estate/contracts/{{ reservation.contract_id }}"
+                >Open the contract</a>
+                            </t>
+                            <t
+                t-elif="reservation.state === 'rejected' or reservation.state === 'expired'"
+              >
+                                <a
+                  class="btn btn-primary w-100"
+                  href="/my/real-estate/units"
+                >
+                                    Browse available units
+                                </a>
+                            </t>
+                            <t t-else="">
+                                <div class="small text-muted">
+                                    <t t-if="reservation.state === 'reserved'">Paid</t>
+                                    <t
+                    t-elif="reservation.state === 'agent_confirmed'"
+                  >To pay</t>
+                                    <t t-else="">Reservation amount</t>
+                                </div>
+                                <div
+                  t-attf-class="fs-3 fw-bold {{ reservation.state === 'reserved' ? 'text-success' : '' }}"
+                  t-esc="formatMoney(reservation.amount, reservation.currency)"
+                />
+                                <div
+                  t-if="reservation.hold_until"
+                  class="d-flex justify-content-between border-top py-2 small"
+                >
+                                    <span class="text-muted">Days left</span>
+                                    <b t-esc="daysLeft" />
+                                </div>
+                                <p
+                  t-if="reservation.state === 'requested'"
+                  class="small text-muted mt-2 mb-0"
+                >
+                                    Nothing to pay yet. To cancel your request, call your agent.
+                                </p>
+                                <p
+                  t-if="reservation.state === 'reserved'"
+                  class="small text-muted mt-2 mb-0"
+                >
+                                    The amount is part of your down payment.
+                                </p>
+                            </t>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </t>
+
     <!-- AC-16.2: my reservations. -->
     <t t-name="real_estate_eg_portal.ReservationList">
         <div
@@ -686,7 +928,12 @@
             t-as="reservation"
             t-key="reservation.id"
           >
-                        <td t-esc="reservation.reference" />
+                        <td>
+                            <a
+                t-attf-href="/my/real-estate/reservations/{{ reservation.id }}"
+                t-esc="reservation.reference"
+              />
+                        </td>
                         <td t-esc="reservation.unit.name" />
                         <td t-esc="reservation.project.name" />
                         <td t-esc="formatDate(reservation.requested_on)" />
@@ -810,6 +1057,58 @@
             /></t>
                 </div>
             </div>
+            <WorkflowSteps steps="steps" />
+            <div class="o_re_next mb-3">
+                <t t-if="contract.state === 'draft'">
+                    <strong>Waiting for the sales manager</strong>
+                    <div class="small">
+                        Your agent prepared the contract and its payment schedule.
+                        Once the sales manager approves it, the contract is confirmed
+                        and the first invoices are issued.
+                    </div>
+                </t>
+                <t
+          t-elif="contract.state === 'confirmed' or contract.state === 'delivered'"
+        >
+                    <strong t-if="contract.state === 'delivered'">
+                        You received the unit
+                        <t t-if="contract.steps.delivered">
+                            on <t t-esc="formatDate(contract.steps.delivered)" />
+                        </t>
+                    </strong>
+                    <strong
+            t-elif="contract.next_installment"
+          >Paying the installments</strong>
+                    <strong t-else="">Waiting for the next invoice</strong>
+                    <div t-if="contract.next_installment" class="small">
+                        Next: <t t-esc="contract.next_installment.label" />,
+                        <t
+              t-esc="formatMoney(contract.next_installment.amount, contract.currency)"
+            />
+                        due on <t
+              t-esc="formatDate(contract.next_installment.date_due)"
+            />.
+                    </div>
+                    <div t-if="contract.overdue_amount" class="small text-danger">
+                        <t
+              t-esc="formatMoney(contract.overdue_amount, contract.currency)"
+            />
+                        is overdue: please pay it at the sales office or by bank transfer.
+                    </div>
+                </t>
+                <t t-elif="contract.state === 'closed'">
+                    <strong>Fully paid</strong>
+                    <div class="small">
+                        Every installment and the maintenance deposit are paid. Thank you.
+                    </div>
+                </t>
+                <t t-else="">
+                    <strong>This contract was cancelled</strong>
+                    <div class="small">
+                        Your agent will contact you about any amount to be refunded.
+                    </div>
+                </t>
+            </div>
             <div class="row g-2 mb-3">
                 <div class="col-6 col-md-3">
                     <div class="border rounded p-2 h-100">
@@ -840,12 +1139,12 @@
                 </div>
                 <div class="col-6 col-md-3">
                     <div
-            t-attf-class="border rounded p-2 h-100 {{ state.overdueTotal ? 'border-danger' : '' }}"
+            t-attf-class="border rounded p-2 h-100 {{ contract.overdue_amount ? 'border-danger' : '' }}"
           >
                         <div class="small text-muted">Overdue</div>
                         <div
-              t-attf-class="fs-5 {{ state.overdueTotal ? 'text-danger' : '' }}"
-              t-esc="formatMoney(state.overdueTotal, contract.currency)"
+              t-attf-class="fs-5 {{ contract.overdue_amount ? 'text-danger' : '' }}"
+              t-esc="formatMoney(contract.overdue_amount, contract.currency)"
             />
                     </div>
                 </div>

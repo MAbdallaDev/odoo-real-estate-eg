@@ -9,6 +9,7 @@ import {
   installmentState,
   reservationState,
 } from "./common";
+import {WorkflowSteps, contractSteps, daysLeft, reservationSteps} from "./workflow";
 
 /**
  * US-16: the customer's own records, read through the API as the customer
@@ -118,7 +119,7 @@ export class ContractList extends ApiList {
 /** AC-16.2: one contract and its installment schedule. */
 export class ContractDetail extends ApiList {
   static template = "real_estate_eg_portal.ContractDetail";
-  static components = {Pager};
+  static components = {Pager, WorkflowSteps};
   static props = {contractId: Number};
   path = "installments";
   limit = 50;
@@ -126,7 +127,7 @@ export class ContractDetail extends ApiList {
   installmentState = installmentState;
 
   initialState() {
-    return {contract: null, overdueOnly: false, overdueTotal: 0};
+    return {contract: null, overdueOnly: false};
   }
 
   params() {
@@ -140,7 +141,6 @@ export class ContractDetail extends ApiList {
     if (!this.state.contract) {
       try {
         this.state.contract = await this.api.get(`contracts/${this.props.contractId}`);
-        this.state.overdueTotal = await this.overdueTotal();
       } catch (error) {
         this.state.error = error.message;
         this.state.loading = false;
@@ -150,21 +150,9 @@ export class ContractDetail extends ApiList {
     return super.load();
   }
 
-  /** What is overdue on the contract, over every page of overdue lines. */
-  async overdueTotal() {
-    let total = 0;
-    for (let page = 1; ; page++) {
-      const result = await this.api.get("installments", {
-        contract_id: this.props.contractId,
-        overdue: "1",
-        page,
-        limit: 100,
-      });
-      total += result.data.reduce((sum, line) => sum + line.amount_residual, 0);
-      if (page * 100 >= result.meta.total || !result.data.length) {
-        return total;
-      }
-    }
+  /** BR-64: the contract's workflow, for the tracker. */
+  get steps() {
+    return contractSteps(this.state.contract);
   }
 
   onToggleOverdue() {
@@ -174,7 +162,50 @@ export class ContractDetail extends ApiList {
   }
 }
 
+/**
+ * US-18 / BR-65: one reservation: where it stands, what comes next, the unit
+ * and the details sent with the request.
+ */
+export class ReservationDetail extends Component {
+  static template = "real_estate_eg_portal.ReservationDetail";
+  static components = {WorkflowSteps};
+  static props = {reservationId: Number, unitTypes: Array};
+
+  setup() {
+    this.api = useService("real_estate_eg_portal.api");
+    this.formatDate = formatDate;
+    this.formatMoney = formatMoney;
+    this.reservationState = reservationState;
+    this.state = useState({reservation: null, loading: true, error: ""});
+    onWillStart(async () => {
+      try {
+        this.state.reservation = await this.api.get(
+          `reservations/${this.props.reservationId}`
+        );
+      } catch (error) {
+        this.state.error = error.message;
+      } finally {
+        this.state.loading = false;
+      }
+    });
+  }
+
+  get steps() {
+    return reservationSteps(this.state.reservation);
+  }
+
+  get daysLeft() {
+    return daysLeft(this.state.reservation.hold_until);
+  }
+
+  unitTypeLabel(value) {
+    const type = this.props.unitTypes.find((t) => t.value === value);
+    return type ? type.label : value;
+  }
+}
+
 const components = registry.category("public_components");
+components.add("real_estate_eg_portal.ReservationDetail", ReservationDetail);
 components.add("real_estate_eg_portal.ReservationList", ReservationList);
 components.add("real_estate_eg_portal.ContractList", ContractList);
 components.add("real_estate_eg_portal.ContractDetail", ContractDetail);

@@ -10,6 +10,7 @@
 | Scope change | 2026-11-28: **v1.1** adds the customer portal REST API (US-15, BR-55–BR-58, Story 12) in a separate addon, `real_estate_eg_portal`. The portal screens follow in Story 13. |
 | Scope change | 2026-11-28: **v1.1** adds the customer portal pages (US-16, BR-59–BR-60, Story 13) in the same addon: OWL pages under `/my/real-estate/` that call the same API with the browser session. |
 | Scope change | 2026-11-28: **v1.1** adds photos, floor plans, project descriptions, the plans each project is sold with and a unit page to the portal (US-17, BR-61–BR-63, Story 14), in the same addon. |
+| Scope change | 2026-11-29: **v1.1** adds a page per reservation and the workflow of reservations and contracts on the portal (US-18, BR-64–BR-65, Story 15). The release becomes Story 16. |
 | Company in this document | **Nile Heights Developments** (نايل هايتس للتطوير العقاري) — invented. Every name, number and person here is fictional. |
 
 **How to read this document.** Chapter 1 is the build contract: what v1 does, as user stories and
@@ -178,6 +179,8 @@ Built in a separate addon, `real_estate_eg_portal`, so `real_estate_eg` works wi
 | BR-61 | Staff (sales managers) add **photos** to a project and to a unit, in order (the first is the cover), and a **floor plan** image to a unit. A unit without photos shows its project's. A customer sees a unit's photos and floor plan only when they may see the unit (BR-56), and a project's photos always; anything else is **not found**. The API serves the images itself (`/api/v1/images/<id>`, `/api/v1/units/<id>/floor-plan`), with the same authentication as the rest of the API, and lists the projects that have an available unit with their cover and number of available units, for the portal's banners. |
 | BR-62 | A project lists the **payment plans it is sold with** (plan templates, chosen by a manager). For a unit, the customer sees only those plans, each **worked out on the unit's list price** with the same rules as a contract's schedule signed today (BR-15–BR-18): down payment, number and amount of installments (the last one absorbing the rounding), how often, the first one's delay, the maintenance deposit and when it is due, and the total. Nothing is saved; the agent agrees the final plan with the customer. A plan that would give a line of 0 or less at that price is not shown. |
 | BR-63 | Each unit has a **portal page** (`/my/real-estate/units/<id>`): photos, facts (type, area, bedrooms, floor, price per m², expected delivery), floor plan, the plans of BR-62, the project (location, delivery, description written by staff, cover) and the reservation amount, with the request form of BR-57 while the unit is available. The unit list shows each unit's cover photo and links to this page. A unit the customer may not see is **not found**. |
+| BR-64 | The portal shows where a customer's reservation or contract stands as a **workflow**: reservation **Requested → Agent confirmed → Reserved → Contract**, contract **Draft → Confirmed → Delivered → Closed**. Steps reached are marked with their date; the current step is highlighted and moves (unless the viewer asks for reduced motion); a rejected or expired reservation, or a cancelled contract, ends with a red step after the last step reached. The dates come from the record: the reservation's request, agent confirmation, reservation and closing (stamped by the system when the state changes; reservations made before this version have no step dates) and the contract's creation, confirmation, delivery and closing. |
+| BR-65 | Each reservation has a **portal page** (`/my/real-estate/reservations/<id>`, linked from My Reservations): the workflow, what happens next in its state, the unit (its details only while the customer may still see it, BR-50), the request and hold dates, the reservation amount, the agent's name, and the identity sent with the request with most of the number hidden (e.g. `29901•••••••17`); never the agent's notes (BR-56). The contract page adds the workflow and what comes next: waiting for the manager, the next line to pay with its amount and due date and what is overdue, the delivery, fully paid, or cancelled. The API's reservation and contract details give the same data. Another customer's reservation is **not found**. |
 
 ### 1.3 User stories
 
@@ -457,6 +460,22 @@ Rules: BR-61, BR-62, BR-63
 - **AC-17.5** Customers and agents only read photos; managers add them; a photo belongs to exactly
   one project or one unit. The US-15 and US-16 suites pass unchanged.
 
+#### US-18 — See where my reservation and contract stand *(v1.1)*
+*As a **customer**, I want a page for each reservation and contract that shows which step it has
+reached and what happens next, so that I know what to do without calling the sales office.*
+Rules: BR-64, BR-65
+
+- **AC-18.1** A reservation's details give its workflow dates (agent confirmation, reservation and
+  closing stamped when the state changes), the agent's name, the nationality and the identity
+  number masked, and the unit's details while it is visible; never the agent's note.
+- **AC-18.2** A closed request on a unit now held or sold for someone else gives the unit's code
+  but no unit details.
+- **AC-18.3** A contract's details give its workflow dates (closing stamped on close or cancel),
+  the next line to pay (the down payment first; nothing once cancelled) and the overdue total.
+- **AC-18.4** The reservation page opens for its customer; another customer's is not found; staff
+  go back to `/my`. *(manual: the workflow and its moving step in a browser.)*
+- **AC-18.5** The US-15 to US-17 suites pass unchanged.
+
 ### 1.4 Story → build story map
 
 | User story | Built in |
@@ -478,6 +497,7 @@ Rules: BR-61, BR-62, BR-63
 | US-15 Customer portal API *(v1.1)* | Story 12 (REST API), Story 13 (session auth for the pages) |
 | US-16 Customer portal pages *(v1.1)* | Story 13 |
 | US-17 Unit photos, plans and page *(v1.1)* | Story 14 |
+| US-18 Reservation page and workflows *(v1.1)* | Story 15 |
 
 ---
 
@@ -595,7 +615,7 @@ Every Egyptian Odoo partner serving real estate rebuilds these.
 | **Collections officer** | Yes | Reads all contracts and schedules; works the due/overdue screens; bills late fees; records post-dated cheques. Cannot change price, plan or schedule. |
 | **Accountant** | Yes (Odoo Accounting) | Registers payments on invoices, reconciles, issues refunds after cancellation. Uses standard Odoo accounting rights; reads contracts and schedules. |
 | **Administrator** | Yes | Configuration, imports, user rights. |
-| **Customer (buyer)** | v1: no. v1.1: a portal user (US-15, US-16, US-17) | Signs the contract, pays. In v1.1, lists available units, requests a reservation and follows their reservations, contracts and installments. |
+| **Customer (buyer)** | v1: no. v1.1: a portal user (US-15 to US-18) | Signs the contract, pays. In v1.1, lists available units, requests a reservation and follows their reservations, contracts and installments. |
 | **System (scheduled jobs)** | — | Nightly: invoices due lines, flags overdue lines, recomputes late fees, flags at-risk contracts, closes fully paid delivered contracts. |
 
 **Rights matrix (v1).** R = read, W = create/edit, — = none. Collections officers bill late fees

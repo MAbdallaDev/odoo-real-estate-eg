@@ -126,6 +126,30 @@ class RealEstatePortal(CustomerPortal):
         return self._re_page("re_reservations", "real_estate_eg_portal.ReservationList")
 
     @route(
+        "/my/real-estate/reservations/<int:reservation_id>",
+        type="http",
+        auth="user",
+        website=True,
+        readonly=True,
+    )
+    def portal_my_re_reservation(self, reservation_id, **kwargs):
+        """BR-65: one reservation's page. Another customer's reservation is
+        not found, read as the customer."""
+        if not request.env.user._is_portal():
+            return request.redirect("/my")
+        reservation = request.env["real.estate.reservation"].search(
+            [("id", "=", reservation_id)]
+        )
+        if not reservation:
+            raise NotFound()
+        return self._re_page(
+            "re_reservation",
+            "real_estate_eg_portal.ReservationDetail",
+            {"reservationId": reservation.id, "unitTypes": self._unit_types()},
+            re_reservation=reservation,
+        )
+
+    @route(
         "/my/real-estate/contracts",
         type="http",
         auth="user",

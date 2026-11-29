@@ -273,6 +273,88 @@ class PortalApi(http.Controller):
             "requested_on": reservation.create_date,
         }
 
+    @staticmethod
+    def _mask(number):
+        """BR-64: an identity number with at least half of it, and at least
+        four characters, hidden: 29901•••••••17. A number of four characters
+        or fewer is hidden whole."""
+        if not number:
+            return None
+        size = len(number)
+        if size <= 4:
+            return "•" * size
+        start = max(1, size - 2 - max(4, size // 2))
+        return number[:start] + "•" * (size - start - 2) + number[-2:]
+
+    def _reservation_details(self, reservation):
+        """BR-64 / BR-65: one reservation for its page: the workflow dates,
+        the agent, the identity sent with the request (masked), and the unit
+        when the customer may still see it. The agent's note stays hidden
+        (BR-56)."""
+        unit = self._visible_unit(reservation.unit_id)
+        return {
+            **self._reservation(reservation),
+            "steps": {
+                "requested": reservation.create_date,
+                "agent_confirmed": reservation.confirmed_on or None,
+                "reserved": reservation.reserved_on or None,
+                "closed": reservation.closed_on or None,
+            },
+            # The agent's name only, read as superuser: customers have no
+            # access to users, and the name is the person who calls them.
+            "agent": reservation.user_id.sudo().name or None,
+            "nationality": reservation.customer_nationality or None,
+            "identity": self._mask(
+                reservation.customer_national_id or reservation.customer_passport_number
+            ),
+            "unit_details": self._unit(unit) if unit else None,
+        }
+
+    @staticmethod
+    def _visible_unit(unit):
+        """The unit as the customer sees it: empty once it is hidden from
+        them (held or sold for someone else, BR-50)."""
+        return request.env["real.estate.unit"].search([("id", "=", unit.id)])
+
+    def _contract_details(self, contract):
+        """BR-64 / BR-65: one contract for its page: the workflow dates, the
+        next installment to pay and what is overdue, read as the customer."""
+        # Lines still to pay: not invoiced yet (their whole amount) or
+        # invoiced and not fully paid (what is left on the invoice).
+        lines = request.env["real.estate.installment"].search(
+            [
+                ("contract_id", "=", contract.id),
+                ("state", "in", ("scheduled", "invoiced", "partially_paid")),
+            ],
+            order="date_due, sequence, id",
+        )
+
+        def to_pay(line):
+            return line.amount if line.state == "scheduled" else line.amount_residual
+
+        upcoming = lines.filtered(lambda line: line.date_due and not line.is_overdue)
+        return {
+            **self._contract(contract),
+            "steps": {
+                "draft": contract.create_date,
+                "confirmed": contract.confirmation_date or None,
+                "delivered": contract.delivery_date or None,
+                "closed": contract.closed_on or None,
+            },
+            "next_installment": (
+                {
+                    "label": upcoming[0].name,
+                    "date_due": upcoming[0].date_due,
+                    "amount": to_pay(upcoming[0]),
+                }
+                if upcoming
+                else None
+            ),
+            "overdue_amount": sum(
+                lines.filtered("is_overdue").mapped("amount_residual")
+            ),
+        }
+
     def _contract(self, contract):
         return {
             "id": contract.id,
@@ -398,8 +480,11 @@ class PortalApi(http.Controller):
     @_route("reservations/<int:reservation_id>")
     @api_endpoint
     def get_reservation(self, reservation_id, **kwargs):
+        """BR-65: one reservation, with its workflow dates."""
         return request.make_json_response(
-            self._reservation(self._one("real.estate.reservation", reservation_id))
+            self._reservation_details(
+                self._one("real.estate.reservation", reservation_id)
+            )
         )
 
     @_route("reservations", methods=("POST",))
@@ -549,8 +634,9 @@ class PortalApi(http.Controller):
     @_route("contracts/<int:contract_id>")
     @api_endpoint
     def get_contract(self, contract_id, **kwargs):
+        """BR-65: one contract, with its workflow dates and what to pay next."""
         return request.make_json_response(
-            self._contract(self._one("real.estate.contract", contract_id))
+            self._contract_details(self._one("real.estate.contract", contract_id))
         )
 
     @_route("installments")

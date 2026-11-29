@@ -2,7 +2,7 @@
     "name": "Real Estate Installments (Egypt): Customer Portal",
     "summary": "Customer portal pages and REST API: available units, reservation "
     "requests, their contracts and installments",
-    "version": "19.0.1.2.0",
+    "version": "19.0.1.3.0",
     "category": "Real Estate",
     "license": "LGPL-3",
     "author": "Mostafa Abdallah",
