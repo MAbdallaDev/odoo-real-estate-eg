@@ -63,3 +63,11 @@ page.
 when taken, contract next line and closing), the page route and who may open it. CI has no Chrome,
 so the components were checked in the private OWL harness against a fake API: every reservation
 state and three contract states, the tracker classes, the next box and the links (89 checks).
+
+## Explain-back questions
+
+Answer in your own words in [`../learning-log.md`](../learning-log.md#story-15--reservation-page-and-workflows).
+
+1. Why are step dates stamped in `write()` instead of being read back from the chatter's tracking values?
+2. A cancelled contract shows at most Confirmed, even with a delivery date typed. Why?
+3. The current step moves. What does a viewer who asked for reduced motion, or who uses a screen reader, get instead?

@@ -3,8 +3,8 @@
 | | |
 |---|---|
 | Module | `real_estate_eg` (Odoo 19 Community) |
-| Status | **v0.2 — Chapter 8 answered (Checkpoint 1 passed); stories next (Checkpoint 2)** |
-| Date | 2026-11-21 |
+| Status | **v1.0.1 released (US-01–US-13). v1.1 specified and built on `release/1.1` (US-14–US-18), waiting for its local test.** |
+| Date | 2026-11-21 (v1); 2026-11-29 (v1.1) |
 | Scope change | 2026-11-25: US-13 (post-dated cheques, Story 09) moved from stretch into v1. Cheque *accounting* stays beyond v1 (Chapter 7). |
 | Scope change | 2026-11-28: **v1.1** adds reservations (US-14, BR-47–BR-54, Story 11), moved out of Chapter 7, as the base for the customer portal. |
 | Scope change | 2026-11-28: **v1.1** adds the customer portal REST API (US-15, BR-55–BR-58, Story 12) in a separate addon, `real_estate_eg_portal`. The portal screens follow in Story 13. |

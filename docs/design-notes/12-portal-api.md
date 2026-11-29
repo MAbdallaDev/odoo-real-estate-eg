@@ -95,3 +95,11 @@ Lists take `page` (1–10,000) and `limit` (1–100, default 20) and answer `{"d
 "limit", "total"}}`. The OpenAPI 3 file is a Python dict in `controllers/openapi.py`, served
 publicly (it holds no data); a test compares its paths with the routing map, so a new endpoint
 without documentation fails CI.
+
+## Explain-back questions
+
+Answer in your own words in [`../learning-log.md`](../learning-log.md#story-12--customer-portal-rest-api).
+
+1. Why Odoo API keys and portal users instead of JWT and a customer table of our own? What would `sudo()` have to do in the second design?
+2. Customer B's contract 42 answers 404 to customer A, not 403. Why?
+3. Creating the request is the API's only `sudo()`. Which checks still run as the customer before it, and which run inside the model's `create()` after it?

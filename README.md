@@ -252,6 +252,11 @@ checks that proved them.
 | 08 | [Bilingual Arabic / English contract PDF](docs/design-notes/08-bilingual-pdf.md) | Arabic and English side by side in one QWeb report |
 | 09 | [Post-dated cheques](docs/design-notes/09-post-dated-cheques.md) | A state machine in `write()`; cheque status is information only |
 | 10 | [Ship v1.0.0](docs/design-notes/10-ship.md) | Unit import, demo data that replays history, the release checklist |
+| 11 | [Reservations](docs/design-notes/11-reservations.md) | A hold before the contract; one held reservation per unit, enforced in the database |
+| 12 | [Customer portal REST API](docs/design-notes/12-portal-api.md) | Odoo API keys, portal record rules, JSON errors; one documented `sudo()` |
+| 13 | [Portal pages in OWL](docs/design-notes/13-portal-owl.md) | One API for both clients: a key, or the browser session with a CSRF header |
+| 14 | [Unit photos, plans offered and unit page](docs/design-notes/14-unit-details.md) | Images served under the customer's rights; plans worked out by the schedule generator |
+| 15 | [Reservation page and workflows](docs/design-notes/15-workflow-pages.md) | One tracker for reservations and contracts; step dates stamped on state change |
 
 ## Possible next
 

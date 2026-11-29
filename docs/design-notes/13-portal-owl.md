@@ -83,3 +83,11 @@ the frontend bundles served to the page contain the components, their templates 
 styles. What runs in the browser (the form, the lists, the pager) is checked by hand on a local
 Odoo before the release. Adding Chrome to the CI image would make tours possible; it is a separate
 decision (bigger image, slower CI).
+
+## Explain-back questions
+
+Answer in your own words in [`../learning-log.md`](../learning-log.md#story-13--portal-pages-in-owl).
+
+1. `auth="bearer"` already accepts a browser session. Why did the pages still need an auth method of their own?
+2. Why does a POST with the session need the `X-CSRF-Token` header, while a GET does not? What can another site do with the session cookie, and what can it not?
+3. Why do OPTIONS requests need the header too in this API, when browsers send OPTIONS only as a CORS preflight?
