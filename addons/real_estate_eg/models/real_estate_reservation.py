@@ -492,11 +492,13 @@ class RealEstateReservation(models.Model):
 
     @api.model
     def _reject_waiting_requests(self, contracts):
-        """BR-49 (v1.1 fix): requests may wait on a held unit, in case the
-        hold ends. Once the unit has a contract, it is sold and they can never
-        be held: they are rejected, with a note saying why, and the agent's
-        to-do is closed. With no reservation this does nothing (v1)."""
-        contracts = contracts.filtered(lambda c: c.unit_id and c.state != "cancelled")
+        """BR-49 (v1.1 fix): requests may wait on a held unit, or on a unit
+        with a draft contract, in case the hold ends or the draft is
+        cancelled. Once the contract is confirmed the unit is sold and they
+        can never be held: they are rejected, with an internal note saying
+        why, and the agent's to-do is closed. With no reservation this does
+        nothing (v1)."""
+        contracts = contracts.filtered(lambda c: c.unit_id and c.state == "confirmed")
         if not contracts:
             return self.browse()
         waiting = self.sudo().search(
@@ -507,8 +509,8 @@ class RealEstateReservation(models.Model):
             contract = contract_by_unit[reservation.unit_id]
             reservation.message_post(
                 body=self.env._(
-                    "Rejected automatically: unit %(unit)s now has contract "
-                    "%(contract)s.",
+                    "Rejected automatically: unit %(unit)s is sold (contract "
+                    "%(contract)s confirmed).",
                     unit=reservation.unit_id.code,
                     contract=contract.name,
                 ),

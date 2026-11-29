@@ -43,37 +43,42 @@ class TestReservationWaiting(RealEstateCommon):
         waiting.with_user(self.agent_a).action_agent_confirm()
         self.assertEqual(waiting.state, "agent_confirmed")
 
-    def test_ac_14_5_contract_closes_waiting_requests(self):
-        """BR-49: Create Contract sells the unit; the other requests on it are
-        rejected with a note and the agent's to-do is closed."""
+    def test_ac_14_5_confirmed_contract_closes_waiting_requests(self):
+        """BR-49: Create Contract makes a draft; the other requests keep
+        waiting (the draft may still be cancelled). Once the contract is
+        confirmed the unit is sold: they are rejected with a note and the
+        agent's to-do is closed; requests on other units are not touched."""
         # Requests are made while the unit is available (BR-49).
         winner = self._request(self.customer_foreign)
         waiting = self._request(self.customer_eg)
-        self._reserved(winner)
         other_unit = self._request(self.customer_eg, unit=self.unit_2br)
-        self.assertTrue(waiting.activity_ids)
+        self._reserved(winner)
         action = winner.with_user(self.agent_a).action_create_contract()
         contract = self.env["real.estate.contract"].browse(action["res_id"])
         self.assertEqual(winner.state, "converted")
+        self.assertEqual(waiting.state, "requested")
+        self.assertTrue(waiting.activity_ids)
+        self._confirmed(self.add_schedule(contract))
         self.assertEqual(waiting.state, "rejected")
         self.assertFalse(waiting.activity_ids)
         self.assertTrue(
             any(contract.name in (m.body or "") for m in waiting.message_ids)
         )
-        # A request on another unit is not touched.
         self.assertEqual(other_unit.state, "requested")
 
-    def test_ac_14_5_direct_contract_closes_waiting_requests(self):
-        """BR-49: a contract made directly on an available unit (no hold)
-        also closes the requests on it; one moved onto a unit does too."""
+    def test_ac_14_5_cancelled_draft_leaves_requests_waiting(self):
+        """BR-49: a direct draft contract on a unit with waiting requests
+        leaves them open; cancelled, the unit is available and one of them
+        can be confirmed. A direct contract once confirmed closes them."""
         waiting = self._request(self.customer_foreign)
-        self.create_contract(partner=self.customer_eg)
-        self.assertEqual(waiting.state, "rejected")
+        draft = self.create_contract(partner=self.customer_eg)
+        self.assertEqual(waiting.state, "requested")
+        draft.with_user(self.agent_a).action_cancel()
+        waiting.with_user(self.agent_a).action_agent_confirm()
+        self.assertEqual(waiting.state, "agent_confirmed")
 
         on_2br = self._request(self.customer_foreign, unit=self.unit_2br)
-        draft = self.create_contract(unit=self.make_unit("HNC-B07-0999"))
-        self.assertEqual(on_2br.state, "requested")
-        draft.with_user(self.agent_a).unit_id = self.unit_2br
+        self._confirmed(self.add_schedule(self.create_contract(unit=self.unit_2br)))
         self.assertEqual(on_2br.state, "rejected")
 
     def test_ac_14_6_unchanged_reservation_link_may_be_written(self):

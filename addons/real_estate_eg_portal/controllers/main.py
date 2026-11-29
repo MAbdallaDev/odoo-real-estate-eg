@@ -262,7 +262,8 @@ class PortalApi(http.Controller):
             # The unit's id and code only, read as superuser: once the
             # request is closed and the unit held or sold for someone else,
             # the unit rule hides it, but the customer's own reservation
-            # still names it. The unit itself stays hidden everywhere else.
+            # still names it. The unit itself stays hidden everywhere else:
+            # nothing after this in the request reads it as the customer.
             "unit": self._ref(reservation.unit_id.sudo(), "code"),
             "project": self._ref(reservation.project_id),
             "amount": reservation.amount,

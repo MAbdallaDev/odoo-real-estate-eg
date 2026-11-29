@@ -292,10 +292,7 @@ class RealEstateContract(models.Model):
                     "real.estate.contract",
                     sequence_date=vals.get("date") or fields.Date.context_today(self),
                 ) or self.env._("New")
-        contracts = super().create(vals_list)
-        # BR-49 (v1.1): the unit is sold; requests still waiting on it close.
-        self.env["real.estate.reservation"]._reject_waiting_requests(contracts)
-        return contracts
+        return super().create(vals_list)
 
     def write(self, vals):
         not_draft = self.filtered(lambda c: c.state != "draft")
@@ -348,8 +345,9 @@ class RealEstateContract(models.Model):
             )
         self._drop_stale_schedule(vals)
         res = super().write(vals)
-        if vals.get("unit_id"):
-            # BR-49 (v1.1): the draft moved to another unit, now sold.
+        if vals.get("state") == "confirmed":
+            # BR-49 (v1.1): the unit is sold; requests still waiting on it
+            # close. Not at the draft: a draft can still be cancelled.
             self.env["real.estate.reservation"]._reject_waiting_requests(self)
         return res
 
