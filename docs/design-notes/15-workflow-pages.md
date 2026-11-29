@@ -9,11 +9,14 @@ Reservations and contracts each have a short, fixed workflow (BR-48, BR-09). One
 reservation or a contract into that list. Each step is `done`, `now`, `stop` or `todo`, so the
 template has no business logic, and a third workflow later costs one function.
 
-An ended record (rejected, expired, cancelled) shows a red step right after the last step it
-reached, so the customer sees how far it went: a request rejected after the agent confirmed it
-reads Requested ✓, Agent confirmed ✓, Rejected ✗. Which step was reached is read from the dates
-(a reservation with a reservation date was reserved), not from the final state, which only says
-how it ended.
+An ended record (rejected, expired, cancelled) shows the steps it reached, then a red step, and
+nothing after it, so the customer sees how far it went: a request rejected after the agent
+confirmed it reads Requested ✓, Agent confirmed ✓, Rejected ✗. Which step was reached is read
+from the dates (a reservation with a reservation date was reserved), not from the final state,
+which only says how it ended; with two rules from the workflow itself: an expired reservation was
+held, so it reached at least Agent confirmed (also when it predates the step dates), and a
+cancelled contract reached at most Confirmed, because a delivered contract cannot be cancelled
+(a delivery date typed before a cancellation does not count).
 
 The current step moves: a ring grows and fades around a dot that breathes (CSS only, two keyframe
 animations). Viewers who ask their system for reduced motion get a still step

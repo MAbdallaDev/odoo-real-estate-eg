@@ -162,7 +162,8 @@ class TestWorkflowPages(HttpCase):
 
         self.assertEqual(PortalApi._mask(NATIONAL_ID), "29901•••••••17")
         self.assertEqual(PortalApi._mask("X1234567"), "X1••••67")
-        self.assertEqual(PortalApi._mask("AB1234"), "A•••34")
+        self.assertEqual(PortalApi._mask("A12345678"), "A1•••••78")
+        self.assertEqual(PortalApi._mask("AB1234"), "••••••")
         self.assertEqual(PortalApi._mask("A123"), "••••")
         self.assertIsNone(PortalApi._mask(False))
 

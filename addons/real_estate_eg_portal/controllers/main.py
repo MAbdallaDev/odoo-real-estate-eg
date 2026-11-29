@@ -275,17 +275,18 @@ class PortalApi(http.Controller):
 
     @staticmethod
     def _mask(number):
-        """BR-65: an identity number with its middle hidden, showing at most
-        its first characters and its last two: 29901•••••••17 for a national
-        ID (about half hidden). A number of four characters or fewer is
+        """BR-65: an identity number with at least half of it, and at least
+        four characters, hidden; the first characters and the last two stay:
+        29901•••••••17. A number too short to keep three characters is
         hidden whole."""
         if not number:
             return None
         size = len(number)
-        if size <= 4:
+        hidden = max(4, -(-size // 2))
+        if size - hidden < 3:
             return "•" * size
-        start = max(1, size - 2 - max(4, size // 2))
-        return number[:start] + "•" * (size - start - 2) + number[-2:]
+        start = size - hidden - 2
+        return number[:start] + "•" * hidden + number[-2:]
 
     def _reservation_details(self, reservation):
         """BR-64 / BR-65: one reservation for its page: the workflow dates,

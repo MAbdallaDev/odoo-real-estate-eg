@@ -329,11 +329,7 @@ def openapi_spec():
                         "id": {"type": "integer"},
                         "name": {"type": "string"},
                         "location": {"type": "string", "nullable": True},
-                        "expected_delivery_date": {
-                            "type": "string",
-                            "format": "date",
-                            "nullable": True,
-                        },
+                        "expected_delivery_date": DATE_OR_NULL,
                         "reservation_amount": MONEY,
                         "currency": {"type": "string"},
                         "description": {
@@ -389,26 +385,10 @@ def openapi_spec():
                                 "steps": {
                                     "type": "object",
                                     "properties": {
-                                        "requested": {
-                                            "type": "string",
-                                            "format": "date-time",
-                                            "nullable": True,
-                                        },
-                                        "agent_confirmed": {
-                                            "type": "string",
-                                            "format": "date-time",
-                                            "nullable": True,
-                                        },
-                                        "reserved": {
-                                            "type": "string",
-                                            "format": "date-time",
-                                            "nullable": True,
-                                        },
-                                        "closed": {
-                                            "type": "string",
-                                            "format": "date-time",
-                                            "nullable": True,
-                                        },
+                                        "requested": DATETIME_OR_NULL,
+                                        "agent_confirmed": DATETIME_OR_NULL,
+                                        "reserved": DATETIME_OR_NULL,
+                                        "closed": DATETIME_OR_NULL,
                                     },
                                 },
                                 "agent": {"type": "string", "nullable": True},
@@ -441,26 +421,10 @@ def openapi_spec():
                                 "steps": {
                                     "type": "object",
                                     "properties": {
-                                        "draft": {
-                                            "type": "string",
-                                            "format": "date-time",
-                                            "nullable": True,
-                                        },
-                                        "confirmed": {
-                                            "type": "string",
-                                            "format": "date",
-                                            "nullable": True,
-                                        },
-                                        "delivered": {
-                                            "type": "string",
-                                            "format": "date",
-                                            "nullable": True,
-                                        },
-                                        "closed": {
-                                            "type": "string",
-                                            "format": "date",
-                                            "nullable": True,
-                                        },
+                                        "draft": DATETIME_OR_NULL,
+                                        "confirmed": DATE_OR_NULL,
+                                        "delivered": DATE_OR_NULL,
+                                        "closed": DATE_OR_NULL,
                                     },
                                 },
                                 "next_installment": {
@@ -514,11 +478,7 @@ def openapi_spec():
                         "project": REF,
                         "amount": MONEY,
                         "currency": {"type": "string"},
-                        "hold_until": {
-                            "type": "string",
-                            "format": "date",
-                            "nullable": True,
-                        },
+                        "hold_until": DATE_OR_NULL,
                         "contract_id": {"type": "integer", "nullable": True},
                         "requested_on": {"type": "string", "format": "date-time"},
                     },
@@ -546,11 +506,7 @@ def openapi_spec():
                         "label": {"type": "string"},
                         "line_type": {"type": "string"},
                         "number": {"type": "integer"},
-                        "date_due": {
-                            "type": "string",
-                            "format": "date",
-                            "nullable": True,
-                        },
+                        "date_due": DATE_OR_NULL,
                         "amount": MONEY,
                         "amount_paid": MONEY,
                         "amount_residual": MONEY,

@@ -20,8 +20,8 @@ export class WorkflowSteps extends Component {
 /**
  * Builds the steps of a workflow. `order` is [[key, label], ...]; `current`
  * is the index of the step the record stands on, or the number of steps when
- * the workflow is complete; `stop` is {label, date} when it ended early,
- * placed after the last step reached.
+ * the workflow is complete; `stop` is {label, date} when it ended early:
+ * the steps reached, then the red stop, and nothing after it.
  */
 function buildSteps(order, dates, current, stop = null) {
   const steps = order.map(([key, label], index) => ({
@@ -31,11 +31,13 @@ function buildSteps(order, dates, current, stop = null) {
     status: index < current ? "done" : index === current ? "now" : "todo",
   }));
   if (stop) {
-    const at = Math.min(current + 1, steps.length - 1);
-    for (let index = 0; index < steps.length; index++) {
-      steps[index].status = index <= current ? "done" : "todo";
-    }
-    steps[at] = {key: "stop", label: stop.label, date: stop.date, status: "stop"};
+    const reached = steps
+      .slice(0, current + 1)
+      .map((step) => ({...step, status: "done"}));
+    return [
+      ...reached,
+      {key: "stop", label: stop.label, date: stop.date, status: "stop"},
+    ];
   }
   return steps;
 }
@@ -54,8 +56,13 @@ export function reservationSteps(reservation) {
   if (state in position) {
     return buildSteps(order, {...dates, converted: dates.closed}, position[state]);
   }
-  // Rejected or expired: after the last step it reached.
-  const reached = dates.reserved ? 2 : dates.agent_confirmed ? 1 : 0;
+  // Rejected or expired: after the last step it reached. Only a held
+  // reservation expires (BR-53), so an expired one was at least confirmed,
+  // also when it is older than its step dates.
+  let reached = dates.reserved ? 2 : dates.agent_confirmed ? 1 : 0;
+  if (state === "expired") {
+    reached = Math.max(reached, 1);
+  }
   const label = state === "expired" ? _t("Expired") : _t("Rejected");
   return buildSteps(order, dates, reached, {label, date: dates.closed});
 }
@@ -73,7 +80,9 @@ export function contractSteps(contract) {
   if (contract.state in position) {
     return buildSteps(order, dates, position[contract.state]);
   }
-  const reached = dates.delivered ? 2 : dates.confirmed ? 1 : 0;
+  // Cancelled: a delivered contract cannot be cancelled (BR-32), so it
+  // went no further than confirmed, even if a delivery date was typed.
+  const reached = dates.confirmed ? 1 : 0;
   return buildSteps(order, dates, reached, {
     label: _t("Cancelled"),
     date: dates.closed,
