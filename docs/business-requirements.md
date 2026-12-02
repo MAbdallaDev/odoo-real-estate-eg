@@ -838,7 +838,7 @@ illustrative, which is why it is a company setting: a real developer sets it wit
 | Hoda Samir | Collections officer |
 | Tarek Mansour | Accountant |
 
-Customers in demo data are generated, with obviously fictional names and national IDs.
+Customers in demo data are generated: invented names and national IDs.
 
 ### 6.6 Worked examples (these are test fixtures)
 
