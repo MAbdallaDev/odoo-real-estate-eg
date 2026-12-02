@@ -6,10 +6,10 @@
 
     Two customers of the real_estate_eg demo get a portal account
     (password "demo"):
-      - mona     Mona Fictional Ragab: a confirmed contract paid on time, a
+      - mona     Mona Ragab: a confirmed contract paid on time, a
                  request waiting, a request confirmed by the agent, a request
                  rejected (the unit went to Youssef).
-      - youssef  Youssef Fictional Kamel: a contract at risk with overdue
+      - youssef  Youssef Kamel: a contract at risk with overdue
                  lines, a reserved unit, an expired hold, and a reservation
                  turned into a draft contract.
     The reservations are made by demo/real_estate_portal_demo.py.
