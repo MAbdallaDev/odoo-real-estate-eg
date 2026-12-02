@@ -646,7 +646,7 @@ class PortalApi(http.Controller):
     @_route("contracts")
     @api_endpoint
     def list_contracts(self, **kwargs):
-        return self._page("real.estate.contract", [], self._contract, kwargs)
+        return self._page("real.estate.contract", [], self._contract_details, kwargs)
 
     @_route("contracts/<int:contract_id>")
     @api_endpoint

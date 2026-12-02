@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" ?>
-<!-- US-16: the OWL templates of the customer pages (static/src/js). -->
+<!-- US-16 / US-19: the OWL templates of the customer pages (static/src/js). -->
 <templates xml:space="preserve">
     <t t-name="real_estate_eg_portal.Pager">
         <nav
@@ -35,65 +35,201 @@
         </div>
     </t>
 
-    <!-- AC-16.2 -->
+    <!-- US-19: the page title and its one line of help. -->
+    <t t-name="real_estate_eg_portal.PageTitle">
+        <div class="mb-3">
+            <h1 class="h3 mb-1"><t t-slot="title" /></h1>
+            <p class="text-muted mb-0"><t t-slot="default" /></p>
+        </div>
+    </t>
+
+    <!-- US-19: a thin row of steps for a card (the reservation list). The
+         current step carries aria-current, as in WorkflowSteps. -->
+    <t t-name="real_estate_eg_portal.StepBar">
+        <ol class="o_re_stepbar" t-attf-style="--re-steps: {{ props.steps.length }}">
+            <li
+        t-foreach="props.steps"
+        t-as="step"
+        t-key="step.key"
+        t-attf-class="o_re_stepbar_{{ step.status }}"
+        t-att-aria-current="step.status === 'now' ? 'step' : false"
+      >
+                <span class="o_re_stepbar_line" aria-hidden="true" />
+                <span class="o_re_stepbar_label" t-esc="step.label" />
+            </li>
+        </ol>
+    </t>
+
+    <!-- US-19: the summary on top of /my (next payment, unit, requests),
+         read from the contracts and reservations endpoints. -->
+    <t t-name="real_estate_eg_portal.HomeSummary">
+        <section
+      t-if="!state.loading and (state.contract or state.open.length)"
+      class="row g-3 mt-2 mb-2"
+      aria-label="Summary"
+    >
+            <div t-if="state.next" class="col-lg-4">
+                <div class="o_re_card o_re_hero h-100">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <span class="o_re_eyebrow">Next payment</span>
+                        <span class="o_re_hero_pill">
+                            <t t-if="state.nextDays === 0">due today</t>
+                            <t t-else="">in <t t-esc="state.nextDays" /> days</t>
+                        </span>
+                    </div>
+                    <div
+            class="o_re_big"
+            t-esc="formatMoney(state.next.amount, state.next.currency)"
+          />
+                    <div class="small mt-2">
+                        <t t-esc="state.next.label" /> · due <strong
+              t-esc="formatDate(state.next.date_due)"
+            /><br />
+                        Contract <t t-esc="state.next.reference" />
+                    </div>
+                    <a
+            class="btn btn-light btn-sm mt-3"
+            t-attf-href="/my/real-estate/contracts/{{ state.next.contract_id }}"
+          >View payment schedule</a>
+                </div>
+            </div>
+            <div t-if="state.contract" class="col-md-6 col-lg-4">
+                <a
+          class="o_re_card o_re_tile h-100 d-flex flex-column gap-2"
+          t-attf-href="/my/real-estate/contracts/{{ state.contract.id }}"
+        >
+                    <div
+            class="d-flex justify-content-between align-items-center gap-2"
+          >
+                        <span class="o_re_eyebrow">My unit</span>
+                        <span
+              t-attf-class="badge {{ contractState(state.contract.state).badge }}"
+              t-esc="contractState(state.contract.state).label"
+            />
+                    </div>
+                    <div>
+                        <div class="h5 mb-0" t-esc="state.contract.unit.name" />
+                        <div
+              class="small text-muted"
+              t-esc="state.contract.project.name"
+            />
+                    </div>
+                    <div class="mt-auto">
+                        <div class="progress o_re_progress">
+                            <div
+                class="progress-bar bg-success"
+                role="progressbar"
+                t-attf-style="width: {{ paidPercent(state.contract) }}%"
+                t-att-aria-valuenow="paidPercent(state.contract)"
+                aria-valuemin="0"
+                aria-valuemax="100"
+              />
+                        </div>
+                        <div
+              class="d-flex justify-content-between small text-muted mt-1"
+            >
+                            <span><strong class="text-body"><t
+                    t-esc="formatMoney(state.contract.amount_paid, state.contract.currency)"
+                  /></strong> paid (<t t-esc="paidPercent(state.contract)" />%)</span>
+                            <span>of <t
+                  t-esc="formatMoney(state.contract.price)"
+                /></span>
+                        </div>
+                    </div>
+                    <div
+            t-if="state.contract.overdue_amount"
+            class="small fw-semibold text-danger"
+          >
+                        <t
+              t-esc="formatMoney(state.contract.overdue_amount, state.contract.currency)"
+            /> overdue
+                    </div>
+                    <div t-else="" class="small fw-semibold text-success">
+                        No overdue amount
+                    </div>
+                </a>
+            </div>
+            <div t-if="state.open.length" class="col-md-6 col-lg-4">
+                <a
+          class="o_re_card o_re_tile h-100 d-flex flex-column gap-2"
+          href="/my/real-estate/reservations"
+        >
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span class="o_re_eyebrow">Open requests</span>
+                        <span class="small text-muted">
+                            <t t-esc="state.open.length" /> of 5 allowed
+                        </span>
+                    </div>
+                    <div
+            t-foreach="state.open.slice(0, 2)"
+            t-as="reservation"
+            t-key="reservation.id"
+            class="o_re_row d-flex justify-content-between align-items-center gap-2"
+          >
+                        <div class="min-w-0">
+                            <div
+                class="fw-semibold small"
+                t-esc="reservation.unit.name"
+              />
+                            <div class="small text-muted">
+                                <t t-esc="reservation.project.name" />
+                                <t t-if="reservation.hold_until"> · held until <t
+                    t-esc="formatDate(reservation.hold_until)"
+                  /></t>
+                            </div>
+                        </div>
+                        <span
+              t-attf-class="badge {{ reservationState(reservation.state).badge }}"
+              t-esc="reservationState(reservation.state).label"
+            />
+                    </div>
+                </a>
+            </div>
+        </section>
+    </t>
+
+    <!-- AC-16.2 / US-19: the available units. -->
     <t t-name="real_estate_eg_portal.UnitList">
+        <PageTitle>
+            <t t-set-slot="title">Available units</t>
+            <t
+        t-esc="state.meta.total"
+      /> units. Send a request and your sales agent calls you.
+        </PageTitle>
         <RequestSent t-if="state.sent" reservation="state.sent" />
 
-        <div t-if="state.banners.length" class="row g-3 mb-4">
-            <div
-        t-foreach="state.banners"
+        <div class="d-flex flex-wrap gap-2 mb-3" role="group" aria-label="Project">
+            <button
+        type="button"
+        t-attf-class="btn o_re_chip {{ isProject('') ? 'active' : '' }}"
+        t-att-aria-pressed="isProject('') ? 'true' : 'false'"
+        t-on-click="() => this.pickProject('')"
+      >
+                All projects
+                <span t-if="totalAvailable" class="o_re_count" t-esc="totalAvailable" />
+            </button>
+            <button
+        t-foreach="props.projects"
         t-as="project"
         t-key="project.id"
-        class="col-md-6"
+        type="button"
+        t-attf-class="btn o_re_chip {{ isProject(project.id) ? 'active' : '' }}"
+        t-att-aria-pressed="isProject(project.id) ? 'true' : 'false'"
+        t-on-click="() => this.pickProject(project.id)"
       >
-                <button
-          type="button"
-          class="o_re_banner btn p-0 w-100 text-start"
-          t-on-click="() => this.filterProject(project)"
-        >
-                    <img
-            t-if="project.image_url"
-            t-att-src="project.image_url"
-            t-att-alt="project.name"
-            loading="lazy"
-          />
-                    <span class="o_re_banner_text">
-                        <strong t-esc="project.name" />
-                        <span>
-                            <t t-if="project.location"><t
-                  t-esc="project.location"
-                /> · </t>
-                            <t t-esc="project.available_units" /> available units
-                        </span>
-                    </span>
-                </button>
-            </div>
+                <t t-esc="project.name" />
+                <span
+          t-if="projectCount(project.id) !== null"
+          class="o_re_count"
+          t-esc="projectCount(project.id)"
+        />
+            </button>
         </div>
 
-        <div class="row g-2 align-items-end mb-3">
-            <div class="col-sm-4">
-                <label class="form-label small text-muted mb-1" for="re_project">
-                    Project
-                </label>
-                <select
-          id="re_project"
-          class="form-select"
-          t-model="state.filters.project_id"
-          t-on-change="onFilter"
-        >
-                    <option value="">All projects</option>
-                    <option
-            t-foreach="props.projects"
-            t-as="project"
-            t-key="project.id"
-            t-att-value="project.id"
-            t-esc="project.name"
-          />
-                </select>
-            </div>
-            <div class="col-sm-3">
+        <div class="o_re_card o_re_filters row g-2 align-items-end mb-3">
+            <div class="col-sm-6 col-md-3">
                 <label
-          class="form-label small text-muted mb-1"
+          class="form-label small text-muted fw-semibold mb-1"
           for="re_type"
         >Type</label>
                 <select
@@ -112,10 +248,11 @@
           />
                 </select>
             </div>
-            <div class="col-sm-3">
-                <label class="form-label small text-muted mb-1" for="re_bedrooms">
-                    Bedrooms
-                </label>
+            <div class="col-sm-6 col-md-3">
+                <label
+          class="form-label small text-muted fw-semibold mb-1"
+          for="re_bedrooms"
+        >Bedrooms</label>
                 <select
           id="re_bedrooms"
           class="form-select"
@@ -131,9 +268,6 @@
             t-esc="count"
           />
                 </select>
-            </div>
-            <div class="col-sm-2 text-sm-end small text-muted">
-                <t t-esc="state.meta.total" /> units
             </div>
         </div>
 
@@ -151,7 +285,7 @@
         t-key="unit.id"
         class="col-md-6 col-lg-4"
       >
-                <div class="card h-100 o_re_unit_card">
+                <article class="o_re_card o_re_unit_card h-100 d-flex flex-column">
                     <a
             class="o_re_unit_photo"
             t-attf-href="/my/real-estate/units/{{ unit.id }}"
@@ -163,36 +297,47 @@
               loading="lazy"
             />
                         <span t-else="" class="o_re_no_photo fa fa-building-o" />
-                        <span
-              class="o_re_price_tag"
-              t-esc="formatMoney(unit.list_price, unit.currency)"
-            />
+                        <span class="o_re_kind" t-esc="unitTypeLabel(unit.unit_type)" />
                     </a>
-                    <div class="card-body d-flex flex-column">
-                        <div class="d-flex justify-content-between align-items-start">
-                            <h6 class="mb-0" t-esc="unit.code" />
-                            <span class="badge text-bg-success">Available</span>
+                    <div class="p-3 d-flex flex-column gap-2 flex-fill">
+                        <div>
+                            <div
+                class="h5 mb-0"
+                t-esc="formatMoney(unit.list_price, unit.currency)"
+              />
+                            <div class="small text-muted">
+                                <t t-esc="unit.code" /> · <t
+                  t-esc="unit.project.name"
+                />
+                            </div>
                         </div>
-                        <div class="small text-muted mb-2" t-esc="unit.project.name" />
-                        <div class="small mb-3">
-                            <t t-esc="unitTypeLabel(unit.unit_type)" /> ·
-                            <t t-esc="unit.bedrooms" /> bedrooms ·
-                            <t t-esc="unit.area" /> m² · floor <t t-esc="unit.floor" />
+                        <div class="o_re_meta small">
+                            <span t-if="unit.bedrooms > 0">
+                                <i class="fa fa-bed" aria-hidden="true" />
+                                <t t-esc="unit.bedrooms" /> bed
+                            </span>
+                            <span>
+                                <i class="fa fa-arrows-alt" aria-hidden="true" />
+                                <t t-esc="unit.area" /> m²
+                            </span>
+                            <span>
+                                <i class="fa fa-building-o" aria-hidden="true" />
+                                <t t-if="unit.floor === 0">Ground floor</t>
+                                <t t-else="">Floor <t t-esc="unit.floor" /></t>
+                            </span>
                         </div>
-                        <div class="d-flex gap-2 mt-auto">
+                        <div class="d-flex gap-2 mt-auto pt-1">
                             <a
-                class="btn btn-light btn-sm flex-fill"
+                class="btn btn-outline-secondary flex-fill"
                 t-attf-href="/my/real-estate/units/{{ unit.id }}"
-              >View details</a>
+              >Details</a>
                             <button
-                class="btn btn-primary btn-sm flex-fill"
+                class="btn btn-primary flex-fill"
                 t-on-click="() => this.open(unit)"
-              >
-                                <i class="fa fa-bookmark-o me-1" />Request
-                            </button>
+              >Request</button>
                         </div>
                     </div>
-                </div>
+                </article>
             </div>
         </div>
         <Pager meta="state.meta" onChange.bind="onPage" />
@@ -225,7 +370,7 @@
         </div>
     </t>
 
-    <!-- US-17 / BR-63: one unit's page. -->
+    <!-- US-17 / BR-63 / US-19: one unit's page. -->
     <t t-name="real_estate_eg_portal.UnitDetail">
         <t t-call="real_estate_eg_portal.Loading" />
         <t t-set="unit" t-value="state.unit" />
@@ -235,15 +380,15 @@
         class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-3"
       >
                 <div>
-                    <div class="small text-muted text-uppercase">
+                    <div class="o_re_eyebrow">
                         <t t-esc="unit.project.name" />
                         <t t-if="unit.project.location"> · <t
                 t-esc="unit.project.location"
               /></t>
                     </div>
-                    <h3 class="mb-0"><t t-esc="unitTypeLabel" /> <t
+                    <h1 class="h3 mb-0"><t t-esc="unitTypeLabel" /> <t
               t-esc="unit.code"
-            /></h3>
+            /></h1>
                 </div>
                 <span
           t-attf-class="badge fs-6 {{ unitState.badge }}"
@@ -253,39 +398,64 @@
             <div class="row g-4">
                 <div class="col-lg-8">
                     <div t-if="unit.images.length" class="o_re_gallery">
-                        <img
-              class="o_re_gallery_main rounded"
-              t-att-src="unit.images[state.photo].url"
-              t-att-alt="unit.images[state.photo].caption or unit.code"
-            />
-                        <div t-if="unit.images.length > 1" class="o_re_gallery_thumbs">
-                            <button
-                t-foreach="unit.images"
-                t-as="image"
-                t-key="image.id"
-                type="button"
-                t-attf-class="btn p-0 {{ image_index === state.photo ? 'active' : '' }}"
-                t-att-aria-label="image.caption or ('Photo ' + (image_index + 1))"
-                t-on-click="() => this.showPhoto(image_index)"
-              >
+                        <div class="o_re_gallery_grid">
+                            <figure class="o_re_gallery_hero mb-0">
                                 <img
-                  t-att-src="image.thumbnail_url"
-                  alt=""
-                  loading="lazy"
+                  class="o_re_gallery_main"
+                  t-att-src="unit.images[state.photo].url"
+                  t-att-alt="unit.images[state.photo].caption or unit.code"
                 />
-                            </button>
+                                <figcaption class="o_re_gallery_count">
+                                    <t t-esc="state.photo + 1" /> / <t
+                    t-esc="unit.images.length"
+                  />
+                                    <t t-if="unit.images[state.photo].caption"> · <t
+                      t-esc="unit.images[state.photo].caption"
+                    /></t>
+                                </figcaption>
+                            </figure>
+                            <div
+                t-if="unit.images.length > 1 or unit.floor_plan_url"
+                class="o_re_gallery_thumbs"
+              >
+                                <button
+                  t-foreach="unit.images.slice(0, 4)"
+                  t-as="image"
+                  t-key="image.id"
+                  type="button"
+                  t-attf-class="btn p-0 {{ image_index === state.photo ? 'active' : '' }}"
+                  t-att-aria-label="image.caption or ('Photo ' + (image_index + 1))"
+                  t-att-aria-pressed="image_index === state.photo ? 'true' : 'false'"
+                  t-on-click="() => this.showPhoto(image_index)"
+                >
+                                    <img
+                    t-att-src="image.thumbnail_url"
+                    alt=""
+                    loading="lazy"
+                  />
+                                </button>
+                                <a
+                  t-if="unit.floor_plan_url"
+                  class="o_re_plan_tile"
+                  t-att-href="unit.floor_plan_url"
+                  target="_blank"
+                >
+                                    <i
+                    class="fa fa-th-large fa-lg"
+                    aria-hidden="true"
+                  />
+                                    Floor plan
+                                </a>
+                            </div>
                         </div>
-                        <div
-              t-if="unit.images[state.photo].caption"
-              class="small text-muted mt-1"
-              t-esc="unit.images[state.photo].caption"
-            />
                     </div>
 
-                    <div class="o_re_facts mt-4">
+                    <div class="o_re_card o_re_facts mt-4">
                         <div><span>Type</span><b t-esc="unitTypeLabel" /></div>
                         <div><span>Area</span><b><t t-esc="unit.area" /> m²</b></div>
-                        <div><span>Bedrooms</span><b t-esc="unit.bedrooms" /></div>
+                        <div t-if="unit.bedrooms > 0">
+                            <span>Bedrooms</span><b t-esc="unit.bedrooms" />
+                        </div>
                         <div><span>Floor</span><b t-esc="unit.floor" /></div>
                         <div>
                             <span>Price per m²</span>
@@ -300,7 +470,7 @@
                     </div>
 
                     <t t-if="unit.floor_plan_url">
-                        <h5 class="mt-4">Floor plan</h5>
+                        <h2 class="h5 mt-4">Floor plan</h2>
                         <a t-att-href="unit.floor_plan_url" target="_blank">
                             <img
                 class="o_re_floor_plan rounded border w-100"
@@ -312,111 +482,112 @@
                     </t>
 
                     <t t-if="unit.plans.length">
-                        <h5 class="mt-4">Payment plans</h5>
-                        <p class="small text-muted">
-                            The plans this project is sold with, worked out on this unit's
-                            price for a contract signed today. The agent agrees the final
-                            plan with you.
-                        </p>
-                        <div class="d-flex flex-wrap gap-2 mb-2" role="tablist">
-                            <button
-                t-foreach="unit.plans"
-                t-as="plan"
-                t-key="plan.id"
-                type="button"
-                role="tab"
-                t-att-aria-selected="plan_index === state.plan ? 'true' : 'false'"
-                t-attf-class="btn btn-sm rounded-pill {{ plan_index === state.plan ? 'btn-primary' : 'btn-outline-secondary' }}"
-                t-on-click="() => this.showPlan(plan_index)"
-                t-esc="plan.name"
-              />
-                        </div>
-                        <t t-set="plan" t-value="currentPlan" />
-                        <div class="card">
-                            <div class="card-body">
-                                <div class="o_re_plan_grid">
-                                    <div>
-                                        <span>
-                                            Down payment (<t
-                        t-esc="plan.down_payment_percent"
-                      />%)
-                                        </span>
-                                        <b
-                      t-esc="formatMoney(plan.down_payment, unit.currency)"
-                    />
-                                    </div>
-                                    <div t-if="plan.installment_count">
-                                        <span>
-                                            <t
-                        t-esc="plan.installment_count"
-                      /> installments,
-                                            <t t-esc="frequencyLabel(plan.frequency)" />
-                                        </span>
-                                        <b
-                      t-esc="formatMoney(plan.installment_amount, unit.currency)"
-                    />
-                                        <span
-                      t-if="plan.last_installment_amount !== plan.installment_amount"
-                    >
-                                            last one
-                                            <t
-                        t-esc="formatMoney(plan.last_installment_amount, unit.currency)"
-                      />
-                                        </span>
-                                    </div>
-                                    <div t-if="plan.installment_count">
-                                        <span>First installment</span>
-                                        <b>
-                                            <t
-                        t-esc="plan.first_installment_months"
-                      /> months
-                                            after signing
-                                        </b>
-                                    </div>
-                                    <div t-if="plan.maintenance">
-                                        <span>
-                                            Maintenance deposit
-                                            (<t t-esc="plan.maintenance_percent" />%)
-                                        </span>
-                                        <b
-                      t-esc="formatMoney(plan.maintenance, unit.currency)"
-                    />
-                                        <span
-                      t-if="plan.maintenance_due === 'signing'"
-                    >at signing</span>
-                                        <span t-else="">at delivery</span>
-                                    </div>
-                                </div>
-                                <div class="o_re_plan_bar" aria-hidden="true">
-                                    <i
-                    t-foreach="planShares(plan)"
-                    t-as="share"
-                    t-key="share[0]"
-                    t-att-class="share[0]"
-                    t-attf-style="width: {{ share[1] }}%"
+                        <div class="o_re_card mt-4">
+                            <div
+                class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2"
+              >
+                                <h2 class="h5 mb-0">Payment plans</h2>
+                                <div class="o_re_seg" role="tablist">
+                                    <button
+                    t-foreach="unit.plans"
+                    t-as="plan"
+                    t-key="plan.id"
+                    type="button"
+                    role="tab"
+                    t-att-aria-selected="plan_index === state.plan ? 'true' : 'false'"
+                    t-attf-class="btn btn-sm {{ plan_index === state.plan ? 'active' : '' }}"
+                    t-on-click="() => this.showPlan(plan_index)"
+                    t-esc="plan.name"
                   />
                                 </div>
-                                <div class="o_re_plan_legend small text-muted">
-                                    <span><i class="o_re_bar_down" />Down payment</span>
-                                    <span><i
-                      class="o_re_bar_installments"
-                    />Installments</span>
-                                    <span><i
-                      class="o_re_bar_maintenance"
-                    />Maintenance</span>
-                                </div>
-                                <p class="small text-muted mt-3 mb-0">
-                                    Total <t
-                    t-esc="formatMoney(plan.total, unit.currency)"
-                  />,
-                                    the maintenance deposit included.
-                                </p>
                             </div>
+                            <p class="small text-muted">
+                                The plans this project is sold with, worked out on this unit's
+                                price for a contract signed today. The agent agrees the final
+                                plan with you.
+                            </p>
+                            <t t-set="plan" t-value="currentPlan" />
+                            <div class="o_re_plan_grid">
+                                <div>
+                                    <span>
+                                        Down payment (<t
+                      t-esc="plan.down_payment_percent"
+                    />%)
+                                    </span>
+                                    <b
+                    t-esc="formatMoney(plan.down_payment, unit.currency)"
+                  />
+                                </div>
+                                <div t-if="plan.installment_count">
+                                    <span>
+                                        <t
+                      t-esc="plan.installment_count"
+                    /> installments,
+                                        <t t-esc="frequencyLabel(plan.frequency)" />
+                                    </span>
+                                    <b
+                    t-esc="formatMoney(plan.installment_amount, unit.currency)"
+                  />
+                                    <span
+                    t-if="plan.last_installment_amount !== plan.installment_amount"
+                  >
+                                        last one
+                                        <t
+                      t-esc="formatMoney(plan.last_installment_amount, unit.currency)"
+                    />
+                                    </span>
+                                </div>
+                                <div t-if="plan.installment_count">
+                                    <span>First installment</span>
+                                    <b>
+                                        <t
+                      t-esc="plan.first_installment_months"
+                    /> months
+                                        after signing
+                                    </b>
+                                </div>
+                                <div t-if="plan.maintenance">
+                                    <span>
+                                        Maintenance deposit
+                                        (<t t-esc="plan.maintenance_percent" />%)
+                                    </span>
+                                    <b
+                    t-esc="formatMoney(plan.maintenance, unit.currency)"
+                  />
+                                    <span
+                    t-if="plan.maintenance_due === 'signing'"
+                  >at signing</span>
+                                    <span t-else="">at delivery</span>
+                                </div>
+                            </div>
+                            <div class="o_re_plan_bar" aria-hidden="true">
+                                <i
+                  t-foreach="planShares(plan)"
+                  t-as="share"
+                  t-key="share[0]"
+                  t-att-class="share[0]"
+                  t-attf-style="width: {{ share[1] }}%"
+                />
+                            </div>
+                            <div class="o_re_plan_legend small text-muted">
+                                <span><i class="o_re_bar_down" />Down payment</span>
+                                <span><i
+                    class="o_re_bar_installments"
+                  />Installments</span>
+                                <span><i
+                    class="o_re_bar_maintenance"
+                  />Maintenance</span>
+                            </div>
+                            <p class="small text-muted mt-3 mb-0">
+                                Total <t
+                  t-esc="formatMoney(plan.total, unit.currency)"
+                />,
+                                the maintenance deposit included.
+                            </p>
                         </div>
                     </t>
 
-                    <h5 class="mt-4">About the project</h5>
-                    <div class="card overflow-hidden">
+                    <div class="o_re_card mt-4 p-0 overflow-hidden">
                         <div class="d-flex flex-wrap">
                             <img
                 t-if="unit.project.image_url"
@@ -425,8 +596,10 @@
                 t-att-alt="unit.project.name"
                 loading="lazy"
               />
-                            <div class="card-body o_re_project_text">
-                                <h6 t-esc="unit.project.name" />
+                            <div class="p-3 o_re_project_text">
+                                <h2 class="h5">About <t
+                    t-esc="unit.project.name"
+                  /></h2>
                                 <p class="small text-muted mb-2">
                                     <t t-esc="unit.project.location" />
                                     <t t-if="unit.project.expected_delivery_date">
@@ -447,50 +620,44 @@
                 </div>
 
                 <div class="col-lg-4">
-                    <div class="card o_re_buy_box">
-                        <div class="card-body">
-                            <div class="small text-muted">List price</div>
-                            <div
-                class="fs-3 fw-bold"
-                t-esc="formatMoney(unit.list_price, unit.currency)"
-              />
-                            <div class="small text-muted mb-3">
-                                <t
-                  t-esc="formatMoney(unit.price_per_sqm, unit.currency)"
-                /> / m²
-                            </div>
-                            <div
-                t-if="lowestDownPayment !== null"
-                class="d-flex justify-content-between border-top py-2 small"
-              >
-                                <span class="text-muted">Down payment from</span>
-                                <b
-                  t-esc="formatMoney(lowestDownPayment, unit.currency)"
-                />
-                            </div>
-                            <div
-                class="d-flex justify-content-between border-top py-2 small"
-              >
-                                <span class="text-muted">Reservation amount</span>
-                                <b
-                  t-esc="formatMoney(unit.project.reservation_amount, unit.currency)"
-                />
-                            </div>
-                            <t t-if="unit.state === 'available'">
-                                <button
-                  class="btn btn-primary w-100 mt-3"
-                  t-on-click="() => this.openRequest()"
-                >
-                                    <i
-                    class="fa fa-bookmark-o me-1"
-                  />Request reservation
-                                </button>
-                                <p class="small text-muted mt-2 mb-0">
-                                    A request, not a booking: the project's sales agent
-                                    calls you. When the agent confirms, the unit is held for you for a few days while you pay the reservation amount.
-                                </p>
-                            </t>
+                    <div class="o_re_card o_re_buy_box">
+                        <div class="small text-muted">List price</div>
+                        <div
+              class="fs-3 fw-bold"
+              t-esc="formatMoney(unit.list_price, unit.currency)"
+            />
+                        <div class="small text-muted mb-3">
+                            <t
+                t-esc="formatMoney(unit.price_per_sqm, unit.currency)"
+              /> / m²
                         </div>
+                        <div
+              t-if="lowestDownPayment !== null"
+              class="d-flex justify-content-between border-top py-2 small"
+            >
+                            <span class="text-muted">Down payment from</span>
+                            <b t-esc="formatMoney(lowestDownPayment, unit.currency)" />
+                        </div>
+                        <div
+              class="d-flex justify-content-between border-top py-2 small"
+            >
+                            <span class="text-muted">Reservation amount</span>
+                            <b
+                t-esc="formatMoney(unit.project.reservation_amount, unit.currency)"
+              />
+                        </div>
+                        <t t-if="unit.state === 'available'">
+                            <button
+                class="btn btn-primary w-100 mt-3"
+                t-on-click="() => this.openRequest()"
+              >
+                                Request reservation
+                            </button>
+                            <p class="small text-muted mt-2 mb-0">
+                                A request, not a booking: the project's sales agent
+                                calls you. When the agent confirms, the unit is held for you for a few days while you pay the reservation amount.
+                            </p>
+                        </t>
                     </div>
                 </div>
             </div>
@@ -503,7 +670,7 @@
         </t>
     </t>
 
-    <!-- AC-16.2: the request dialog. -->
+    <!-- AC-16.2 / US-19: the request dialog. -->
     <t t-name="real_estate_eg_portal.ReserveForm">
         <div
       class="modal d-block o_re_modal"
@@ -512,9 +679,9 @@
       aria-modal="true"
     >
             <div class="modal-dialog modal-dialog-centered">
-                <form class="modal-content" t-on-submit.prevent="send">
+                <form class="modal-content o_re_dialog" t-on-submit.prevent="send">
                     <div class="modal-header">
-                        <h5 class="modal-title">Request a reservation</h5>
+                        <h2 class="modal-title h5">Request a reservation</h2>
                         <button
               type="button"
               class="btn-close"
@@ -523,12 +690,20 @@
             />
                     </div>
                     <div class="modal-body">
-                        <div class="bg-light rounded p-2 mb-3 small">
-                            <strong t-esc="props.unit.code" /> ·
-                            <t t-esc="props.unit.project.name" /> ·
-                            <t t-esc="props.unit.bedrooms" /> bedrooms ·
-                            <t t-esc="props.unit.area" /> m² ·
-                            <strong
+                        <div class="o_re_summary rounded p-3 mb-3">
+                            <div class="fw-bold">
+                                <t t-esc="props.unit.code" /> · <t
+                  t-esc="props.unit.project.name"
+                />
+                            </div>
+                            <div class="small text-muted">
+                                <t t-if="props.unit.bedrooms > 0"><t
+                    t-esc="props.unit.bedrooms"
+                  /> bedrooms · </t>
+                                <t t-esc="props.unit.area" /> m²
+                            </div>
+                            <div
+                class="fw-bold"
                 t-esc="formatMoney(props.unit.list_price, props.unit.currency)"
               />
                         </div>
@@ -543,37 +718,37 @@
             >
                             <t t-esc="state.error" />
                         </div>
-                        <div class="mb-2">
-                            <div class="form-label">Nationality</div>
-                            <div class="form-check form-check-inline">
+                        <div class="mb-3">
+                            <div class="form-label fw-semibold">Nationality</div>
+                            <div class="d-flex gap-2">
                                 <input
                   id="re_nat_eg"
-                  class="form-check-input"
+                  class="btn-check"
                   type="radio"
                   value="egyptian"
                   t-model="state.nationality"
                 />
-                                <label class="form-check-label" for="re_nat_eg">
-                                    Egyptian
-                                </label>
-                            </div>
-                            <div class="form-check form-check-inline">
+                                <label
+                  class="btn btn-outline-primary flex-fill"
+                  for="re_nat_eg"
+                >Egyptian</label>
                                 <input
                   id="re_nat_foreign"
-                  class="form-check-input"
+                  class="btn-check"
                   type="radio"
                   value="foreign"
                   t-model="state.nationality"
                 />
-                                <label class="form-check-label" for="re_nat_foreign">
-                                    Foreign
-                                </label>
+                                <label
+                  class="btn btn-outline-primary flex-fill"
+                  for="re_nat_foreign"
+                >Foreign</label>
                             </div>
                         </div>
-                        <div t-if="state.nationality === 'egyptian'" class="mb-2">
-                            <label class="form-label" for="re_national_id">
+                        <div t-if="state.nationality === 'egyptian'" class="mb-3">
+                            <label class="form-label fw-semibold" for="re_national_id">
                                 National ID <span
-                  class="small text-muted"
+                  class="small text-muted fw-normal"
                 >(14 digits)</span>
                             </label>
                             <input
@@ -585,9 +760,9 @@
                 t-model="state.nationalId"
               />
                         </div>
-                        <div t-else="" class="mb-2">
+                        <div t-else="" class="mb-3">
                             <label
-                class="form-label"
+                class="form-label fw-semibold"
                 for="re_passport"
               >Passport number</label>
                             <input
@@ -598,9 +773,11 @@
                 t-model="state.passport"
               />
                         </div>
-                        <div class="mb-2">
-                            <label class="form-label" for="re_note">
-                                Note <span class="small text-muted">(optional)</span>
+                        <div class="mb-1">
+                            <label class="form-label fw-semibold" for="re_note">
+                                Note <span
+                  class="small text-muted fw-normal"
+                >(optional)</span>
                             </label>
                             <textarea
                 id="re_note"
@@ -635,7 +812,10 @@
 
     <!-- US-18 / BR-64: a workflow as a row of steps; the current one pulses. -->
     <t t-name="real_estate_eg_portal.WorkflowSteps">
-        <ol class="o_re_steps mb-3" t-attf-style="--re-steps: {{ props.steps.length }}">
+        <ol
+      class="o_re_steps o_re_card mb-3"
+      t-attf-style="--re-steps: {{ props.steps.length }}"
+    >
             <li
         t-foreach="props.steps"
         t-as="step"
@@ -654,7 +834,7 @@
         </ol>
     </t>
 
-    <!-- US-18 / BR-65: one reservation's page. -->
+    <!-- US-18 / BR-65 / US-19: one reservation's page. -->
     <t t-name="real_estate_eg_portal.ReservationDetail">
         <t t-call="real_estate_eg_portal.Loading" />
         <t t-set="reservation" t-value="state.reservation" />
@@ -663,8 +843,15 @@
         class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-3"
       >
                 <div>
-                    <div class="small text-muted text-uppercase">Reservation</div>
-                    <h3 class="mb-0" t-esc="reservation.reference" />
+                    <div class="o_re_eyebrow">
+                        Reservation <t t-esc="reservation.reference" />
+                    </div>
+                    <h1 class="h3 mb-0">
+                        <t t-if="reservation.unit_details"><t
+                t-esc="unitTypeLabel(reservation.unit_details.unit_type)"
+              /> </t>
+                        <t t-esc="reservation.unit.name" />
+                    </h1>
                 </div>
                 <span
           t-attf-class="badge fs-6 {{ reservationState(reservation.state).badge }}"
@@ -674,7 +861,9 @@
             <WorkflowSteps steps="steps" />
             <div class="row g-4">
                 <div class="col-lg-8">
-                    <div class="o_re_next mb-3">
+                    <div
+            t-attf-class="o_re_next mb-3 {{ reservation.state === 'agent_confirmed' ? 'o_re_next_warn' : '' }}"
+          >
                         <t t-if="reservation.state === 'requested'">
                             <strong>Waiting for your sales agent</strong>
                             <div class="small">
@@ -685,7 +874,7 @@
                             </div>
                         </t>
                         <t t-elif="reservation.state === 'agent_confirmed'">
-                            <strong>
+                            <strong class="fs-5">
                                 Pay the reservation amount
                                 <t t-if="reservation.hold_until">
                                     by <t t-esc="formatDate(reservation.hold_until)" />
@@ -699,6 +888,30 @@
                                 at the sales office or by bank transfer; the sales manager then
                                 confirms your reservation. If it is not paid in time, the hold
                                 ends.
+                            </div>
+                            <div t-if="holdPercent !== null" class="mt-2">
+                                <div class="progress o_re_progress o_re_progress_warn">
+                                    <div
+                    class="progress-bar"
+                    role="progressbar"
+                    t-attf-style="width: {{ holdPercent }}%"
+                    t-att-aria-valuenow="holdPercent"
+                    aria-valuemin="0"
+                    aria-valuemax="100"
+                  />
+                                </div>
+                                <div
+                  class="d-flex justify-content-between small text-muted mt-1"
+                >
+                                    <span>Hold started <t
+                      t-esc="formatDate(holdStart)"
+                    /></span>
+                                    <span><strong class="text-body"><t
+                        t-esc="daysLeft"
+                      /> days left</strong> · ends <t
+                      t-esc="formatDate(reservation.hold_until)"
+                    /></span>
+                                </div>
                             </div>
                         </t>
                         <t t-elif="reservation.state === 'reserved'">
@@ -731,7 +944,7 @@
                     </div>
 
                     <t t-set="unit" t-value="reservation.unit_details" />
-                    <div class="card overflow-hidden mb-3">
+                    <div class="o_re_card p-0 overflow-hidden mb-3">
                         <div class="d-flex flex-wrap">
                             <img
                 t-if="unit and unit.image_url"
@@ -740,32 +953,32 @@
                 t-att-alt="reservation.unit.name"
                 loading="lazy"
               />
-                            <div class="card-body o_re_project_text">
-                                <div
-                  class="small text-muted text-uppercase"
-                >The unit</div>
-                                <h6 class="mb-1">
+                            <div class="p-3 o_re_project_text">
+                                <div class="o_re_eyebrow">The unit</div>
+                                <h2 class="h5 mb-1">
                                     <t t-if="unit"><t
                       t-esc="unitTypeLabel(unit.unit_type)"
                     /> </t>
                                     <t t-esc="reservation.unit.name" />
-                                </h6>
+                                </h2>
                                 <div
                   class="small text-muted mb-2"
                   t-esc="reservation.project.name"
                 />
                                 <t t-if="unit">
                                     <div class="small mb-2">
-                                        <t t-esc="unit.bedrooms" /> bedrooms ·
+                                        <t t-if="unit.bedrooms > 0"><t
+                        t-esc="unit.bedrooms"
+                      /> bedrooms · </t>
                                         <t t-esc="unit.area" /> m² · floor <t
                       t-esc="unit.floor"
                     /> ·
-                                        <t
+                                        <strong
                       t-esc="formatMoney(unit.list_price, unit.currency)"
                     />
                                     </div>
                                     <a
-                    class="small"
+                    class="small fw-semibold"
                     t-attf-href="/my/real-estate/units/{{ unit.id }}"
                   >View the unit page</a>
                                 </t>
@@ -775,9 +988,65 @@
                             </div>
                         </div>
                     </div>
+                </div>
 
-                    <h5>Details</h5>
-                    <div class="o_re_facts">
+                <div class="col-lg-4 d-flex flex-column gap-3">
+                    <div class="o_re_card">
+                        <t
+              t-if="reservation.state === 'converted' and reservation.contract_id"
+            >
+                            <div class="small text-muted">Contract</div>
+                            <a
+                class="btn btn-primary w-100 mt-2"
+                t-attf-href="/my/real-estate/contracts/{{ reservation.contract_id }}"
+              >Open the contract</a>
+                        </t>
+                        <t
+              t-elif="reservation.state === 'rejected' or reservation.state === 'expired'"
+            >
+                            <a
+                class="btn btn-primary w-100"
+                href="/my/real-estate/units"
+              >
+                                Browse available units
+                            </a>
+                        </t>
+                        <t t-else="">
+                            <div class="small text-muted">
+                                <t t-if="reservation.state === 'reserved'">Paid</t>
+                                <t
+                  t-elif="reservation.state === 'agent_confirmed'"
+                >To pay</t>
+                                <t t-else="">Reservation amount</t>
+                            </div>
+                            <div
+                t-attf-class="fs-3 fw-bold {{ reservation.state === 'reserved' ? 'text-success' : '' }}"
+                t-esc="formatMoney(reservation.amount, reservation.currency)"
+              />
+                            <div
+                t-if="reservation.hold_until"
+                class="d-flex justify-content-between border-top py-2 small"
+              >
+                                <span class="text-muted">Days left</span>
+                                <b t-esc="daysLeft" />
+                            </div>
+                            <p
+                t-if="reservation.state === 'requested'"
+                class="small text-muted mt-2 mb-0"
+              >
+                                Nothing to pay yet. To cancel your request, call your agent.
+                            </p>
+                            <p
+                t-if="reservation.state === 'reserved'"
+                class="small text-muted mt-2 mb-0"
+              >
+                                The amount is part of your down payment.
+                            </p>
+                        </t>
+                    </div>
+
+                    <div class="o_re_card o_re_facts_list">
+                        <h2 class="h6 mb-3">Details</h2>
                         <div>
                             <span>Requested on</span>
                             <b t-esc="formatDate(reservation.requested_on)" />
@@ -791,10 +1060,6 @@
                             <b
                 t-esc="formatMoney(reservation.amount, reservation.currency)"
               />
-                        </div>
-                        <div t-if="reservation.agent">
-                            <span>Your sales agent</span>
-                            <b t-esc="reservation.agent" />
                         </div>
                         <div t-if="reservation.nationality">
                             <span>Nationality</span>
@@ -811,92 +1076,44 @@
                             <b t-esc="reservation.identity" />
                         </div>
                     </div>
-                </div>
 
-                <div class="col-lg-4">
-                    <div class="card o_re_buy_box">
-                        <div class="card-body">
-                            <t
-                t-if="reservation.state === 'converted' and reservation.contract_id"
-              >
-                                <div class="small text-muted">Contract</div>
-                                <a
-                  class="btn btn-primary w-100 mt-2"
-                  t-attf-href="/my/real-estate/contracts/{{ reservation.contract_id }}"
-                >Open the contract</a>
-                            </t>
-                            <t
-                t-elif="reservation.state === 'rejected' or reservation.state === 'expired'"
-              >
-                                <a
-                  class="btn btn-primary w-100"
-                  href="/my/real-estate/units"
-                >
-                                    Browse available units
-                                </a>
-                            </t>
-                            <t t-else="">
-                                <div class="small text-muted">
-                                    <t t-if="reservation.state === 'reserved'">Paid</t>
-                                    <t
-                    t-elif="reservation.state === 'agent_confirmed'"
-                  >To pay</t>
-                                    <t t-else="">Reservation amount</t>
-                                </div>
-                                <div
-                  t-attf-class="fs-3 fw-bold {{ reservation.state === 'reserved' ? 'text-success' : '' }}"
-                  t-esc="formatMoney(reservation.amount, reservation.currency)"
-                />
-                                <div
-                  t-if="reservation.hold_until"
-                  class="d-flex justify-content-between border-top py-2 small"
-                >
-                                    <span class="text-muted">Days left</span>
-                                    <b t-esc="daysLeft" />
-                                </div>
-                                <p
-                  t-if="reservation.state === 'requested'"
-                  class="small text-muted mt-2 mb-0"
-                >
-                                    Nothing to pay yet. To cancel your request, call your agent.
-                                </p>
-                                <p
-                  t-if="reservation.state === 'reserved'"
-                  class="small text-muted mt-2 mb-0"
-                >
-                                    The amount is part of your down payment.
-                                </p>
-                            </t>
-                        </div>
+                    <div
+            t-if="reservation.agent"
+            class="o_re_card d-flex align-items-center gap-3"
+          >
+                        <span
+              class="o_re_avatar"
+              aria-hidden="true"
+              t-esc="initials(reservation.agent)"
+            />
+                        <span>
+                            <span
+                class="d-block small text-muted"
+              >Your sales agent</span>
+                            <b t-esc="reservation.agent" />
+                        </span>
                     </div>
                 </div>
             </div>
         </t>
     </t>
 
-    <!-- AC-16.2: my reservations. -->
+    <!-- AC-16.2 / US-19: my reservations, open first, closed after. -->
     <t t-name="real_estate_eg_portal.ReservationList">
         <div
-      class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2"
+      class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-3"
     >
-            <div class="small text-muted">
-                Requested → Agent Confirmed → Reserved → Converted to a contract
+            <div>
+                <h1 class="h3 mb-1">My reservations</h1>
+                <p class="text-muted mb-0">
+                    <t
+            t-esc="openRecords.length"
+          /> open requests of 5 allowed, one per unit. To cancel a request, call your sales agent.
+                </p>
             </div>
-            <select
-        class="form-select form-select-sm w-auto"
-        aria-label="State"
-        t-model="state.stateFilter"
-        t-on-change="onFilter"
-      >
-                <option value="">All states</option>
-                <option
-          t-foreach="stateOptions"
-          t-as="option"
-          t-key="option.value"
-          t-att-value="option.value"
-          t-esc="option.label"
-        />
-            </select>
+            <a class="btn btn-primary" href="/my/real-estate/units">
+                Request another unit
+            </a>
         </div>
         <t t-call="real_estate_eg_portal.Loading" />
         <p
@@ -907,67 +1124,117 @@
         href="/my/real-estate/units"
       >Browse the available units</a>.
         </p>
-        <div t-if="!state.loading and state.records.length" class="table-responsive">
-            <table class="table table-sm table-striped align-middle">
-                <thead>
-                    <tr>
-                        <th>Reference</th>
-                        <th>Unit</th>
-                        <th>Project</th>
-                        <th>Requested on</th>
-                        <th>State</th>
-                        <th>Held until</th>
-                        <th class="text-end">Amount</th>
-                        <th />
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr
-            t-foreach="state.records"
-            t-as="reservation"
-            t-key="reservation.id"
+
+        <h2 t-if="openRecords.length" class="h5 mt-4 mb-3">Open</h2>
+        <article
+      t-foreach="openRecords"
+      t-as="reservation"
+      t-key="reservation.id"
+      class="o_re_card o_re_res_card mb-3"
+    >
+            <div
+        class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-3"
+      >
+                <div>
+                    <a
+            class="h5 mb-0 text-body"
+            t-attf-href="/my/real-estate/reservations/{{ reservation.id }}"
           >
-                        <td>
-                            <a
-                t-attf-href="/my/real-estate/reservations/{{ reservation.id }}"
-                t-esc="reservation.reference"
-              />
-                        </td>
-                        <td t-esc="reservation.unit.name" />
-                        <td t-esc="reservation.project.name" />
-                        <td t-esc="formatDate(reservation.requested_on)" />
-                        <td>
-                            <span
-                t-attf-class="badge {{ reservationState(reservation.state).badge }}"
-                t-esc="reservationState(reservation.state).label"
-              />
-                        </td>
-                        <td t-esc="formatDate(reservation.hold_until) or '—'" />
-                        <td
-              class="text-end"
+                        <t t-esc="reservation.unit.name" /> · <t
+              t-esc="reservation.project.name"
+            />
+                    </a>
+                    <div class="small text-muted">
+                        <t t-esc="reservation.reference" /> · requested <t
+              t-esc="formatDate(reservation.requested_on)"
+            /> · reservation amount <t
               t-esc="formatMoney(reservation.amount, reservation.currency)"
             />
-                        <td>
-                            <a
-                t-if="reservation.contract_id"
-                t-attf-href="/my/real-estate/contracts/{{ reservation.contract_id }}"
-              >
-                                Contract <i class="fa fa-arrow-right" />
-                            </a>
-                        </td>
-                    </tr>
-                </tbody>
-            </table>
+                    </div>
+                </div>
+                <span
+          t-attf-class="badge {{ reservationState(reservation.state).badge }}"
+          t-esc="reservationState(reservation.state).label"
+        />
+            </div>
+            <StepBar steps="stepsOf(reservation)" />
+            <div
+        t-attf-class="o_re_next d-flex flex-wrap justify-content-between align-items-center gap-2 {{ reservation.state === 'agent_confirmed' ? 'o_re_next_warn' : '' }}"
+      >
+                <div class="small">
+                    <t t-if="reservation.state === 'requested'">
+                        <strong>Waiting for your agent.</strong> Your sales agent will
+                        call you to agree the terms. Nothing to pay yet.
+                    </t>
+                    <t t-elif="reservation.state === 'agent_confirmed'">
+                        <strong>Your next step:</strong> pay the reservation amount of
+                        <strong
+              t-esc="formatMoney(reservation.amount, reservation.currency)"
+            />
+                        <t t-if="reservation.hold_until"> before <strong
+                t-esc="formatDate(reservation.hold_until)"
+              /></t>.
+                        <div class="text-muted">
+                            The unit is held for you until then. After that the hold
+                            ends and the unit is offered to others.
+                        </div>
+                    </t>
+                    <t t-else="">
+                        <strong>Reserved.</strong> We received the reservation amount;
+                        your agent prepares the contract.
+                    </t>
+                </div>
+                <a
+          class="fw-semibold small"
+          t-attf-href="/my/real-estate/reservations/{{ reservation.id }}"
+        >View details</a>
+            </div>
+        </article>
+
+        <h2 t-if="closedRecords.length" class="h5 mt-4 mb-3">Closed</h2>
+        <div t-if="closedRecords.length" class="o_re_card p-0 overflow-hidden">
+            <a
+        t-foreach="closedRecords"
+        t-as="reservation"
+        t-key="reservation.id"
+        class="o_re_row_link d-flex flex-wrap justify-content-between align-items-center gap-2 px-3 py-3"
+        t-attf-href="/my/real-estate/reservations/{{ reservation.id }}"
+      >
+                <span>
+                    <span class="d-block fw-semibold">
+                        <t t-esc="reservation.unit.name" /> · <t
+              t-esc="reservation.project.name"
+            />
+                    </span>
+                    <span class="d-block small text-muted">
+                        <t t-esc="reservation.reference" /> · requested <t
+              t-esc="formatDate(reservation.requested_on)"
+            />
+                    </span>
+                </span>
+                <span class="d-flex align-items-center gap-3">
+                    <span
+            t-if="reservation.contract_id"
+            class="small fw-semibold"
+          >Contract <i class="fa fa-arrow-right" /></span>
+                    <span
+            t-attf-class="badge {{ reservationState(reservation.state).badge }}"
+            t-esc="reservationState(reservation.state).label"
+          />
+                </span>
+            </a>
         </div>
         <Pager meta="state.meta" onChange.bind="onPage" />
-        <p class="small text-muted">
-            You can have up to 5 open requests, one per unit. To cancel a request,
-            call your sales agent.
-        </p>
     </t>
 
-    <!-- AC-16.2: my contracts / one contract. -->
+    <!-- AC-16.2 / US-19: my contracts, one card each. -->
     <t t-name="real_estate_eg_portal.ContractList">
+        <div class="mb-3">
+            <h1 class="h3 mb-1">My contracts</h1>
+            <p
+        class="text-muted mb-0"
+      >Your units, what you have paid and what is left.</p>
+        </div>
         <t t-call="real_estate_eg_portal.Loading" />
         <p
       t-if="!state.loading and !state.error and !state.records.length"
@@ -975,244 +1242,318 @@
     >
             You have no contract yet.
         </p>
-        <div t-if="!state.loading and state.records.length" class="table-responsive">
-            <table class="table table-sm table-striped align-middle">
-                <thead>
-                    <tr>
-                        <th>Reference</th>
-                        <th>Unit</th>
-                        <th>Project</th>
-                        <th>Date</th>
-                        <th>State</th>
-                        <th class="text-end">Price</th>
-                        <th style="min-width: 10rem">Paid</th>
-                        <th class="text-end">Left to pay</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr t-foreach="state.records" t-as="contract" t-key="contract.id">
-                        <td>
-                            <a
-                t-attf-href="/my/real-estate/contracts/{{ contract.id }}"
-                t-esc="contract.reference"
-              />
-                        </td>
-                        <td t-esc="contract.unit.name" />
-                        <td t-esc="contract.project.name" />
-                        <td t-esc="formatDate(contract.date)" />
-                        <td>
-                            <span
-                t-attf-class="badge {{ contractState(contract.state).badge }}"
-                t-esc="contractState(contract.state).label"
-              />
-                        </td>
-                        <td
-              class="text-end"
-              t-esc="formatMoney(contract.price, contract.currency)"
+        <a
+      t-foreach="state.records"
+      t-as="contract"
+      t-key="contract.id"
+      class="o_re_card o_re_tile d-block mb-3"
+      t-attf-href="/my/real-estate/contracts/{{ contract.id }}"
+    >
+            <div
+        class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-3"
+      >
+                <div>
+                    <div class="h5 mb-0">
+                        Unit <t t-esc="contract.unit.name" /> · <t
+              t-esc="contract.project.name"
             />
-                        <td>
-                            <div class="progress" style="height: 8px">
-                                <div
-                  class="progress-bar bg-success"
-                  t-attf-style="width: {{ paidPercent(contract) }}%"
-                />
-                            </div>
-                            <div class="small text-muted">
-                                <t
-                  t-esc="formatMoney(contract.amount_paid, contract.currency)"
-                />
-                                (<t t-esc="paidPercent(contract)" />%)
-                            </div>
-                        </td>
-                        <td
-              class="text-end"
-              t-esc="formatMoney(contract.amount_left, contract.currency)"
+                    </div>
+                    <div class="small text-muted">
+                        Contract <t t-esc="contract.reference" />
+                        <t t-if="contract.date"> · signed <t
+                t-esc="formatDate(contract.date)"
+              /></t>
+                    </div>
+                </div>
+                <span
+          t-attf-class="badge {{ contractState(contract.state).badge }}"
+          t-esc="contractState(contract.state).label"
+        />
+            </div>
+            <div class="progress o_re_progress">
+                <div
+          class="progress-bar bg-success"
+          role="progressbar"
+          t-attf-style="width: {{ paidPercent(contract) }}%"
+          t-att-aria-valuenow="paidPercent(contract)"
+          aria-valuemin="0"
+          aria-valuemax="100"
+        />
+            </div>
+            <div
+        class="d-flex flex-wrap justify-content-between small text-muted mt-1 gap-2"
+      >
+                <span><strong class="text-body"><t
+              t-esc="formatMoney(contract.amount_paid, contract.currency)"
+            /></strong> paid (<t t-esc="paidPercent(contract)" />%)</span>
+                <span>price <t
+            t-esc="formatMoney(contract.price, contract.currency)"
+          /></span>
+            </div>
+            <div class="row g-3 border-top mt-3 pt-3">
+                <div class="col-6 col-md-4">
+                    <div class="small text-muted">Left to pay</div>
+                    <div
+            class="fw-bold"
+            t-esc="formatMoney(contract.amount_left, contract.currency)"
+          />
+                </div>
+                <div class="col-6 col-md-4">
+                    <div class="small text-muted">Next payment</div>
+                    <t t-if="contract.next_installment">
+                        <div
+              class="fw-bold"
+              t-esc="formatMoney(contract.next_installment.amount, contract.currency)"
             />
-                    </tr>
-                </tbody>
-            </table>
-        </div>
+                        <div
+              class="small text-muted"
+              t-esc="formatDate(contract.next_installment.date_due)"
+            />
+                    </t>
+                    <div t-else="" class="fw-bold">—</div>
+                </div>
+                <div class="col-6 col-md-4">
+                    <div class="small text-muted">Overdue</div>
+                    <div
+            t-if="contract.overdue_amount"
+            class="fw-bold text-danger"
+            t-esc="formatMoney(contract.overdue_amount, contract.currency)"
+          />
+                    <div t-else="" class="fw-bold text-success">None</div>
+                </div>
+            </div>
+        </a>
         <Pager meta="state.meta" onChange.bind="onPage" />
     </t>
 
-    <!-- AC-16.2: my contracts / one contract. -->
+    <!-- AC-16.2 / US-19: one contract. -->
     <t t-name="real_estate_eg_portal.ContractDetail">
         <t t-set="contract" t-value="state.contract" />
         <t t-if="contract">
             <div class="mb-3">
-                <h4 class="mb-0">
-                    <t t-esc="contract.reference" />
+                <div class="d-flex flex-wrap align-items-center gap-2">
+                    <h1 class="h3 mb-0">Unit <t t-esc="contract.unit.name" /></h1>
                     <span
-            t-attf-class="badge fs-6 align-middle {{ contractState(contract.state).badge }}"
+            t-attf-class="badge {{ contractState(contract.state).badge }}"
             t-esc="contractState(contract.state).label"
           />
-                </h4>
-                <div class="text-muted">
-                    <t t-esc="contract.unit.name" /> · <t
-            t-esc="contract.project.name"
+                </div>
+                <div class="text-muted small">
+                    <t t-esc="contract.project.name" /> · Contract <t
+            t-esc="contract.reference"
           />
-                    <t t-if="contract.date"> · <t
+                    <t t-if="contract.date"> · signed <t
               t-esc="formatDate(contract.date)"
             /></t>
                 </div>
             </div>
             <WorkflowSteps steps="steps" />
-            <div class="o_re_next mb-3">
-                <t t-if="contract.state === 'draft'">
-                    <strong>Waiting for the sales manager</strong>
-                    <div class="small">
-                        Your agent prepared the contract and its payment schedule.
-                        Once the sales manager approves it, the contract is confirmed
-                        and the first invoices are issued.
+            <div class="row g-3 mb-3">
+                <div class="col-lg-7">
+                    <div class="o_re_card h-100">
+                        <div
+              class="d-flex flex-wrap justify-content-between align-items-baseline gap-2 mb-2"
+            >
+                            <h2 class="h6 mb-0">What you have paid</h2>
+                            <span class="small text-muted">Price <t
+                  t-esc="formatMoney(contract.price, contract.currency)"
+                /></span>
+                        </div>
+                        <div class="progress o_re_progress o_re_progress_lg">
+                            <div
+                class="progress-bar bg-success"
+                role="progressbar"
+                t-attf-style="width: {{ paidPercent(contract) }}%"
+                t-att-aria-valuenow="paidPercent(contract)"
+                aria-valuemin="0"
+                aria-valuemax="100"
+              />
+                        </div>
+                        <div class="row g-2 mt-2">
+                            <div class="col-4">
+                                <div class="small text-muted">Paid</div>
+                                <div
+                  class="fs-5 fw-bold text-success"
+                  t-esc="formatMoney(contract.amount_paid)"
+                />
+                                <div class="small text-muted"><t
+                    t-esc="paidPercent(contract)"
+                  />%</div>
+                            </div>
+                            <div class="col-4">
+                                <div class="small text-muted">Left to pay</div>
+                                <div
+                  class="fs-5 fw-bold"
+                  t-esc="formatMoney(contract.amount_left)"
+                />
+                            </div>
+                            <div class="col-4">
+                                <div class="small text-muted">Overdue</div>
+                                <div
+                  t-attf-class="fs-5 fw-bold {{ contract.overdue_amount ? 'text-danger' : '' }}"
+                  t-esc="formatMoney(contract.overdue_amount)"
+                />
+                                <div
+                  t-if="!contract.overdue_amount"
+                  class="small fw-semibold text-success"
+                >all on time</div>
+                            </div>
+                        </div>
                     </div>
-                </t>
-                <t
-          t-elif="contract.state === 'confirmed' or contract.state === 'delivered'"
-        >
-                    <strong t-if="contract.state === 'delivered'">
-                        You received the unit
-                        <t t-if="contract.steps.delivered">
-                            on <t t-esc="formatDate(contract.steps.delivered)" />
+                </div>
+                <div class="col-lg-5">
+                    <div class="o_re_card o_re_next_card h-100">
+                        <div class="o_re_eyebrow">Next payment</div>
+                        <t t-if="contract.state === 'draft'">
+                            <div
+                class="fw-bold mt-1"
+              >Waiting for the sales manager</div>
+                            <div class="small text-muted">
+                                Your agent prepared the contract and its payment schedule.
+                                Once the sales manager approves it, the contract is confirmed
+                                and the first invoices are issued.
+                            </div>
                         </t>
-                    </strong>
-                    <strong
-            t-elif="contract.next_installment"
-          >Paying the installments</strong>
-                    <strong t-else="">Waiting for the next invoice</strong>
-                    <div t-if="contract.next_installment" class="small">
-                        Next: <t t-esc="contract.next_installment.label" />,
                         <t
-              t-esc="formatMoney(contract.next_installment.amount, contract.currency)"
-            />
-                        due on <t
-              t-esc="formatDate(contract.next_installment.date_due)"
-            />.
-                    </div>
-                    <div t-if="contract.overdue_amount" class="small text-danger">
-                        <t
-              t-esc="formatMoney(contract.overdue_amount, contract.currency)"
-            />
-                        is overdue: please pay it at the sales office or by bank transfer.
-                    </div>
-                </t>
-                <t t-elif="contract.state === 'closed'">
-                    <strong>Fully paid</strong>
-                    <div class="small">
-                        Every installment and the maintenance deposit are paid. Thank you.
-                    </div>
-                </t>
-                <t t-else="">
-                    <strong>This contract was cancelled</strong>
-                    <div class="small">
-                        Your agent will contact you about any amount to be refunded.
-                    </div>
-                </t>
-            </div>
-            <div class="row g-2 mb-3">
-                <div class="col-6 col-md-3">
-                    <div class="border rounded p-2 h-100">
-                        <div class="small text-muted">Price</div>
-                        <div
-              class="fs-5"
-              t-esc="formatMoney(contract.price, contract.currency)"
-            />
-                    </div>
-                </div>
-                <div class="col-6 col-md-3">
-                    <div class="border rounded p-2 h-100">
-                        <div class="small text-muted">Paid</div>
-                        <div
-              class="fs-5 text-success"
-              t-esc="formatMoney(contract.amount_paid, contract.currency)"
-            />
-                    </div>
-                </div>
-                <div class="col-6 col-md-3">
-                    <div class="border rounded p-2 h-100">
-                        <div class="small text-muted">Left to pay</div>
-                        <div
-              class="fs-5"
-              t-esc="formatMoney(contract.amount_left, contract.currency)"
-            />
-                    </div>
-                </div>
-                <div class="col-6 col-md-3">
-                    <div
-            t-attf-class="border rounded p-2 h-100 {{ contract.overdue_amount ? 'border-danger' : '' }}"
-          >
-                        <div class="small text-muted">Overdue</div>
-                        <div
-              t-attf-class="fs-5 {{ contract.overdue_amount ? 'text-danger' : '' }}"
-              t-esc="formatMoney(contract.overdue_amount, contract.currency)"
-            />
+              t-elif="contract.state === 'confirmed' or contract.state === 'delivered'"
+            >
+                            <t t-if="contract.next_installment">
+                                <div
+                  class="fs-3 fw-bold"
+                  t-esc="formatMoney(contract.next_installment.amount, contract.currency)"
+                />
+                                <div>
+                                    <t
+                    t-esc="contract.next_installment.label"
+                  /> · due <strong
+                    t-esc="formatDate(contract.next_installment.date_due)"
+                  />
+                                </div>
+                            </t>
+                            <div t-else="" class="fw-bold mt-1">
+                                Waiting for the next invoice
+                            </div>
+                            <div
+                t-if="contract.state === 'delivered' and contract.steps.delivered"
+                class="small"
+              >
+                                You received the unit on <t
+                  t-esc="formatDate(contract.steps.delivered)"
+                />.
+                            </div>
+                            <div
+                t-if="contract.overdue_amount"
+                class="small text-danger mt-1"
+              >
+                                <t
+                  t-esc="formatMoney(contract.overdue_amount, contract.currency)"
+                />
+                                is overdue: please pay it at the sales office or by bank transfer.
+                            </div>
+                            <div t-else="" class="small text-muted mt-1">
+                                Pay at the sales office or by bank transfer. Your agent
+                                sends the invoice before the due date.
+                            </div>
+                        </t>
+                        <t t-elif="contract.state === 'closed'">
+                            <div class="fw-bold mt-1">Fully paid</div>
+                            <div class="small text-muted">
+                                Every installment and the maintenance deposit are paid. Thank you.
+                            </div>
+                        </t>
+                        <t t-else="">
+                            <div class="fw-bold mt-1">This contract was cancelled</div>
+                            <div class="small text-muted">
+                                Your agent will contact you about any amount to be refunded.
+                            </div>
+                        </t>
                     </div>
                 </div>
             </div>
-            <div class="d-flex justify-content-between align-items-center mb-2">
-                <h5 class="mb-0">Installment schedule</h5>
-                <div class="form-check form-switch mb-0">
-                    <input
-            id="re_overdue_only"
-            class="form-check-input"
-            type="checkbox"
-            t-att-checked="state.overdueOnly"
-            t-on-change="onToggleOverdue"
-          />
-                    <label
-            class="form-check-label"
-            for="re_overdue_only"
-          >Overdue only</label>
+            <div class="o_re_card p-0 overflow-hidden">
+                <div
+          class="d-flex flex-wrap justify-content-between align-items-center gap-2 p-3 border-bottom"
+        >
+                    <h2 class="h5 mb-0">Installment schedule</h2>
+                    <div class="o_re_seg" role="tablist" aria-label="Filter lines">
+                        <button
+              t-foreach="tabs"
+              t-as="tab"
+              t-key="tab.key"
+              type="button"
+              role="tab"
+              t-att-aria-selected="state.tab === tab.key ? 'true' : 'false'"
+              t-attf-class="btn btn-sm {{ state.tab === tab.key ? 'active' : '' }}"
+              t-on-click="() => this.setTab(tab.key)"
+              t-esc="tab.label"
+            />
+                    </div>
                 </div>
-            </div>
+        </div>
         </t>
         <t t-call="real_estate_eg_portal.Loading" />
         <p
-      t-if="contract and !state.loading and !state.error and !state.records.length"
+      t-if="contract and !state.loading and !state.error and !visibleRecords.length"
       class="text-muted my-4 text-center"
     >
             No installment to show.
         </p>
-        <div t-if="!state.loading and state.records.length" class="table-responsive">
-            <table class="table table-sm align-middle">
-                <thead>
-                    <tr>
-                        <th>Line</th>
-                        <th>Due date</th>
-                        <th class="text-end">Amount</th>
-                        <th class="text-end">Paid</th>
-                        <th class="text-end">Remaining</th>
-                        <th>Status</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr
-            t-foreach="state.records"
-            t-as="line"
-            t-key="line.id"
-            t-att-class="line.is_overdue ? 'table-danger' : ''"
-          >
-                        <td t-esc="line.label" />
-                        <td t-esc="line.date_due ? formatDate(line.date_due) : '—'" />
-                        <td class="text-end" t-esc="formatMoney(line.amount)" />
-                        <td class="text-end" t-esc="formatMoney(line.amount_paid)" />
-                        <td
-              class="text-end"
-              t-esc="formatMoney(line.amount_residual)"
-            />
-                        <td>
-                            <span
-                t-attf-class="badge {{ installmentState(line).badge }}"
-                t-esc="installmentState(line).label"
+        <div
+      t-if="!state.loading and visibleRecords.length"
+      class="o_re_card o_re_schedule p-0 overflow-hidden mt-2"
+    >
+            <div class="table-responsive">
+                <table class="table align-middle mb-0">
+                    <thead>
+                        <tr>
+                            <th>Line</th>
+                            <th>Due date</th>
+                            <th class="text-end">Amount</th>
+                            <th class="text-end">Paid</th>
+                            <th class="text-end">Left</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr
+              t-foreach="visibleRecords"
+              t-as="line"
+              t-key="line.id"
+              t-att-class="line.is_overdue ? 'table-danger' : (isNext(line) ? 'o_re_row_next' : '')"
+            >
+                            <td class="fw-semibold" t-esc="line.label" />
+                            <td
+                t-esc="line.date_due ? formatDate(line.date_due) : '—'"
               />
-                        </td>
-                    </tr>
-                </tbody>
-            </table>
+                            <td class="text-end" t-esc="formatMoney(line.amount)" />
+                            <td
+                class="text-end"
+                t-esc="formatMoney(line.amount_paid)"
+              />
+                            <td
+                class="text-end"
+                t-esc="formatMoney(line.amount_residual)"
+              />
+                            <td>
+                                <span
+                  t-if="isNext(line)"
+                  class="badge text-bg-primary"
+                >Next</span>
+                                <span
+                  t-else=""
+                  t-attf-class="badge {{ installmentState(line).badge }}"
+                  t-esc="installmentState(line).label"
+                />
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <p t-if="contract" class="small text-muted mb-0 p-3 o_re_schedule_note">
+                Amounts in <t t-esc="contract.currency" />. A line is "To pay" until its
+                invoice is paid in full.
+            </p>
         </div>
         <Pager meta="state.meta" onChange.bind="onPage" />
-        <p t-if="contract" class="small text-muted">
-            Amounts in <t t-esc="contract.currency" />. Pay at the sales office or by
-            bank transfer.
-        </p>
     </t>
 </templates>

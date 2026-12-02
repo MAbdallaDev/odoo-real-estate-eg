@@ -96,3 +96,26 @@ export class Pager extends Component {
     return Math.max(1, Math.ceil(this.props.meta.total / this.props.meta.limit));
   }
 }
+
+/** US-19: how much of a contract's price is paid, in whole percent. */
+export function paidPercent(contract) {
+  return contract.price
+    ? Math.min(100, Math.round((100 * contract.amount_paid) / contract.price))
+    : 0;
+}
+
+/** US-19: the initials of a name, for the avatar ("Karim Nabil" → "KN"). */
+export function initials(name) {
+  return (name || "")
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((word) => word[0].toUpperCase())
+    .join("");
+}
+
+/** US-19: the title of a page and its one line of help. */
+export class PageTitle extends Component {
+  static template = "real_estate_eg_portal.PageTitle";
+  static props = {slots: Object};
+}

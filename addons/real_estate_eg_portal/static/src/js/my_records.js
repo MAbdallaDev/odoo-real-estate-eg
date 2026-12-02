@@ -1,4 +1,5 @@
 import {Component, onWillStart, useState} from "@odoo/owl";
+import {_t} from "@web/core/l10n/translation";
 import {registry} from "@web/core/registry";
 import {useService} from "@web/core/utils/hooks";
 import {
@@ -6,14 +7,23 @@ import {
   contractState,
   formatDate,
   formatMoney,
+  initials,
   installmentState,
+  paidPercent,
   reservationState,
 } from "./common";
-import {WorkflowSteps, contractSteps, daysLeft, reservationSteps} from "./workflow";
+import {
+  StepBar,
+  WorkflowSteps,
+  contractSteps,
+  daysLeft,
+  reservationSteps,
+} from "./workflow";
 
 /**
- * US-16: the customer's own records, read through the API as the customer
- * (BR-56): reservations, contracts and one contract's schedule (AC-16.2).
+ * US-16 / US-19: the customer's own records, read through the API as the
+ * customer (BR-56): reservations, contracts and one contract's schedule
+ * (AC-16.2).
  */
 
 class ApiList extends Component {
@@ -26,6 +36,7 @@ class ApiList extends Component {
     this.api = useService("real_estate_eg_portal.api");
     this.formatMoney = formatMoney;
     this.formatDate = formatDate;
+    this.paidPercent = paidPercent;
     this.state = useState({
       page: 1,
       records: [],
@@ -70,35 +81,29 @@ class ApiList extends Component {
   }
 }
 
+/** The states of a reservation that is still going (BR-48). */
+const OPEN_RESERVATION_STATES = ["requested", "agent_confirmed", "reserved"];
+
 /** AC-16.2: my reservations and where each one stands. */
 export class ReservationList extends ApiList {
   static template = "real_estate_eg_portal.ReservationList";
-  static components = {Pager};
+  static components = {Pager, StepBar};
   path = "reservations";
   reservationState = reservationState;
 
-  initialState() {
-    return {stateFilter: ""};
+  /** US-19: the requests still going, first. */
+  get openRecords() {
+    return this.state.records.filter((r) => OPEN_RESERVATION_STATES.includes(r.state));
   }
 
-  params() {
-    return {state: this.state.stateFilter};
+  /** US-19: converted, rejected and expired ones, after the open ones. */
+  get closedRecords() {
+    return this.state.records.filter((r) => !OPEN_RESERVATION_STATES.includes(r.state));
   }
 
-  get stateOptions() {
-    return [
-      "requested",
-      "agent_confirmed",
-      "reserved",
-      "converted",
-      "rejected",
-      "expired",
-    ].map((value) => ({value, label: reservationState(value).label}));
-  }
-
-  onFilter() {
-    this.state.page = 1;
-    this.load();
+  /** BR-64: the steps of the card (the list has no step dates). */
+  stepsOf(reservation) {
+    return reservationSteps(reservation);
   }
 }
 
@@ -108,32 +113,26 @@ export class ContractList extends ApiList {
   static components = {Pager};
   path = "contracts";
   contractState = contractState;
-
-  paidPercent(contract) {
-    return contract.price
-      ? Math.round((100 * contract.amount_paid) / contract.price)
-      : 0;
-  }
 }
 
-/** AC-16.2: one contract and its installment schedule. */
+/** AC-16.2 / US-19: one contract and its installment schedule. */
 export class ContractDetail extends ApiList {
   static template = "real_estate_eg_portal.ContractDetail";
   static components = {Pager, WorkflowSteps};
   static props = {contractId: Number};
   path = "installments";
-  limit = 50;
+  limit = 100;
   contractState = contractState;
   installmentState = installmentState;
 
   initialState() {
-    return {contract: null, overdueOnly: false};
+    return {contract: null, tab: "all"};
   }
 
   params() {
     return {
       contract_id: this.props.contractId,
-      overdue: this.state.overdueOnly ? "1" : "",
+      overdue: this.state.tab === "overdue" ? "1" : "",
     };
   }
 
@@ -155,8 +154,35 @@ export class ContractDetail extends ApiList {
     return contractSteps(this.state.contract);
   }
 
-  onToggleOverdue() {
-    this.state.overdueOnly = !this.state.overdueOnly;
+  get tabs() {
+    return [
+      {key: "all", label: _t("All")},
+      {key: "topay", label: _t("To pay")},
+      {key: "paid", label: _t("Paid")},
+      {key: "overdue", label: _t("Overdue")},
+    ];
+  }
+
+  /** The lines of the loaded page that the tab shows (paid or still open). */
+  get visibleRecords() {
+    const {tab, records} = this.state;
+    if (tab === "paid") {
+      return records.filter((line) => line.state === "paid");
+    }
+    if (tab === "topay") {
+      return records.filter((line) => !["paid", "cancelled"].includes(line.state));
+    }
+    return records;
+  }
+
+  /** The line the "Next payment" box talks about. */
+  isNext(line) {
+    const next = this.state.contract && this.state.contract.next_installment;
+    return Boolean(next && !line.is_overdue && next.label === line.label);
+  }
+
+  setTab(tab) {
+    this.state.tab = tab;
     this.state.page = 1;
     this.load();
   }
@@ -176,6 +202,7 @@ export class ReservationDetail extends Component {
     this.formatDate = formatDate;
     this.formatMoney = formatMoney;
     this.reservationState = reservationState;
+    this.initials = initials;
     this.state = useState({reservation: null, loading: true, error: ""});
     onWillStart(async () => {
       try {
@@ -196,6 +223,26 @@ export class ReservationDetail extends Component {
 
   get daysLeft() {
     return daysLeft(this.state.reservation.hold_until);
+  }
+
+  /** US-19: the day the hold began: the agent's confirmation. */
+  get holdStart() {
+    const steps = this.state.reservation.steps || {};
+    return steps.agent_confirmed || steps.requested;
+  }
+
+  /** US-19: how much of the hold has passed, for the bar (null: unknown). */
+  get holdPercent() {
+    const {hold_until: end} = this.state.reservation;
+    if (!end || !this.holdStart) {
+      return null;
+    }
+    const day = (value) => new Date(`${String(value).slice(0, 10)}T00:00:00`);
+    const total = day(end) - day(this.holdStart);
+    const left = daysLeft(end) * 86400000;
+    return total > 0
+      ? Math.min(100, Math.max(0, Math.round((100 * (total - left)) / total)))
+      : 100;
   }
 
   unitTypeLabel(value) {

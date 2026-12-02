@@ -2,7 +2,7 @@ import {Component, markup, onWillStart, useState} from "@odoo/owl";
 import {_t} from "@web/core/l10n/translation";
 import {registry} from "@web/core/registry";
 import {useService} from "@web/core/utils/hooks";
-import {Pager, formatDate, formatMoney} from "./common";
+import {PageTitle, Pager, formatDate, formatMoney} from "./common";
 
 /**
  * US-16 / AC-16.2: the request form, shown over the unit list or the unit
@@ -60,7 +60,7 @@ export class RequestSent extends Component {
  */
 export class UnitList extends Component {
   static template = "real_estate_eg_portal.UnitList";
-  static components = {Pager, ReserveForm, RequestSent};
+  static components = {Pager, PageTitle, ReserveForm, RequestSent};
   static props = {projects: Array, unitTypes: Array};
 
   setup() {
@@ -121,6 +121,25 @@ export class UnitList extends Component {
   filterProject(project) {
     this.state.filters.project_id = String(project.id);
     this.onFilter();
+  }
+
+  /** US-19: the project chips: the chosen one, and how many units it has. */
+  isProject(id) {
+    return this.state.filters.project_id === String(id);
+  }
+
+  pickProject(id) {
+    this.state.filters.project_id = String(id);
+    this.onFilter();
+  }
+
+  projectCount(id) {
+    const project = this.state.banners.find((p) => p.id === id);
+    return project ? project.available_units : null;
+  }
+
+  get totalAvailable() {
+    return this.state.banners.reduce((sum, p) => sum + p.available_units, 0);
   }
 
   onPage(page) {

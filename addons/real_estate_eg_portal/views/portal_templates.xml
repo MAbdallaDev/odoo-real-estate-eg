@@ -13,6 +13,16 @@
         <xpath expr="//div[@id='portal_common_category']" position="before">
             <div
         t-if="request.env.user.has_group('base.group_portal')"
+        class="o_re_portal"
+        id="portal_real_estate_summary"
+      >
+                <owl-component
+          name="real_estate_eg_portal.HomeSummary"
+          t-att-props="'{}'"
+        />
+            </div>
+            <div
+        t-if="request.env.user.has_group('base.group_portal')"
         class="o_portal_category row g-2 mt-3"
         id="portal_real_estate_category"
       >
@@ -97,6 +107,27 @@
     <template id="portal_my_real_estate" name="My Real Estate">
         <t t-call="portal.portal_layout">
             <div class="o_re_portal">
+                <ul class="o_re_nav" aria-label="Real estate">
+                    <li><a href="/my">Home</a></li>
+                    <li
+            t-att-class="'active' if page_name in ('re_units', 're_unit') else None"
+          ><a
+              href="/my/real-estate/units"
+              t-att-aria-current="'page' if page_name == 're_units' else None"
+            >Units</a></li>
+                    <li
+            t-att-class="'active' if page_name in ('re_reservations', 're_reservation') else None"
+          ><a
+              href="/my/real-estate/reservations"
+              t-att-aria-current="'page' if page_name == 're_reservations' else None"
+            >Reservations</a></li>
+                    <li
+            t-att-class="'active' if page_name in ('re_contracts', 're_contract') else None"
+          ><a
+              href="/my/real-estate/contracts"
+              t-att-aria-current="'page' if page_name == 're_contracts' else None"
+            >Contracts</a></li>
+                </ul>
                 <owl-component t-att-name="re_component" t-att-props="re_props" />
             </div>
         </t>

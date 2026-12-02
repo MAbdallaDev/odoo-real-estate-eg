@@ -102,3 +102,12 @@ export function daysLeft(date) {
   const end = new Date(`${String(date).slice(0, 10)}T00:00:00`);
   return Math.max(0, Math.round((end - today) / 86400000));
 }
+
+/**
+ * US-19: the same steps as a thin bar, for the cards of a list. The current
+ * step carries aria-current, as in WorkflowSteps.
+ */
+export class StepBar extends Component {
+  static template = "real_estate_eg_portal.StepBar";
+  static props = {steps: Array};
+}
