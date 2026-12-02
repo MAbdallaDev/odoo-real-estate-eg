@@ -494,7 +494,15 @@ def openapi_spec():
                         "project": REF,
                         "price": MONEY,
                         "amount_paid": MONEY,
-                        "amount_outstanding": MONEY,
+                        "amount_outstanding": {
+                            **MONEY,
+                            "description": "Invoiced and not paid yet: due now.",
+                        },
+                        "amount_left": {
+                            **MONEY,
+                            "description": "Everything still to pay on the "
+                            "schedule, invoiced or not.",
+                        },
                         "currency": {"type": "string"},
                     },
                 },
@@ -509,7 +517,12 @@ def openapi_spec():
                         "date_due": DATE_OR_NULL,
                         "amount": MONEY,
                         "amount_paid": MONEY,
-                        "amount_residual": MONEY,
+                        "amount_residual": {
+                            **MONEY,
+                            "description": "Still to pay on this line: its whole "
+                            "amount until it is invoiced, then what is left on "
+                            "the invoice; 0 once paid or cancelled.",
+                        },
                         "state": {"type": "string"},
                         "is_overdue": {"type": "boolean"},
                         "currency": {"type": "string"},
