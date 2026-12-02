@@ -68,12 +68,14 @@ export function contractState(state) {
   return {label, badge};
 }
 
-/** A schedule line: paid, overdue or still to pay. */
+/** A schedule line: paid, overdue or still to pay. Read from the line's
+ * state: a line not invoiced yet has nothing left on an invoice, yet it is
+ * not paid. */
 export function installmentState(line) {
   if (line.state === "cancelled") {
     return {label: _t("Cancelled"), badge: "text-bg-light border"};
   }
-  if (line.amount_residual <= 0) {
+  if (line.state === "paid") {
     return {label: _t("Paid"), badge: "text-bg-success"};
   }
   if (line.is_overdue) {

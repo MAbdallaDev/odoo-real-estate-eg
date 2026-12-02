@@ -34,6 +34,9 @@ MAX_PAGE = 10_000
 # BR-57: the reservations that are still open for a customer.
 OPEN_STATES = ("requested", "agent_confirmed", "reserved")
 MAX_OPEN_REQUESTS = 5
+# BR-24: schedule lines the customer still has to pay (not invoiced yet, or
+# invoiced and not fully paid).
+OPEN_LINE_STATES = ("scheduled", "invoiced", "partially_paid")
 NATIONALITIES = ("egyptian", "foreign")
 MAX_TEXT = 2000
 MAX_PASSPORT = 32
@@ -326,14 +329,11 @@ class PortalApi(http.Controller):
         lines = request.env["real.estate.installment"].search(
             [
                 ("contract_id", "=", contract.id),
-                ("state", "in", ("scheduled", "invoiced", "partially_paid")),
+                ("state", "in", OPEN_LINE_STATES),
             ],
             order="date_due, sequence, id",
         )
-
-        def to_pay(line):
-            return line.amount if line.state == "scheduled" else line.amount_residual
-
+        to_pay = self._left_to_pay
         upcoming = lines.filtered(lambda line: line.date_due and not line.is_overdue)
         return {
             **self._contract(contract),
@@ -357,6 +357,18 @@ class PortalApi(http.Controller):
             ),
         }
 
+    @staticmethod
+    def _left_to_pay(line):
+        """What the customer still has to pay on a schedule line: all of it
+        when it is not invoiced yet (the line's `amount_residual` comes from
+        its invoice, so it is 0 before there is one), else what is left on
+        the invoice."""
+        if line.state == "scheduled":
+            return line.amount
+        if line.state in OPEN_LINE_STATES:
+            return line.amount_residual
+        return 0
+
     def _contract(self, contract):
         return {
             "id": contract.id,
@@ -367,7 +379,10 @@ class PortalApi(http.Controller):
             "project": self._ref(contract.project_id),
             "price": contract.price,
             "amount_paid": contract.amount_paid,
+            # Invoiced and not paid yet (the staff figure): what is due now.
             "amount_outstanding": contract.amount_outstanding,
+            # Everything still to pay on the schedule, invoiced or not.
+            "amount_left": sum(map(self._left_to_pay, contract.installment_ids)),
             "currency": contract.currency_id.name,
         }
 
@@ -381,7 +396,7 @@ class PortalApi(http.Controller):
             "date_due": line.date_due or None,
             "amount": line.amount,
             "amount_paid": line.amount_paid,
-            "amount_residual": line.amount_residual,
+            "amount_residual": self._left_to_pay(line),
             "state": line.state,
             "is_overdue": line.is_overdue,
             "currency": line.currency_id.name,

@@ -986,7 +986,7 @@
                         <th>State</th>
                         <th class="text-end">Price</th>
                         <th style="min-width: 10rem">Paid</th>
-                        <th class="text-end">Outstanding</th>
+                        <th class="text-end">Left to pay</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -1026,7 +1026,7 @@
                         </td>
                         <td
               class="text-end"
-              t-esc="formatMoney(contract.amount_outstanding, contract.currency)"
+              t-esc="formatMoney(contract.amount_left, contract.currency)"
             />
                     </tr>
                 </tbody>
@@ -1129,10 +1129,10 @@
                 </div>
                 <div class="col-6 col-md-3">
                     <div class="border rounded p-2 h-100">
-                        <div class="small text-muted">Outstanding</div>
+                        <div class="small text-muted">Left to pay</div>
                         <div
               class="fs-5"
-              t-esc="formatMoney(contract.amount_outstanding, contract.currency)"
+              t-esc="formatMoney(contract.amount_left, contract.currency)"
             />
                     </div>
                 </div>
