@@ -113,19 +113,19 @@
             t-att-class="'active' if page_name in ('re_units', 're_unit') else None"
           ><a
               href="/my/real-estate/units"
-              t-att-aria-current="'page' if page_name == 're_units' else None"
+              t-att-aria-current="'page' if page_name in ('re_units', 're_unit') else None"
             >Units</a></li>
                     <li
             t-att-class="'active' if page_name in ('re_reservations', 're_reservation') else None"
           ><a
               href="/my/real-estate/reservations"
-              t-att-aria-current="'page' if page_name == 're_reservations' else None"
+              t-att-aria-current="'page' if page_name in ('re_reservations', 're_reservation') else None"
             >Reservations</a></li>
                     <li
             t-att-class="'active' if page_name in ('re_contracts', 're_contract') else None"
           ><a
               href="/my/real-estate/contracts"
-              t-att-aria-current="'page' if page_name == 're_contracts' else None"
+              t-att-aria-current="'page' if page_name in ('re_contracts', 're_contract') else None"
             >Contracts</a></li>
                 </ul>
                 <owl-component t-att-name="re_component" t-att-props="re_props" />

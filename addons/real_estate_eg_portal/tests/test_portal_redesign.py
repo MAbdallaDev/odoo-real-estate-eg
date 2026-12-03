@@ -127,3 +127,30 @@ class TestPortalRedesign(HttpCase):
             source = template.read()
         # The card, the unit page, the request dialog, the reservation page.
         self.assertEqual(source.count("unit.bedrooms > 0"), 4)
+
+    def test_ac_19_6_bedrooms_filter_is_n_or_more(self):
+        """The bedrooms filter reads "N or more" (the select shows 1+ ... 5+)."""
+        project = self.contract.unit_id.project_id
+        self.env["real.estate.unit"].create(
+            [
+                {
+                    "code": f"DSH-BED-{count}",
+                    "project_id": project.id,
+                    "unit_type": "apartment",
+                    "bedrooms": count,
+                    "area": 100,
+                    "list_price": 5_000_000,
+                }
+                for count in (1, 2, 3)
+            ]
+        )
+        self._login(self.customer)
+
+        def codes(bedrooms):
+            url = f"/api/v1/units?project_id={project.id}&bedrooms={bedrooms}"
+            return sorted(u["code"] for u in self._open(url).json()["data"])
+
+        self.assertEqual(codes(2), ["DSH-BED-2", "DSH-BED-3"])
+        self.assertEqual(codes(3), ["DSH-BED-3"])
+        self.assertEqual(len(codes(1)), 3)
+        self.assertEqual(len(codes(0)), 3)  # 0 or more: all of them

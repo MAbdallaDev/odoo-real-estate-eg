@@ -16,6 +16,7 @@ import {
   StepBar,
   WorkflowSteps,
   contractSteps,
+  dayCount,
   daysLeft,
   reservationSteps,
 } from "./workflow";
@@ -126,7 +127,7 @@ export class ContractDetail extends ApiList {
   installmentState = installmentState;
 
   initialState() {
-    return {contract: null, tab: "all"};
+    return {contract: null, tab: "topay"};
   }
 
   params() {
@@ -156,9 +157,9 @@ export class ContractDetail extends ApiList {
 
   get tabs() {
     return [
-      {key: "all", label: _t("All")},
       {key: "topay", label: _t("To pay")},
       {key: "paid", label: _t("Paid")},
+      {key: "all", label: _t("All")},
       {key: "overdue", label: _t("Overdue")},
     ];
   }
@@ -202,6 +203,7 @@ export class ReservationDetail extends Component {
     this.formatDate = formatDate;
     this.formatMoney = formatMoney;
     this.reservationState = reservationState;
+    this.dayCount = dayCount;
     this.initials = initials;
     this.state = useState({reservation: null, loading: true, error: ""});
     onWillStart(async () => {

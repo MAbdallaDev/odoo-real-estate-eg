@@ -8,7 +8,7 @@ import {
   paidPercent,
   reservationState,
 } from "./common";
-import {daysLeft} from "./workflow";
+import {dayCount, daysLeft} from "./workflow";
 
 /**
  * US-19: the summary on top of the portal home (/my): the next payment, the
@@ -24,6 +24,7 @@ export class HomeSummary extends Component {
     this.api = useService("real_estate_eg_portal.api");
     this.formatMoney = formatMoney;
     this.formatDate = formatDate;
+    this.dayCount = dayCount;
     this.contractState = contractState;
     this.reservationState = reservationState;
     this.paidPercent = paidPercent;

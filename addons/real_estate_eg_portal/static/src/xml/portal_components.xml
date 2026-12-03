@@ -74,7 +74,7 @@
                         <span class="o_re_eyebrow">Next payment</span>
                         <span class="o_re_hero_pill">
                             <t t-if="state.nextDays === 0">due today</t>
-                            <t t-else="">in <t t-esc="state.nextDays" /> days</t>
+                            <t t-else="">in <t t-esc="dayCount(state.nextDays)" /></t>
                         </span>
                     </div>
                     <div
@@ -265,20 +265,31 @@
             t-as="count"
             t-key="count"
             t-att-value="count"
-            t-esc="count"
+            t-esc="count + '+'"
           />
                 </select>
             </div>
         </div>
 
-        <t t-call="real_estate_eg_portal.Loading" />
+        <div
+      t-if="state.loading and !state.units.length"
+      class="text-center text-muted my-5"
+    >
+            <span class="spinner-border spinner-border-sm me-2" />Loading…
+        </div>
+        <div t-if="state.error" class="alert alert-danger" role="alert">
+            <t t-esc="state.error" />
+        </div>
         <p
       t-if="!state.loading and !state.error and !state.units.length"
       class="text-muted my-5 text-center"
     >
             No available unit matches these filters.
         </p>
-        <div t-if="!state.loading" class="row g-3">
+        <div
+      t-attf-class="row g-3 {{ state.loading ? 'opacity-50 pe-none' : '' }}"
+      t-att-aria-busy="state.loading ? 'true' : 'false'"
+    >
             <div
         t-foreach="state.units"
         t-as="unit"
@@ -456,7 +467,13 @@
                         <div t-if="unit.bedrooms > 0">
                             <span>Bedrooms</span><b t-esc="unit.bedrooms" />
                         </div>
-                        <div><span>Floor</span><b t-esc="unit.floor" /></div>
+                        <div>
+                            <span>Floor</span>
+                            <b><t t-if="unit.floor === 0">Ground floor</t><t
+                  t-else=""
+                  t-esc="unit.floor"
+                /></b>
+                        </div>
                         <div>
                             <span>Price per m²</span>
                             <b t-esc="formatMoney(unit.price_per_sqm, unit.currency)" />
@@ -646,7 +663,7 @@
                 t-esc="formatMoney(unit.project.reservation_amount, unit.currency)"
               />
                         </div>
-                        <t t-if="unit.state === 'available'">
+                        <t t-if="unit.state === 'available' and !state.sent">
                             <button
                 class="btn btn-primary w-100 mt-3"
                 t-on-click="() => this.openRequest()"
@@ -677,11 +694,16 @@
       tabindex="-1"
       role="dialog"
       aria-modal="true"
+      aria-labelledby="re_reserve_title"
+      t-ref="dialog"
     >
             <div class="modal-dialog modal-dialog-centered">
                 <form class="modal-content o_re_dialog" t-on-submit.prevent="send">
                     <div class="modal-header">
-                        <h2 class="modal-title h5">Request a reservation</h2>
+                        <h2
+              id="re_reserve_title"
+              class="modal-title h5"
+            >Request a reservation</h2>
                         <button
               type="button"
               class="btn-close"
@@ -756,6 +778,8 @@
                 class="form-control"
                 inputmode="numeric"
                 maxlength="14"
+                pattern="[0-9]{14}"
+                title="14 digits"
                 required="required"
                 t-model="state.nationalId"
               />
@@ -801,7 +825,11 @@
               class="btn btn-primary"
               t-att-disabled="state.sending"
             >
-                            <i class="fa fa-paper-plane me-1" />Send request
+                            <t t-if="state.sending"><span
+                  class="spinner-border spinner-border-sm me-1"
+                />Sending…</t><t t-else=""><i
+                  class="fa fa-paper-plane me-1"
+                />Send request</t>
                         </button>
                     </div>
                 </form>
@@ -907,8 +935,8 @@
                       t-esc="formatDate(holdStart)"
                     /></span>
                                     <span><strong class="text-body"><t
-                        t-esc="daysLeft"
-                      /> days left</strong> · ends <t
+                        t-esc="dayCount(daysLeft)"
+                      /> left</strong> · ends <t
                       t-esc="formatDate(reservation.hold_until)"
                     /></span>
                                 </div>
@@ -970,9 +998,9 @@
                                         <t t-if="unit.bedrooms > 0"><t
                         t-esc="unit.bedrooms"
                       /> bedrooms · </t>
-                                        <t t-esc="unit.area" /> m² · floor <t
-                      t-esc="unit.floor"
-                    /> ·
+                                        <t t-esc="unit.area" /> m² · <t
+                      t-if="unit.floor === 0"
+                    >ground floor</t><t t-else="">floor <t t-esc="unit.floor" /></t> ·
                                         <strong
                       t-esc="formatMoney(unit.list_price, unit.currency)"
                     />

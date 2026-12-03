@@ -1,4 +1,13 @@
-import {Component, markup, onWillStart, useState} from "@odoo/owl";
+import {
+  Component,
+  markup,
+  onMounted,
+  onWillStart,
+  onWillUnmount,
+  useExternalListener,
+  useRef,
+  useState,
+} from "@odoo/owl";
 import {_t} from "@web/core/l10n/translation";
 import {registry} from "@web/core/registry";
 import {useService} from "@web/core/utils/hooks";
@@ -16,6 +25,23 @@ export class ReserveForm extends Component {
   setup() {
     this.api = useService("real_estate_eg_portal.api");
     this.formatMoney = formatMoney;
+    this.dialog = useRef("dialog");
+    // Escape closes the dialog; the page behind it does not scroll.
+    useExternalListener(window, "keydown", (ev) => {
+      if (ev.key === "Escape" && !this.state.sending) {
+        this.props.onClose();
+      }
+    });
+    onMounted(() => {
+      document.body.classList.add("overflow-hidden");
+      const first = this.dialog.el.querySelector(
+        "#re_national_id, #re_passport, textarea"
+      );
+      if (first) {
+        first.focus();
+      }
+    });
+    onWillUnmount(() => document.body.classList.remove("overflow-hidden"));
     this.state = useState({
       nationality: "egyptian",
       nationalId: "",
@@ -87,7 +113,7 @@ export class UnitList extends Component {
 
   async loadBanners() {
     try {
-      this.state.banners = (await this.api.get("projects", {limit: 6})).data;
+      this.state.banners = (await this.api.get("projects", {limit: 100})).data;
     } catch {
       // The banners are an extra: the list works without them.
       this.state.banners = [];
@@ -278,10 +304,12 @@ export class UnitDetail extends Component {
     this.state.requesting = false;
   }
 
-  onSent(reservation) {
+  async onSent(reservation) {
     this.state.requesting = false;
     this.state.sent = reservation;
     window.scrollTo({top: 0});
+    // Read the unit again: its state is the server's word, not ours.
+    await this.load();
   }
 }
 

@@ -33,10 +33,16 @@ removed (AC-19.3). The cost is one search per contract on a page of at most 20.
   photos stay on the unit cards.
 - **Reservations: open first.** The state filter is replaced by two groups; each open request
   shows the steps (`StepBar`, built by the same `reservationSteps` as the page tracker, with
-  `aria-current` on the current one).
-- **Schedule tabs.** All / To pay / Paid / Overdue. Overdue asks the server (`overdue=1`); To pay
+  `aria-current` on the current one). The steps are Requested → Agent call → Pay & reserve →
+  Contract: the agent call is where a request stands (it reads "Agent confirmed" once done), the
+  payment where a held unit stands, the contract where a paid reservation stands. A contract's
+  tracker reads "Confirmed · paying" while paying and "Fully paid" at the end.
+- **Schedule tabs.** To pay (the default) / Paid / All / Overdue. Overdue asks the server (`overdue=1`); To pay
   and Paid filter the loaded page (up to 100 lines).
 - **Bedrooms** show only when above 0.
+- **Bedrooms filter is "N or more".** The select shows 1+ ... 5+ and `GET /units?bedrooms=N` now
+  returns units with N or more bedrooms (it was an exact match). Add-only for API clients that
+  asked for an exact count and got more units than before: they can read `bedrooms` per unit.
 - **Not built:** the mockup's "price up to" and "sort by" filters (the API has neither), photos
   on contract and reservation cards (the list API has no unit image), and the maintenance deposit
   note on the contract page (the API gives no deposit amount). Each would be an add-only field;
