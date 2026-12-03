@@ -208,6 +208,22 @@ class PortalApi(http.Controller):
         }
 
     @staticmethod
+    def _request_marks(unit):
+        """What the unit's request button needs: the customer's own open request
+        on it, and how many other customers have a request waiting for the
+        agent. Only a count of the others, never who (BR-56)."""
+        Reservation = request.env["real.estate.reservation"]
+        # As the customer: the record rules show only their own requests.
+        mine = Reservation.search(
+            [("unit_id", "=", unit.id), ("state", "in", OPEN_STATES)]
+        )
+        waiting = [("unit_id", "=", unit.id), ("state", "=", "requested")]
+        others = Reservation.sudo().search_count(waiting) - Reservation.search_count(
+            waiting
+        )
+        return {"my_request_id": mine[:1].id or None, "other_requests": others}
+
+    @staticmethod
     def _image_url(image, size="1024"):
         return f"{API_PREFIX}images/{image.id}?size={size}" if image else None
 
@@ -222,6 +238,7 @@ class PortalApi(http.Controller):
         ]
         return {
             **self._unit(unit),
+            **self._request_marks(unit),
             "images": [
                 {
                     "id": image.id,
@@ -424,8 +441,12 @@ class PortalApi(http.Controller):
         unit_type = self._choice(kwargs, "unit_type", unit_types)
         if unit_type:
             domain.append(("unit_type", "=", unit_type))
+
+        def serialize(unit):
+            return {**self._unit(unit), **self._request_marks(unit)}
+
         return self._page(
-            "real.estate.unit", domain, self._unit, kwargs, order="project_id, code"
+            "real.estate.unit", domain, serialize, kwargs, order="project_id, code"
         )
 
     @_route("units/<int:unit_id>")

@@ -40,6 +40,11 @@ removed (AC-19.3). The cost is one search per contract on a page of at most 20.
 - **Schedule tabs.** To pay (the default) / Paid / All / Overdue. Overdue asks the server (`overdue=1`); To pay
   and Paid filter the loaded page (up to 100 lines).
 - **Bedrooms** show only when above 0.
+- **Requested units.** A unit the customer has an open request on shows "Requested" (a link to the
+  request) instead of the Request button, on the list and the unit page. Other customers' requests
+  that wait for the agent are shown as a count only ("2 other requests are waiting"): the unit
+  list and page add `my_request_id` and `other_requests`. The count is read as superuser (the
+  record rules hide other customers' requests); it reveals no name, amount or date.
 - **Bedrooms filter is "N or more".** The select shows 1+ ... 5+ and `GET /units?bedrooms=N` now
   returns units with N or more bedrooms (it was an exact match). Add-only for API clients that
   asked for an exact count and got more units than before: they can read `bedrooms` per unit.

@@ -154,3 +154,39 @@ class TestPortalRedesign(HttpCase):
         self.assertEqual(codes(3), ["DSH-BED-3"])
         self.assertEqual(len(codes(1)), 3)
         self.assertEqual(len(codes(0)), 3)  # 0 or more: all of them
+
+    def test_ac_19_7_units_show_requests_without_naming_anyone(self):
+        """A unit a customer asked for shows their request (so the page offers
+        "view" instead of "Request"); other customers only see how many
+        requests wait, never whose."""
+        project = self.contract.unit_id.project_id
+        unit = self.env["real.estate.unit"].create(
+            {
+                "code": "DSH-REQ-1",
+                "project_id": project.id,
+                "unit_type": "apartment",
+                "bedrooms": 2,
+                "area": 100,
+                "list_price": 5_000_000,
+            }
+        )
+        other = new_test_user(
+            self.env, login="re_design_other", groups="base.group_portal"
+        )
+        reservation = self.env["real.estate.reservation"].create(
+            {"partner_id": other.partner_id.id, "unit_id": unit.id}
+        )
+
+        def marks(user):
+            self._login(user)
+            listed = self._open(f"/api/v1/units?project_id={project.id}").json()
+            [row] = [u for u in listed["data"] if u["code"] == "DSH-REQ-1"]
+            detail = self._open(f"/api/v1/units/{unit.id}").json()
+            for key in ("my_request_id", "other_requests"):
+                self.assertEqual(row[key], detail[key])
+            self.assertNotIn(other.partner_id.name, str(detail))
+            return row["my_request_id"], row["other_requests"]
+
+        self.assertEqual(marks(other), (reservation.id, 0))
+        # Another customer: no request of their own, one waiting.
+        self.assertEqual(marks(self.customer), (None, 1))
