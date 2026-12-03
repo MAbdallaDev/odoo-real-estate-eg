@@ -24,16 +24,23 @@ export class WorkflowSteps extends Component {
  * the steps reached, then the red stop, and nothing after it.
  */
 function buildSteps(order, dates, current, stop = null) {
-  const steps = order.map(([key, label], index) => ({
-    key,
-    label,
-    date: index <= current ? dates[key] || null : null,
-    status: index < current ? "done" : index === current ? "now" : "todo",
-  }));
+  // An entry may carry the labels of its states: [key, label, {now, done}].
+  const stateLabel = (label, labels, status) => (labels || {})[status] || label;
+  const steps = order.map(([key, label, labels], index) => {
+    const status = index < current ? "done" : index === current ? "now" : "todo";
+    return {
+      key,
+      label: stateLabel(label, labels, status),
+      date: index <= current ? dates[key] || null : null,
+      status,
+    };
+  });
   if (stop) {
-    const reached = steps
-      .slice(0, current + 1)
-      .map((step) => ({...step, status: "done"}));
+    const reached = order.slice(0, current + 1).map(([, label, labels], index) => ({
+      ...steps[index],
+      label: stateLabel(label, labels, "done"),
+      status: "done",
+    }));
     return [
       ...reached,
       {key: "stop", label: stop.label, date: stop.date, status: "stop"},
@@ -42,16 +49,21 @@ function buildSteps(order, dates, current, stop = null) {
   return steps;
 }
 
-/** BR-48: Requested → Agent confirmed → Reserved → Contract. */
+/**
+ * BR-48: Requested → Agent call → Pay & reserve → Contract. The agent call
+ * is where a request stands until the agent confirms ("Agent confirmed"
+ * once done), the payment where a held unit stands, the contract where a
+ * reservation stands once paid.
+ */
 export function reservationSteps(reservation) {
   const dates = reservation.steps || {};
   const order = [
     ["requested", _t("Requested")],
-    ["agent_confirmed", _t("Agent confirmed")],
-    ["reserved", _t("Reserved")],
+    ["agent_confirmed", _t("Agent call"), {done: _t("Agent confirmed")}],
+    ["reserved", _t("Pay & reserve")],
     ["converted", _t("Contract")],
   ];
-  const position = {requested: 0, agent_confirmed: 1, reserved: 2, converted: 4};
+  const position = {requested: 1, agent_confirmed: 2, reserved: 3, converted: 4};
   const state = reservation.state;
   if (state in position) {
     return buildSteps(order, {...dates, converted: dates.closed}, position[state]);
@@ -72,9 +84,9 @@ export function contractSteps(contract) {
   const dates = contract.steps || {};
   const order = [
     ["draft", _t("Draft")],
-    ["confirmed", _t("Confirmed")],
+    ["confirmed", _t("Confirmed"), {now: _t("Confirmed · paying")}],
     ["delivered", _t("Delivered")],
-    ["closed", _t("Closed")],
+    ["closed", _t("Fully paid")],
   ];
   const position = {draft: 0, confirmed: 1, delivered: 2, closed: 4};
   if (contract.state in position) {
@@ -101,4 +113,18 @@ export function daysLeft(date) {
   today.setHours(0, 0, 0, 0);
   const end = new Date(`${String(date).slice(0, 10)}T00:00:00`);
   return Math.max(0, Math.round((end - today) / 86400000));
+}
+
+/** "1 day", "3 days": the count with its unit. */
+export function dayCount(count) {
+  return count === 1 ? _t("1 day") : _t("%s days", count);
+}
+
+/**
+ * US-19: the same steps as a thin bar, for the cards of a list. The current
+ * step carries aria-current, as in WorkflowSteps.
+ */
+export class StepBar extends Component {
+  static template = "real_estate_eg_portal.StepBar";
+  static props = {steps: Array};
 }

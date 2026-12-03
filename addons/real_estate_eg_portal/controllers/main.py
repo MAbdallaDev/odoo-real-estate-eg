@@ -409,14 +409,15 @@ class PortalApi(http.Controller):
     @_route("units")
     @api_endpoint
     def list_units(self, **kwargs):
-        """BR-56: the available units, the customer's catalogue."""
+        """BR-56: the available units, the customer's catalogue. `bedrooms` is
+        "N or more" (a 2-bedroom filter also shows 3-bedroom units)."""
         domain = [("state", "=", "available")]
         project_id = self._int(kwargs, "project_id")
         if project_id:
             domain.append(("project_id", "=", project_id))
         bedrooms = self._int(kwargs, "bedrooms", minimum=0)
         if bedrooms is not None:
-            domain.append(("bedrooms", "=", bedrooms))
+            domain.append(("bedrooms", ">=", bedrooms))
         unit_types = (
             request.env["real.estate.unit"]._fields["unit_type"].get_values(request.env)
         )
@@ -646,7 +647,7 @@ class PortalApi(http.Controller):
     @_route("contracts")
     @api_endpoint
     def list_contracts(self, **kwargs):
-        return self._page("real.estate.contract", [], self._contract, kwargs)
+        return self._page("real.estate.contract", [], self._contract_details, kwargs)
 
     @_route("contracts/<int:contract_id>")
     @api_endpoint

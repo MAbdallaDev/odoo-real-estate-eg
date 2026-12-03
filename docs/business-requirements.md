@@ -11,6 +11,7 @@
 | Scope change | 2026-11-28: **v1.1** adds the customer portal pages (US-16, BR-59–BR-60, Story 13) in the same addon: OWL pages under `/my/real-estate/` that call the same API with the browser session. |
 | Scope change | 2026-11-28: **v1.1** adds photos, floor plans, project descriptions, the plans each project is sold with and a unit page to the portal (US-17, BR-61–BR-63, Story 14), in the same addon. |
 | Scope change | 2026-11-29: **v1.1** adds a page per reservation and the workflow of reservations and contracts on the portal (US-18, BR-64–BR-65, Story 15). The release becomes Story 16. |
+| Scope change | 2026-12-02: **v1.1** gives the customer pages a new look (US-19, BR-66–BR-67, Story 17): home summary, cards, steps on request cards, no 0 bedrooms. Presentation only. |
 | Company in this document | **Nile Heights Developments** (نايل هايتس للتطوير العقاري) — invented. Every name, number and person here is fictional. |
 
 **How to read this document.** Chapter 1 is the build contract: what v1 does, as user stories and
@@ -181,6 +182,8 @@ Built in a separate addon, `real_estate_eg_portal`, so `real_estate_eg` works wi
 | BR-63 | Each unit has a **portal page** (`/my/real-estate/units/<id>`): photos, facts (type, area, bedrooms, floor, price per m², expected delivery), floor plan, the plans of BR-62, the project (location, delivery, description written by staff, cover) and the reservation amount, with the request form of BR-57 while the unit is available. The unit list shows each unit's cover photo and links to this page. A unit the customer may not see is **not found**. |
 | BR-64 | The portal shows where a customer's reservation or contract stands as a **workflow**: reservation **Requested → Agent confirmed → Reserved → Contract**, contract **Draft → Confirmed → Delivered → Closed**. Steps reached are marked with their date; the current step is highlighted and moves (unless the viewer asks for reduced motion); a rejected or expired reservation, or a cancelled contract, ends with a red step after the last step reached, and no step after it. The dates come from the record: the reservation's request, agent confirmation, reservation and closing (stamped by the system when the state changes; reservations made before this version have no step dates) and the contract's creation, confirmation, delivery and closing. |
 | BR-65 | Each reservation has a **portal page** (`/my/real-estate/reservations/<id>`, linked from My Reservations): the workflow, what happens next in its state, the unit (its details only while the customer may still see it, BR-50), the request and hold dates, the reservation amount, the agent's name, and the identity sent with the request with most of the number hidden (e.g. `29901•••••••17`); never the agent's notes (BR-56). The contract page adds the workflow and what comes next: waiting for the manager, the next line to pay with its amount and due date and what is overdue, the delivery, fully paid, or cancelled. The API's reservation and contract details give the same data. Another customer's reservation is **not found**. |
+| BR-66 | The customer pages share one look: a menu (Home, Units, Reservations, Contracts) with the current page marked; a summary on `/my` with the **next payment** (the earliest next installment of the customer's live contracts), the customer's unit with what is paid, and the open requests (of the 5 allowed); the unit list with project chips and cards; reservations as cards (open first, closed after) with their steps; contracts as cards; a contract page with what is paid, left and overdue, the next payment and a schedule filtered by All / To pay / Paid / Overdue. Presentation only: the data, rules and texts of BR-55 to BR-65 do not change. |
+| BR-67 | A unit's bedrooms are shown only when it has some (offices and shops have none). The contract list gives each contract's next installment and overdue amount, as the contract's own endpoint does (add-only). |
 
 ### 1.3 User stories
 
@@ -476,6 +479,18 @@ Rules: BR-64, BR-65
   go back to `/my`. *(manual: the workflow and its moving step in a browser.)*
 - **AC-18.5** The US-15 to US-17 suites pass unchanged.
 
+#### US-19 — A clearer look for my pages *(v1.1)*
+*As a **customer**, I want my portal pages to show what matters first (what I pay next, where my requests stand) in a clean, consistent layout, so that I do not have to read tables to find it.*
+Rules: BR-66, BR-67
+
+- **AC-19.1** `/my` mounts the summary for customers, not for staff; the cards stay.
+- **AC-19.2** Every portal page of this addon has the menu and marks its own entry (`aria-current`).
+- **AC-19.3** The contract list gives `next_installment` and `overdue_amount`, equal to the
+  contract's own endpoint; the existing fields stay.
+- **AC-19.4** The new components and styles are in the frontend bundles; the unit card hides 0
+  bedrooms. *(manual: the look, in a browser, as `mona` and `youssef`.)*
+- **AC-19.5** The US-15 to US-18 suites pass unchanged.
+
 ### 1.4 Story → build story map
 
 | User story | Built in |
@@ -498,6 +513,7 @@ Rules: BR-64, BR-65
 | US-16 Customer portal pages *(v1.1)* | Story 13 |
 | US-17 Unit photos, plans and page *(v1.1)* | Story 14 |
 | US-18 Reservation page and workflows *(v1.1)* | Story 15 |
+| US-19 A clearer look for my pages *(v1.1)* | Story 17 |
 
 ---
 

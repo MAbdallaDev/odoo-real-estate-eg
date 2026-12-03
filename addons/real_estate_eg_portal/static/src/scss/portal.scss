@@ -367,3 +367,404 @@
     opacity: 1;
   }
 }
+
+// US-19 (the redesign): cards, chips, tiles and bars on top of Bootstrap.
+// Colours come from the theme ($primary, $success...), so a different
+// website colour re-skins the pages.
+.o_re_portal {
+  .o_re_card {
+    padding: 1.25rem;
+    border: 1px solid $border-color;
+    border-radius: 0.9rem;
+    background: $white;
+    color: $body-color;
+  }
+
+  .o_re_card.p-0 {
+    padding: 0;
+  }
+
+  .o_re_tile {
+    text-decoration: none;
+    transition:
+      box-shadow 0.15s,
+      border-color 0.15s;
+
+    &:hover {
+      border-color: rgba($primary, 0.4);
+      box-shadow: 0 0.35rem 1rem rgba(0, 0, 0, 0.08);
+    }
+  }
+
+  .o_re_eyebrow {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: $gray-600;
+  }
+
+  // The "next payment" hero on /my.
+  .o_re_hero {
+    border: 0;
+    background: $primary;
+    color: $white;
+
+    .o_re_eyebrow {
+      color: rgba($white, 0.9);
+    }
+  }
+
+  .o_re_hero_pill {
+    padding: 0.15rem 0.6rem;
+    border-radius: 1rem;
+    background: rgba($white, 0.18);
+    font-size: 0.75rem;
+  }
+
+  .o_re_big {
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1.1;
+  }
+
+  .o_re_row {
+    padding: 0.5rem 0.7rem;
+    border-radius: 0.6rem;
+    background: $gray-100;
+  }
+
+  .min-w-0 {
+    min-width: 0;
+  }
+
+  .o_re_progress {
+    height: 0.6rem;
+    border-radius: 1rem;
+    background: $gray-200;
+  }
+
+  .o_re_progress_lg {
+    height: 0.85rem;
+  }
+
+  .o_re_progress_warn .progress-bar {
+    background: $warning;
+  }
+
+  // Project chips and the little count inside.
+  .o_re_chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    border: 1px solid $border-color;
+    border-radius: 2rem;
+    background: $white;
+
+    &.active {
+      border-color: $primary;
+      background: $primary;
+      color: $white;
+      font-weight: 600;
+    }
+  }
+
+  .o_re_count {
+    padding: 0 0.5rem;
+    border-radius: 1rem;
+    background: rgba($gray-900, 0.08);
+    font-size: 0.75rem;
+  }
+
+  .active > .o_re_count {
+    background: rgba($white, 0.25);
+  }
+
+  .o_re_filters {
+    padding: 0.9rem 1rem;
+  }
+
+  // The unit card: its photo has the kind of unit on top.
+  .o_re_unit_card {
+    padding: 0;
+  }
+
+  .o_re_kind {
+    position: absolute;
+    top: 0.6rem;
+    left: 0.6rem;
+    padding: 0.15rem 0.6rem;
+    border-radius: 1rem;
+    background: rgba($white, 0.92);
+    color: $gray-800;
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+
+  .o_re_meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.9rem;
+
+    i {
+      margin-right: 0.3rem;
+      color: $gray-600;
+    }
+  }
+
+  // Segmented control (plans, schedule filter).
+  .o_re_seg {
+    display: inline-flex;
+    gap: 0.25rem;
+    padding: 0.25rem;
+    border-radius: 0.6rem;
+    background: $gray-200;
+
+    .btn {
+      border: 0;
+      color: $gray-700;
+
+      &.active {
+        background: $white;
+        color: $gray-900;
+        font-weight: 600;
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+      }
+    }
+  }
+
+  // Unit page: one big photo, four small ones and the floor plan.
+  .o_re_gallery_grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 0.5rem;
+
+    @media (max-width: 575.98px) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .o_re_gallery_hero {
+    position: relative;
+    margin: 0;
+    overflow: hidden;
+    border-radius: 0.9rem;
+
+    .o_re_gallery_main {
+      height: 100%;
+      min-height: 16rem;
+      max-height: 26rem;
+    }
+  }
+
+  .o_re_gallery_count {
+    position: absolute;
+    left: 0.7rem;
+    bottom: 0.7rem;
+    padding: 0.15rem 0.6rem;
+    border-radius: 1rem;
+    background: rgba($gray-900, 0.7);
+    color: $white;
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+
+  .o_re_gallery_grid .o_re_gallery_thumbs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-top: 0;
+    align-content: start;
+
+    img {
+      aspect-ratio: 1;
+    }
+
+    button {
+      border-radius: 0.7rem;
+    }
+  }
+
+  .o_re_plan_tile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.3rem;
+    border: 1px solid $border-color;
+    border-radius: 0.7rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-decoration: none;
+    aspect-ratio: 1;
+  }
+
+  .o_re_summary {
+    background: $gray-100;
+  }
+
+  // Facts as a card: label over value.
+  .o_re_facts.o_re_card {
+    gap: 1rem;
+
+    > div {
+      padding: 0;
+      border: 0;
+    }
+  }
+
+  .o_re_facts_list > div {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.35rem 0;
+    font-size: 0.9rem;
+
+    span {
+      color: $gray-600;
+    }
+  }
+
+  .o_re_avatar {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    background: rgba($primary, 0.12);
+    color: $primary;
+    font-weight: 700;
+  }
+
+  .o_re_next_warn {
+    border-left-color: $warning;
+    background: rgba($warning, 0.12);
+  }
+
+  .o_re_next_card {
+    border-color: rgba($primary, 0.25);
+    background: rgba($primary, 0.06);
+  }
+
+  // The thin step bar of the reservation cards.
+  .o_re_stepbar {
+    display: grid;
+    grid-template-columns: repeat(var(--re-steps, 4), minmax(0, 1fr));
+    gap: 0.4rem;
+    margin: 0 0 1rem;
+    padding: 0;
+    list-style: none;
+    font-size: 0.78rem;
+
+    li {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      color: $gray-600;
+    }
+  }
+
+  .o_re_stepbar_line {
+    height: 6px;
+    border-radius: 1rem;
+    background: $gray-200;
+  }
+
+  .o_re_stepbar_done {
+    color: $gray-900;
+    font-weight: 600;
+
+    .o_re_stepbar_line {
+      background: $success;
+    }
+  }
+
+  .o_re_stepbar_now {
+    color: $primary;
+    font-weight: 700;
+
+    .o_re_stepbar_line {
+      background: $primary;
+    }
+  }
+
+  .o_re_stepbar_stop {
+    color: $danger;
+    font-weight: 600;
+
+    .o_re_stepbar_line {
+      background: $danger;
+    }
+  }
+
+  .o_re_row_link {
+    color: inherit;
+    text-decoration: none;
+
+    & + .o_re_row_link {
+      border-top: 1px solid $border-color;
+    }
+
+    &:hover {
+      background: $gray-100;
+    }
+  }
+
+  // The workflow card of a record: the steps sit inside a card.
+  .o_re_steps.o_re_card {
+    padding: 1.1rem 1rem 1rem;
+  }
+
+  .o_re_schedule {
+    th {
+      background: $gray-100;
+      color: $gray-700;
+      font-size: 0.75rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    td {
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .o_re_row_next > td {
+      background: rgba($primary, 0.06);
+    }
+  }
+
+  .o_re_schedule_note {
+    background: $gray-100;
+  }
+
+  // The pill menu under Odoo's header: Home / Units / Reservations / Contracts.
+  .o_re_nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+    margin: 0 0 1.25rem;
+    padding: 0;
+    list-style: none;
+
+    a {
+      display: block;
+      padding: 0.55rem 0.9rem;
+      border-radius: 0.6rem;
+      color: $gray-700;
+      text-decoration: none;
+    }
+
+    a:hover {
+      background: $gray-100;
+    }
+
+    .active a {
+      background: rgba($primary, 0.1);
+      color: $primary;
+      font-weight: 600;
+    }
+  }
+}

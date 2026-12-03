@@ -1,0 +1,156 @@
+import re
+
+from odoo.tests import HttpCase, new_test_user, tagged
+from odoo.tools import file_open
+
+AGENT = "real_estate_eg.group_real_estate_agent"
+
+
+@tagged("post_install", "-at_install")
+class TestPortalRedesign(HttpCase):
+    """US-19 (v1.1): the redesigned customer pages. The browser is not run in
+    CI (design note 13), so these tests check what the server serves: the
+    home summary mount, the page menu, the contract list's new fields and the
+    components in the frontend bundles."""
+
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        cls.agent = new_test_user(cls.env, login="re_design_agent", groups=AGENT)
+        cls.customer = new_test_user(
+            cls.env, login="re_design_customer", groups="base.group_portal"
+        )
+        project = cls.env["real.estate.project"].create(
+            {"name": "Design Heights", "code": "DSH", "user_id": cls.agent.id}
+        )
+        unit = cls.env["real.estate.unit"].create(
+            {
+                "code": "DSH-0101",
+                "project_id": project.id,
+                "unit_type": "office",
+                "bedrooms": 0,
+                "area": 60,
+                "list_price": 3_660_000,
+            }
+        )
+        cls.contract = cls.env["real.estate.contract"].create(
+            {
+                "partner_id": cls.customer.partner_id.id,
+                "unit_id": unit.id,
+                "user_id": cls.agent.id,
+                "date": "2026-01-10",
+            }
+        )
+
+    def _login(self, user):
+        self.authenticate(user.login, user.login)
+
+    def _open(self, url, **kwargs):
+        self.env.flush_all()
+        response = self.url_open(url, **kwargs)
+        self.env.invalidate_all()
+        return response
+
+    def test_ac_19_1_home_mounts_the_summary_for_customers_only(self):
+        """The summary (next payment, unit, requests) is a component on /my,
+        for customers; staff get no real-estate block."""
+        self._login(self.customer)
+        page = self._open("/my").text
+        self.assertIn('<owl-component name="real_estate_eg_portal.HomeSummary"', page)
+        self.assertIn("/my/real-estate/units", page)  # the cards stay
+
+        self._login(self.agent)
+        page = self._open("/my").text
+        self.assertNotIn("real_estate_eg_portal.HomeSummary", page)
+
+    def test_ac_19_2_pages_have_the_menu_with_the_current_page(self):
+        """Every page carries the Home / Units / Reservations / Contracts menu
+        and marks its own entry (aria-current)."""
+        self._login(self.customer)
+        for url, current in (
+            ("/my/real-estate/units", "/my/real-estate/units"),
+            ("/my/real-estate/reservations", "/my/real-estate/reservations"),
+            ("/my/real-estate/contracts", "/my/real-estate/contracts"),
+        ):
+            with self.subTest(url=url):
+                page = self._open(url).text
+                self.assertIn('class="o_re_nav"', page)
+                link = re.search(rf'<a [^>]*href="{current}"[^>]*>', page).group(0)
+                self.assertIn('aria-current="page"', link)
+
+    def test_ac_19_3_contract_list_has_next_payment_and_overdue(self):
+        """The contract list gives each contract's next installment and
+        overdue amount (add-only: the existing fields stay), so a card shows
+        them without a call per contract."""
+        self._login(self.customer)
+        response = self._open("/api/v1/contracts")
+        self.assertEqual(response.status_code, 200, response.text)
+        (item,) = response.json()["data"]
+        self.assertEqual(item["id"], self.contract.id)
+        for key in ("price", "amount_paid", "amount_left", "amount_outstanding"):
+            self.assertIn(key, item)
+        self.assertIn("next_installment", item)
+        self.assertEqual(item["overdue_amount"], 0)
+        # Same values as the contract's own endpoint.
+        detail = self._open(f"/api/v1/contracts/{self.contract.id}").json()
+        self.assertEqual(item["next_installment"], detail["next_installment"])
+        self.assertEqual(item["overdue_amount"], detail["overdue_amount"])
+
+    def test_ac_19_4_new_components_are_in_the_bundles(self):
+        """The summary, the step bar and the new styles are in the frontend
+        bundles; the unit card hides 0 bedrooms (offices, retail)."""
+        self._login(self.customer)
+        page = self._open("/my").text
+        scripts = re.findall(r'src="(/web/assets/[^"]*\.js)"', page)
+        styles = re.findall(r'href="(/web/assets/[^"]*\.css)"', page)
+        self.assertTrue(scripts and styles, "no asset bundle on the page")
+        js = "".join(self._open(url).text for url in scripts)
+        for name in (
+            "real_estate_eg_portal.HomeSummary",
+            "real_estate_eg_portal.StepBar",
+            "real_estate_eg_portal.PageTitle",
+            "aria-current",
+        ):
+            with self.subTest(name=name):
+                self.assertIn(name, js)
+        css = "".join(self._open(url).text for url in styles)
+        for name in ("o_re_chip", "o_re_stepbar", "prefers-reduced-motion"):
+            with self.subTest(name=name):
+                self.assertIn(name, css)
+
+    def test_ac_19_5_zero_bedrooms_are_hidden(self):
+        """BR-67: offices and shops (0 bedrooms) show no bedroom count, on the
+        unit card, the unit page, the request dialog and the reservation page."""
+        with file_open(
+            "real_estate_eg_portal/static/src/xml/portal_components.xml"
+        ) as template:
+            source = template.read()
+        # The card, the unit page, the request dialog, the reservation page.
+        self.assertEqual(source.count("unit.bedrooms > 0"), 4)
+
+    def test_ac_19_6_bedrooms_filter_is_n_or_more(self):
+        """The bedrooms filter reads "N or more" (the select shows 1+ ... 5+)."""
+        project = self.contract.unit_id.project_id
+        self.env["real.estate.unit"].create(
+            [
+                {
+                    "code": f"DSH-BED-{count}",
+                    "project_id": project.id,
+                    "unit_type": "apartment",
+                    "bedrooms": count,
+                    "area": 100,
+                    "list_price": 5_000_000,
+                }
+                for count in (1, 2, 3)
+            ]
+        )
+        self._login(self.customer)
+
+        def codes(bedrooms):
+            url = f"/api/v1/units?project_id={project.id}&bedrooms={bedrooms}"
+            return sorted(u["code"] for u in self._open(url).json()["data"])
+
+        self.assertEqual(codes(2), ["DSH-BED-2", "DSH-BED-3"])
+        self.assertEqual(codes(3), ["DSH-BED-3"])
+        self.assertEqual(len(codes(1)), 3)
+        self.assertEqual(len(codes(0)), 3)  # 0 or more: all of them

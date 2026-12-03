@@ -1,8 +1,17 @@
-import {Component, markup, onWillStart, useState} from "@odoo/owl";
+import {
+  Component,
+  markup,
+  onMounted,
+  onWillStart,
+  onWillUnmount,
+  useExternalListener,
+  useRef,
+  useState,
+} from "@odoo/owl";
 import {_t} from "@web/core/l10n/translation";
 import {registry} from "@web/core/registry";
 import {useService} from "@web/core/utils/hooks";
-import {Pager, formatDate, formatMoney} from "./common";
+import {PageTitle, Pager, formatDate, formatMoney} from "./common";
 
 /**
  * US-16 / AC-16.2: the request form, shown over the unit list or the unit
@@ -16,6 +25,23 @@ export class ReserveForm extends Component {
   setup() {
     this.api = useService("real_estate_eg_portal.api");
     this.formatMoney = formatMoney;
+    this.dialog = useRef("dialog");
+    // Escape closes the dialog; the page behind it does not scroll.
+    useExternalListener(window, "keydown", (ev) => {
+      if (ev.key === "Escape" && !this.state.sending) {
+        this.props.onClose();
+      }
+    });
+    onMounted(() => {
+      document.body.classList.add("overflow-hidden");
+      const first = this.dialog.el.querySelector(
+        "#re_national_id, #re_passport, textarea"
+      );
+      if (first) {
+        first.focus();
+      }
+    });
+    onWillUnmount(() => document.body.classList.remove("overflow-hidden"));
     this.state = useState({
       nationality: "egyptian",
       nationalId: "",
@@ -60,7 +86,7 @@ export class RequestSent extends Component {
  */
 export class UnitList extends Component {
   static template = "real_estate_eg_portal.UnitList";
-  static components = {Pager, ReserveForm, RequestSent};
+  static components = {Pager, PageTitle, ReserveForm, RequestSent};
   static props = {projects: Array, unitTypes: Array};
 
   setup() {
@@ -87,7 +113,7 @@ export class UnitList extends Component {
 
   async loadBanners() {
     try {
-      this.state.banners = (await this.api.get("projects", {limit: 6})).data;
+      this.state.banners = (await this.api.get("projects", {limit: 100})).data;
     } catch {
       // The banners are an extra: the list works without them.
       this.state.banners = [];
@@ -121,6 +147,25 @@ export class UnitList extends Component {
   filterProject(project) {
     this.state.filters.project_id = String(project.id);
     this.onFilter();
+  }
+
+  /** US-19: the project chips: the chosen one, and how many units it has. */
+  isProject(id) {
+    return this.state.filters.project_id === String(id);
+  }
+
+  pickProject(id) {
+    this.state.filters.project_id = String(id);
+    this.onFilter();
+  }
+
+  projectCount(id) {
+    const project = this.state.banners.find((p) => p.id === id);
+    return project ? project.available_units : null;
+  }
+
+  get totalAvailable() {
+    return this.state.banners.reduce((sum, p) => sum + p.available_units, 0);
   }
 
   onPage(page) {
@@ -259,10 +304,12 @@ export class UnitDetail extends Component {
     this.state.requesting = false;
   }
 
-  onSent(reservation) {
+  async onSent(reservation) {
     this.state.requesting = false;
     this.state.sent = reservation;
     window.scrollTo({top: 0});
+    // Read the unit again: its state is the server's word, not ours.
+    await this.load();
   }
 }
 

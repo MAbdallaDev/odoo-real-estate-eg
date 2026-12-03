@@ -16,6 +16,7 @@ sequence after the installments stories (`naming.globalSequence` in `config.yaml
 | 13 | `13-portal-owl/plan.md` | Customer screens in OWL under `/my/...` (v1.1) | — | 12 |
 | 14 | `14-unit-details/plan.md` | Unit photos, plans offered and unit page (v1.1) | — | 13 |
 | 15 | `15-workflow-pages/plan.md` | Reservation page and workflows (v1.1) | — | 14 |
+| 17 | `17-portal-design/plan.md` | Customer portal redesign (v1.1) | — | 15 |
 
 ## Dependency notes
 

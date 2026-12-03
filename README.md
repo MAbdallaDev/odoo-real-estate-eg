@@ -257,6 +257,7 @@ checks that proved them.
 | 13 | [Portal pages in OWL](docs/design-notes/13-portal-owl.md) | One API for both clients: a key, or the browser session with a CSRF header |
 | 14 | [Unit photos, plans offered and unit page](docs/design-notes/14-unit-details.md) | Images served under the customer's rights; plans worked out by the schedule generator |
 | 15 | [Reservation page and workflows](docs/design-notes/15-workflow-pages.md) | One tracker for reservations and contracts; step dates stamped on state change |
+| 17 | [Customer portal redesign](docs/design-notes/17-portal-design.md) | Same components, new markup; one add-only API change for the contract cards |
 
 ## Possible next
 
