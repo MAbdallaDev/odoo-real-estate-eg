@@ -337,12 +337,27 @@
                                 <t t-else="">Floor <t t-esc="unit.floor" /></t>
                             </span>
                         </div>
+                        <div
+              t-if="unit.other_requests"
+              class="small text-muted mt-auto"
+            >
+                            <i class="fa fa-users me-1" aria-hidden="true" />
+                            <t t-esc="unit.other_requests" /> other <t
+                t-if="unit.other_requests === 1"
+              >request is</t><t t-else="">requests are</t> waiting for the agent
+                        </div>
                         <div class="d-flex gap-2 mt-auto pt-1">
                             <a
                 class="btn btn-outline-secondary flex-fill"
                 t-attf-href="/my/real-estate/units/{{ unit.id }}"
               >Details</a>
+                            <a
+                t-if="unit.my_request_id"
+                class="btn btn-outline-success flex-fill"
+                t-attf-href="/my/real-estate/reservations/{{ unit.my_request_id }}"
+              ><i class="fa fa-check me-1" aria-hidden="true" />Requested</a>
                             <button
+                t-else=""
                 class="btn btn-primary flex-fill"
                 t-on-click="() => this.open(unit)"
               >Request</button>
@@ -663,7 +678,16 @@
                 t-esc="formatMoney(unit.project.reservation_amount, unit.currency)"
               />
                         </div>
-                        <t t-if="unit.state === 'available' and !state.sent">
+                        <t t-if="unit.state === 'available' and unit.my_request_id">
+                            <a
+                class="btn btn-outline-success w-100 mt-3"
+                t-attf-href="/my/real-estate/reservations/{{ unit.my_request_id }}"
+              ><i
+                  class="fa fa-check me-1"
+                  aria-hidden="true"
+                />You requested this unit: view your request</a>
+                        </t>
+                        <t t-elif="unit.state === 'available' and !state.sent">
                             <button
                 class="btn btn-primary w-100 mt-3"
                 t-on-click="() => this.openRequest()"
@@ -673,6 +697,16 @@
                             <p class="small text-muted mt-2 mb-0">
                                 A request, not a booking: the project's sales agent
                                 calls you. When the agent confirms, the unit is held for you for a few days while you pay the reservation amount.
+                            </p>
+                            <p
+                t-if="unit.other_requests"
+                class="small text-muted mt-2 mb-0"
+              >
+                                <t t-esc="unit.other_requests" /> other <t
+                  t-if="unit.other_requests === 1"
+                >request is</t><t
+                  t-else=""
+                >requests are</t> waiting for the agent. You can still ask: the first one the agent confirms holds the unit.
                             </p>
                         </t>
                     </div>

@@ -131,6 +131,10 @@ UNIT_PROPERTIES = {
     "currency": {"type": "string"},
     "state": {"type": "string"},
     "image_url": {"type": "string", "nullable": True},
+    # The unit list and page only: the customer's own open request on the unit
+    # (null if none) and how many other customers' requests wait for the agent.
+    "my_request_id": {"type": "integer", "nullable": True},
+    "other_requests": {"type": "integer"},
 }
 
 
