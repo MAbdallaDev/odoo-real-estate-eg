@@ -13,7 +13,7 @@ class RealEstateImage(models.Model):
     _inherit = ["image.mixin"]
     _order = "sequence, id"
 
-    name = fields.Char(string="Caption")
+    name = fields.Char(string="Caption", translate=True)
     sequence = fields.Integer(default=10)
     image_1920 = fields.Image(required=True)
     project_id = fields.Many2one(

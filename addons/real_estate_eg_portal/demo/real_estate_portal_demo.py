@@ -88,7 +88,8 @@ def load(env):
 
 def _project_settings(env, salma, karim):
     """BR-51 / BR-61 / BR-62: each project's agent, reservation amount,
-    portal description and the plans it is sold with; a floor plan for
+    and the plans it is sold with (the portal description is in the XML,
+    where it can be translated); a floor plan for
     the unit with its own photos."""
     ref = env.ref
 
@@ -100,9 +101,6 @@ def _project_settings(env, salma, karim):
             "user_id": salma.id,
             "reservation_amount": 100_000,
             "plan_template_ids": plans("std_8q", "ext_10q"),
-            "portal_description": "<p>A gated compound of apartments and "
-            "duplexes around a central park in New Cairo: 18 buildings on 42 "
-            "feddans, a club house, schools and a commercial strip.</p>",
         }
     )
     ref(DEMO + "project_pss").write(
@@ -110,9 +108,6 @@ def _project_settings(env, salma, karim):
             "user_id": karim.id,
             "reservation_amount": 150_000,
             "plan_template_ids": plans("sahel_7q", "cash"),
-            "portal_description": "<p>Chalets and twin houses on the North "
-            "Coast, first row on a private beach, with pools and a marina "
-            "walk.</p>",
         }
     )
     ref(DEMO + "project_cbp").write(
@@ -120,8 +115,6 @@ def _project_settings(env, salma, karim):
             "user_id": salma.id,
             "reservation_amount": 200_000,
             "plan_template_ids": plans("biz_5m", "cash"),
-            "portal_description": "<p>Offices and retail in a business park "
-            "with parking, a food court and 24-hour security.</p>",
         }
     )
     with file_open(

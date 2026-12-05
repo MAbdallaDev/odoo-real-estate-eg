@@ -146,4 +146,19 @@
     </record>
 
     <function model="real.estate.reservation" name="_demo_load_portal" />
+
+    <!-- BR-62: each project's description for the unit page (in the XML, so
+         that it is translated with the module). -->
+    <record id="real_estate_eg.demo_project_hnc" model="real.estate.project">
+        <field name="portal_description" type="html"><p
+      >A gated compound of apartments and duplexes around a central park in New Cairo: 18 buildings on 42 feddans, a club house, schools and a commercial strip.</p></field>
+    </record>
+    <record id="real_estate_eg.demo_project_pss" model="real.estate.project">
+        <field name="portal_description" type="html"><p
+      >Chalets and twin houses on the North Coast, first row on a private beach, with pools and a marina walk.</p></field>
+    </record>
+    <record id="real_estate_eg.demo_project_cbp" model="real.estate.project">
+        <field name="portal_description" type="html"><p
+      >Offices and retail in a business park with parking, a food court and 24-hour security.</p></field>
+    </record>
 </odoo>

@@ -6,9 +6,10 @@ class RealEstateProject(models.Model):
     _description = "Real Estate Project"
     _order = "code"
 
-    name = fields.Char(required=True)
+    # Translatable: customers read the project in their own language.
+    name = fields.Char(required=True, translate=True)
     code = fields.Char(required=True, help="Short code used in unit codes, e.g. HNC.")
-    location = fields.Char()
+    location = fields.Char(translate=True)
     expected_delivery_date = fields.Date()
     active = fields.Boolean(default=True)
     # Odoo hygiene: every model carries its company and currency.

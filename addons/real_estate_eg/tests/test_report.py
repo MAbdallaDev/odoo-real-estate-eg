@@ -97,16 +97,16 @@ class TestContractReport(RealEstateCommon):
             "المشروع: Horizon New Cairo",
             "النوع: شقة",
             "سعر العقد: 8,580,000 EGP",
-            "نظام السداد: Standard 8 years (NH-STD-8Q)",
+            "خطة السداد: Standard 8 years (NH-STD-8Q)",
             "عدد الأقساط: 32، ربع سنوي",
-            "وديعة الصيانة: 8%، عند الاستلام",
+            "وديعة الصيانة: 8%، عند التسليم",
         ]:
             self.assertIn(word, arabic)
         # Every schedule line, one row each, described in both languages.
         rows = tree.xpath("//tr[contains(@class, 'o_re_line')]")
         self.assertEqual(len(contract.installment_ids), 34)
         self.assertEqual(len(rows), 34)
-        expected = [("Down Payment", "المقدم", "10/01/2027", "858,000 EGP")]
+        expected = [("Down Payment", "الدفعة المقدمة", "10/01/2027", "858,000 EGP")]
         expected += [
             (f"Installment {k}", f"القسط {k}", None, "241,313 EGP")
             for k in range(1, 32)
@@ -126,7 +126,7 @@ class TestContractReport(RealEstateCommon):
             if due:
                 self.assertIn(due, _cell(row, "o_re_date"))
             self.assertEqual(_cell(row, "o_re_money"), amount)
-        self.assertIn("عند الاستلام", arabic)  # the deposit's date, in Arabic
+        self.assertIn("عند التسليم", arabic)  # the deposit's date, in Arabic
         total = tree.xpath("//tr[contains(@class, 'o_re_total')]")[0]
         self.assertEqual(_cell(total, "o_re_money"), "8,580,000 EGP")
         # No Arabic on the English side, and every Arabic letter of the
