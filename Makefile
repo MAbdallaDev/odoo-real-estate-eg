@@ -3,6 +3,12 @@
 SHELL := /bin/bash
 .SHELLFLAGS := -o pipefail -ec
 
+# Odoo turns its CSS right-to-left (Arabic) with the external rtlcss program, found
+# on PATH. `make rtlcss` (part of `make setup`) installs it in .tools/; this puts it
+# on PATH for every target, so Arabic pages are never silently left-to-right.
+RTLCSS_BIN := $(CURDIR)/.tools/node_modules/.bin
+export PATH := $(RTLCSS_BIN):$(PATH)
+
 PYTHON   := venv/bin/python
 ODOO_BIN := $(PYTHON) odoo-src/odoo/odoo-bin
 ODOO     := $(ODOO_BIN) -c odoo.conf
@@ -22,12 +28,23 @@ CI_DEMO_LOG := odoo-ci-demo.log
 # Postgres role from odoo.conf, so dropdb connects as the same user as Odoo
 DB_USER   = $(shell sed -n 's/^db_user *= *//p' odoo.conf)
 
-.PHONY: help setup run test test-ci demo demo-ci coverage shell lint release-apps
+.PHONY: help setup rtlcss run test test-ci demo demo-ci coverage shell lint release-apps
 
 help: ## List targets
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  make %-12s %s\n", $$1, $$2}'
 
-setup: ## Clone Odoo 19, create venv, install requirements, create odoo.conf
+rtlcss: ## Install rtlcss in .tools/ (Odoo needs it for right-to-left CSS, e.g. Arabic)
+	@rtlcss --version > /dev/null 2>&1 || { \
+		npm=$$(command -v npm); \
+		case "$$npm" in \
+			""|/mnt/*) \
+				echo "WARNING: no Linux npm found (a Windows npm under /mnt does not work here)."; \
+				echo "         Install Node.js inside Linux/WSL, then run make rtlcss."; \
+				echo "         Without rtlcss, Arabic pages are shown left to right." ;; \
+			*) npm install --prefix .tools rtlcss ;; \
+		esac; }
+
+setup: rtlcss ## Clone Odoo 19, create venv, install requirements, create odoo.conf, install rtlcss
 	[ -d odoo-src/odoo ] || git clone --depth 1 --branch 19.0 https://github.com/odoo/odoo.git odoo-src/odoo
 	[ -d venv ] || python3 -m venv venv
 	venv/bin/pip install -r odoo-src/odoo/requirements.txt -r requirements-dev.txt
@@ -35,6 +52,7 @@ setup: ## Clone Odoo 19, create venv, install requirements, create odoo.conf
 	venv/bin/pre-commit install
 
 run: ## Start Odoo on database $(DB) (extra options: ARGS="...")
+	@rtlcss --version > /dev/null 2>&1 || echo "WARNING: rtlcss not found (make rtlcss): Arabic pages will be left to right."
 	$(ODOO) -d $(DB) $(ARGS)
 
 test: ## Fresh $(TEST_DB), install the module, run its tests, check the log

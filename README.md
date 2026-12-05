@@ -137,6 +137,9 @@ with the password `demo`; then
   Ubuntu it is in `fonts-noto-core`: `sudo apt install fonts-noto-core`, then
   `fc-list | grep "Noto Naskh Arabic"` must list it. Without it wkhtmltopdf prints the Arabic
   letters apart. The CI image installs it too ([`docker/Dockerfile.ci`](docker/Dockerfile.ci)).
+- **Node.js + npm** (for `rtlcss`, which Odoo needs to show Arabic right to left). `make setup`
+  installs `rtlcss` into `.tools/` and every `make` target puts it on `PATH`. Without it Arabic
+  pages still show, but left to right.
 - Docker (only to reproduce CI locally)
 
 ## Quick start
@@ -159,8 +162,8 @@ make setup          # then set admin_passwd in odoo.conf
 make run            # http://localhost:8019 → Apps → "Real Estate Installments (Egypt)"
 ```
 
-`make setup` clones Odoo 19 Community into `odoo-src/` and creates `venv/`; both are
-gitignored and rebuilt, never copied. `odoo.conf` is created from
+`make setup` clones Odoo 19 Community into `odoo-src/`, creates `venv/` and installs `rtlcss` into
+`.tools/`; all three are gitignored and rebuilt, never copied. `odoo.conf` is created from
 [`odoo.conf.example`](odoo.conf.example) and is gitignored too.
 
 ### Accounting setup
@@ -184,6 +187,7 @@ Before the first contract is confirmed:
 
 | Command | What it does |
 |---|---|
+| `make rtlcss` | Install `rtlcss` in `.tools/` (also part of `make setup`) |
 | `make run` | Odoo on database `re_dev`, port 8019 (`ARGS="..."` passes extra options) |
 | `make demo` | Fresh `re_demo` database with the demo data of both addons; fails on any warning in the log |
 | `make demo-ci` | The same demo install inside Docker, exactly as CI checks it |
