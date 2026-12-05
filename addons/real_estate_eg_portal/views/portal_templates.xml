@@ -333,6 +333,8 @@
     inherit_id="portal.footer_language_selector"
     name="Real Estate: no language button in the footer"
   >
-        <xpath expr="//t[@id='language_selector_call']" position="replace" />
+        <xpath expr="//t[@id='language_selector_call']" position="attributes">
+            <attribute name="t-if">False</attribute>
+        </xpath>
     </template>
 </odoo>
