@@ -31,6 +31,12 @@ DEFAULT_LIMIT = 20
 MAX_LIMIT = 100
 # Far beyond any real list; a larger offset would overflow in the database.
 MAX_PAGE = 10_000
+# GET /units?sort=: the customer's choices; without one, by project and code.
+UNIT_SORTS = {
+    "price_asc": "list_price, code",
+    "price_desc": "list_price desc, code",
+    "area_desc": "area desc, code",
+}
 # BR-57: the reservations that are still open for a customer.
 OPEN_STATES = ("requested", "agent_confirmed", "reserved")
 MAX_OPEN_REQUESTS = 5
@@ -214,6 +220,8 @@ class PortalApi(http.Controller):
             "price_per_sqm": unit.price_per_sqm,
             "currency": unit.currency_id.name,
             "state": unit.state,
+            # What the request dialog says the customer pays after the call.
+            "reservation_amount": unit.project_id.reservation_amount,
             # BR-61: the cover, the unit's first photo or its project's.
             "image_url": self._image_url(unit._portal_images()[:1]),
         }
@@ -441,7 +449,9 @@ class PortalApi(http.Controller):
     @api_endpoint
     def list_units(self, **kwargs):
         """BR-56: the available units, the customer's catalogue. `bedrooms` is
-        "N or more" (a 2-bedroom filter also shows 3-bedroom units)."""
+        "N or more" (a 2-bedroom filter also shows 3-bedroom units);
+        `price_max` keeps units priced at or below it; `sort` is price_asc,
+        price_desc or area_desc."""
         domain = [("state", "=", "available")]
         project_id = self._int(kwargs, "project_id")
         if project_id:
@@ -455,12 +465,20 @@ class PortalApi(http.Controller):
         unit_type = self._choice(kwargs, "unit_type", unit_types)
         if unit_type:
             domain.append(("unit_type", "=", unit_type))
+        price_max = self._int(kwargs, "price_max")
+        if price_max:
+            domain.append(("list_price", "<=", price_max))
+        sort = self._choice(kwargs, "sort", UNIT_SORTS)
 
         def serialize(unit):
             return {**self._unit(unit), **self._request_marks(unit)}
 
         return self._page(
-            "real.estate.unit", domain, serialize, kwargs, order="project_id, code"
+            "real.estate.unit",
+            domain,
+            serialize,
+            kwargs,
+            order=UNIT_SORTS[sort] if sort else "project_id, code",
         )
 
     @_route("units/<int:unit_id>")

@@ -20,7 +20,12 @@ import {PageTitle, Pager, formatDate, formatMoney} from "./common";
  */
 export class ReserveForm extends Component {
   static template = "real_estate_eg_portal.ReserveForm";
-  static props = {unit: Object, onSent: Function, onClose: Function};
+  static props = {
+    unit: Object,
+    typeLabel: String,
+    onSent: Function,
+    onClose: Function,
+  };
 
   setup() {
     this.api = useService("real_estate_eg_portal.api");
@@ -49,6 +54,7 @@ export class ReserveForm extends Component {
       note: "",
       sending: false,
       error: "",
+      sent: null,
     });
   }
 
@@ -65,6 +71,9 @@ export class ReserveForm extends Component {
         passport_number: egyptian ? "" : state.passport.trim(),
         note: state.note.trim(),
       });
+      // The dialog stays open with its thanks; the page behind it reads its
+      // list again so the unit shows as requested.
+      state.sent = reservation;
       this.props.onSent(reservation);
     } catch (error) {
       state.error = error.message;
@@ -74,11 +83,8 @@ export class ReserveForm extends Component {
   }
 }
 
-/** The message shown once a request is sent (list and unit page). */
-export class RequestSent extends Component {
-  static template = "real_estate_eg_portal.RequestSent";
-  static props = {reservation: Object};
-}
+// US-19: the design shows the units on one page; the pager only appears past this.
+const PAGE_SIZE = 48;
 
 /**
  * AC-16.2 / US-17: the available units, filtered, with a photo each (BR-61),
@@ -86,22 +92,27 @@ export class RequestSent extends Component {
  */
 export class UnitList extends Component {
   static template = "real_estate_eg_portal.UnitList";
-  static components = {Pager, PageTitle, ReserveForm, RequestSent};
+  static components = {Pager, PageTitle, ReserveForm};
   static props = {projects: Array, unitTypes: Array};
 
   setup() {
     this.api = useService("real_estate_eg_portal.api");
     this.formatMoney = formatMoney;
     this.state = useState({
-      filters: {project_id: "", unit_type: "", bedrooms: ""},
+      filters: {
+        project_id: "",
+        unit_type: "",
+        bedrooms: "",
+        price_max: "",
+        sort: "price_asc",
+      },
       page: 1,
       units: [],
       banners: [],
-      meta: {page: 1, limit: 12, total: 0},
+      meta: {page: 1, limit: PAGE_SIZE, total: 0},
       loading: true,
       error: "",
       selected: null,
-      sent: null,
     });
     onWillStart(() => Promise.all([this.load(), this.loadBanners()]));
   }
@@ -109,6 +120,27 @@ export class UnitList extends Component {
   unitTypeLabel(value) {
     const type = this.props.unitTypes.find((t) => t.value === value);
     return type ? type.label : value;
+  }
+
+  /** US-19: the "Price up to" choices of the filter bar, in EGP. */
+  get priceSteps() {
+    return [5_000_000, 9_000_000, 15_000_000].map((value) => ({
+      value,
+      label: formatMoney(value, "EGP"),
+    }));
+  }
+
+  /** [value, the choice, the same as the end of "Showing N units · ..."]. */
+  get sortChoices() {
+    return [
+      ["price_asc", _t("Lowest price"), _t("lowest price first")],
+      ["price_desc", _t("Highest price"), _t("highest price first")],
+      ["area_desc", _t("Largest area"), _t("largest area first")],
+    ];
+  }
+
+  get sortSummary() {
+    return this.sortChoices.find(([key]) => key === this.state.filters.sort)[2];
   }
 
   async loadBanners() {
@@ -128,7 +160,7 @@ export class UnitList extends Component {
       const result = await this.api.get("units", {
         ...state.filters,
         page: state.page,
-        limit: 12,
+        limit: PAGE_SIZE,
       });
       state.units = result.data;
       state.meta = result.meta;
@@ -174,7 +206,6 @@ export class UnitList extends Component {
   }
 
   open(unit) {
-    this.state.sent = null;
     this.state.selected = unit;
   }
 
@@ -182,10 +213,8 @@ export class UnitList extends Component {
     this.state.selected = null;
   }
 
-  onSent(reservation) {
-    this.state.selected = null;
-    this.state.sent = reservation;
-    window.scrollTo({top: 0});
+  /** The dialog says thanks itself; the list only refreshes behind it. */
+  onSent() {
     this.load();
   }
 }
@@ -208,7 +237,7 @@ export function frequencyLabel(frequency) {
  */
 export class UnitDetail extends Component {
   static template = "real_estate_eg_portal.UnitDetail";
-  static components = {ReserveForm, RequestSent};
+  static components = {ReserveForm};
   static props = {unitId: Number, unitTypes: Array};
 
   setup() {
@@ -223,7 +252,6 @@ export class UnitDetail extends Component {
       loading: true,
       error: "",
       requesting: false,
-      sent: null,
     });
     onWillStart(() => this.load());
   }
@@ -296,7 +324,6 @@ export class UnitDetail extends Component {
   }
 
   openRequest() {
-    this.state.sent = null;
     this.state.requesting = true;
   }
 
@@ -304,10 +331,8 @@ export class UnitDetail extends Component {
     this.state.requesting = false;
   }
 
-  async onSent(reservation) {
-    this.state.requesting = false;
-    this.state.sent = reservation;
-    window.scrollTo({top: 0});
+  /** The dialog says thanks itself and stays open. */
+  async onSent() {
     // Read the unit again: its state is the server's word, not ours.
     await this.load();
   }
