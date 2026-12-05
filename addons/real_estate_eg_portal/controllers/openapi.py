@@ -113,6 +113,15 @@ REF = {
     "nullable": True,
     "properties": {"id": {"type": "integer"}, "name": {"type": "string"}},
 }
+PROJECT_REF = {
+    "type": "object",
+    "nullable": True,
+    "properties": {
+        "id": {"type": "integer"},
+        "name": {"type": "string"},
+        "location": {"type": "string", "nullable": True},
+    },
+}
 MONEY = {"type": "number"}
 DATE_OR_NULL = {"type": "string", "format": "date", "nullable": True}
 DATETIME_OR_NULL = {"type": "string", "format": "date-time", "nullable": True}
@@ -441,6 +450,7 @@ def openapi_spec():
                                             "format": "date",
                                         },
                                         "amount": MONEY,
+                                        "installments_count": {"type": "integer"},
                                     },
                                 },
                                 "overdue_amount": MONEY,
@@ -495,7 +505,7 @@ def openapi_spec():
                         "state": {"type": "string"},
                         "date": DATE_OR_NULL,
                         "unit": REF,
-                        "project": REF,
+                        "project": PROJECT_REF,
                         "price": MONEY,
                         "amount_paid": MONEY,
                         "amount_outstanding": {

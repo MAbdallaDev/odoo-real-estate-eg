@@ -1,5 +1,6 @@
 import {Component, onWillStart, useState} from "@odoo/owl";
 import {registry} from "@web/core/registry";
+import {_t} from "@web/core/l10n/translation";
 import {useService} from "@web/core/utils/hooks";
 import {
   contractState,
@@ -9,6 +10,17 @@ import {
   reservationState,
 } from "./common";
 import {dayCount, daysLeft} from "./workflow";
+
+/** The badge of an open request on /my: what the customer waits for or has to
+ * do (the design's wording), not the bare state name. */
+function requestState(state) {
+  const plain = reservationState(state);
+  const wording = {
+    requested: _t("Waiting for agent"),
+    agent_confirmed: _t("Pay to reserve"),
+  };
+  return {...plain, label: wording[state] || plain.label};
+}
 
 /**
  * US-19: the summary on top of the portal home (/my): the next payment, the
@@ -27,6 +39,7 @@ export class HomeSummary extends Component {
     this.dayCount = dayCount;
     this.contractState = contractState;
     this.reservationState = reservationState;
+    this.requestState = requestState;
     this.paidPercent = paidPercent;
     this.state = useState({
       loading: true,
@@ -34,6 +47,7 @@ export class HomeSummary extends Component {
       next: null,
       nextDays: 0,
       open: [],
+      projects: [],
     });
     onWillStart(() => this.load());
   }
@@ -71,6 +85,16 @@ export class HomeSummary extends Component {
     } finally {
       state.loading = false;
     }
+    try {
+      state.projects = (await this.api.get("projects", {limit: 6})).data;
+    } catch {
+      // The projects are an extra: the rest of the home works without them.
+      state.projects = [];
+    }
+  }
+
+  get totalUnits() {
+    return this.state.projects.reduce((sum, p) => sum + p.available_units, 0);
   }
 }
 

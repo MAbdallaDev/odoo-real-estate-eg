@@ -286,12 +286,12 @@ class TestPortalPages(HttpCase):
                 self.assertTrue(response.headers["Location"].endswith("/my"))
 
     def test_ac_16_3_home_cards_and_counters(self):
-        """The portal home shows the cards to a customer, with the number of
-        their own reservations and contracts; staff get no card."""
+        """The portal home links to the pages for a customer (the menu of the
+        header, US-19) and counts their own reservations and contracts; staff
+        get no link."""
         self._login(self.customer_a)
         response = self._open("/my")
         self.assertIn("/my/real-estate/units", response.text)
-        self.assertIn("re_reservation_count", response.text)
         counters = self.make_jsonrpc_request(
             "/my/counters", {"counters": ["re_reservation_count", "re_contract_count"]}
         )
