@@ -19,7 +19,9 @@ function requestState(state) {
     requested: _t("Waiting for agent"),
     agent_confirmed: _t("Pay to reserve"),
   };
-  return {...plain, label: wording[state] || plain.label};
+  // The design: grey while the customer waits, amber when they have to pay.
+  const badge = state === "agent_confirmed" ? "text-bg-warning" : plain.badge;
+  return {...plain, badge, label: wording[state] || plain.label};
 }
 
 /**
