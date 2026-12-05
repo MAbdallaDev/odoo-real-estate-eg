@@ -240,7 +240,7 @@
 
     <!-- AC-16.2 / US-19: the available units. -->
     <t t-name="real_estate_eg_portal.UnitList">
-        <PageTitle class="'o_re_units_title'">
+        <PageTitle class="'o_re_page_title'">
             <t t-set-slot="title">Available units</t>
             <t
         t-esc="state.meta.total"
@@ -1031,13 +1031,20 @@
         t-attf-class="o_re_step o_re_step_{{ step.status }}"
         t-att-aria-current="step.status === 'now' ? 'step' : false"
       >
-                <span class="o_re_step_dot" aria-hidden="true" />
-                <span class="o_re_step_label" t-esc="step.label" />
-                <small t-if="step.date" t-esc="formatDate(step.date)" />
-                <small
-          t-if="step.status === 'now'"
-          class="o_re_step_progress"
-        >in progress</small>
+                <span class="o_re_step_dot" aria-hidden="true">
+                    <i t-if="step.status === 'done'" class="fa fa-check" />
+                    <i t-elif="step.status === 'stop'" class="fa fa-times" />
+                    <t t-else="" t-esc="step_index + 1" />
+                </span>
+                <span>
+                    <span class="o_re_step_label" t-esc="step.label" />
+                    <small t-if="step.note" t-esc="step.note" />
+                    <small t-elif="step.date" t-esc="formatDate(step.date)" />
+                    <small
+            t-elif="step.status === 'now'"
+            class="o_re_step_progress"
+          >in progress</small>
+                </span>
             </li>
         </ol>
     </t>
@@ -1051,10 +1058,10 @@
         class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-3"
       >
                 <div>
-                    <div class="o_re_eyebrow">
+                    <div class="o_re_res_eyebrow">
                         Reservation <t t-esc="reservation.reference" />
                     </div>
-                    <h1 class="h3 mb-0">
+                    <h1 class="h3 mb-0 o_re_unit_title">
                         <t t-if="reservation.unit_details"><t
                 t-esc="unitTypeLabel(reservation.unit_details.unit_type)"
               /> </t>
@@ -1062,7 +1069,7 @@
                     </h1>
                 </div>
                 <span
-          t-attf-class="badge fs-6 {{ reservationState(reservation.state).badge }}"
+          t-attf-class="badge o_re_state {{ reservationState(reservation.state).badge }}"
           t-esc="reservationState(reservation.state).label"
         />
             </div>
@@ -1070,7 +1077,7 @@
             <div class="row g-4">
                 <div class="col-lg-8">
                     <div
-            t-attf-class="o_re_next mb-3 {{ reservation.state === 'agent_confirmed' ? 'o_re_next_warn' : '' }}"
+            t-attf-class="o_re_next o_re_next_big mb-3 {{ reservation.state === 'agent_confirmed' ? 'o_re_next_warn' : '' }}"
           >
                         <t t-if="reservation.state === 'requested'">
                             <strong>Waiting for your sales agent</strong>
@@ -1082,21 +1089,20 @@
                             </div>
                         </t>
                         <t t-elif="reservation.state === 'agent_confirmed'">
-                            <strong class="fs-5">
-                                Pay the reservation amount
-                                <t t-if="reservation.hold_until">
-                                    by <t t-esc="formatDate(reservation.hold_until)" />
-                                </t>
-                            </strong>
-                            <div class="small">
-                                The unit is on hold for you. Pay
-                                <t
+                            <span class="o_re_next_eyebrow">Your next step</span>
+                            <div class="o_re_next_title">
+                                Pay <t
                   t-esc="formatMoney(reservation.amount, reservation.currency)"
-                />
-                                at the sales office or by bank transfer; the sales manager then
-                                confirms your reservation. If it is not paid in time, the hold
-                                ends.
+                /><t t-if="reservation.hold_until"> by <t
+                    t-esc="formatDate(reservation.hold_until)"
+                  /></t>
                             </div>
+                            <p class="mb-0">
+                                The unit is on hold for you. Pay at the sales office or by
+                                bank transfer; the sales manager then confirms your
+                                reservation. If it is not paid in time, the hold ends and
+                                the unit is offered to others.
+                            </p>
                             <div t-if="holdPercent !== null" class="mt-2">
                                 <div class="progress o_re_progress o_re_progress_warn">
                                     <div
@@ -1156,7 +1162,7 @@
                         <div class="d-flex flex-wrap">
                             <img
                 t-if="unit and unit.image_url"
-                class="o_re_project_cover"
+                class="o_re_unit_cover"
                 t-att-src="unit.image_url"
                 t-att-alt="reservation.unit.name"
                 loading="lazy"
@@ -1169,22 +1175,26 @@
                     /> </t>
                                     <t t-esc="reservation.unit.name" />
                                 </h2>
-                                <div
-                  class="small text-muted mb-2"
-                  t-esc="reservation.project.name"
-                />
+                                <t t-if="!unit">
+                                    <div
+                    class="small text-muted mb-2"
+                    t-esc="reservation.project.name"
+                  />
+                                </t>
                                 <t t-if="unit">
-                                    <div class="small mb-2">
-                                        <t t-if="unit.bedrooms > 0"><t
+                                    <div class="small text-muted mb-1">
+                                        <t t-esc="reservation.project.name" />
+                                        <t t-if="unit.bedrooms > 0"> · <t
                         t-esc="unit.bedrooms"
-                      /> bedrooms · </t>
-                                        <t t-esc="unit.area" /> m² · <t
+                      /> bed</t>
+                                        · <t t-esc="unit.area" /> m² · <t
                       t-if="unit.floor === 0"
-                    >ground floor</t><t t-else="">floor <t t-esc="unit.floor" /></t> ·
-                                        <strong
-                      t-esc="formatMoney(unit.list_price, unit.currency)"
-                    />
+                    >ground floor</t><t t-else="">floor <t t-esc="unit.floor" /></t>
                                     </div>
+                                    <div
+                    class="o_re_res_price mb-2"
+                    t-esc="formatMoney(unit.list_price, unit.currency)"
+                  />
                                     <a
                     class="small fw-semibold"
                     t-attf-href="/my/real-estate/units/{{ unit.id }}"
@@ -1232,7 +1242,7 @@
                 t-esc="formatMoney(reservation.amount, reservation.currency)"
               />
                             <div
-                t-if="reservation.hold_until"
+                t-if="reservation.hold_until and reservation.state === 'agent_confirmed'"
                 class="d-flex justify-content-between border-top py-2 small"
               >
                                 <span class="text-muted">Days left</span>
@@ -1309,7 +1319,7 @@
     <!-- AC-16.2 / US-19: my reservations, open first, closed after. -->
     <t t-name="real_estate_eg_portal.ReservationList">
         <div
-      class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-3"
+      class="o_re_page_title d-flex flex-wrap justify-content-between align-items-end gap-2 mb-3"
     >
             <div>
                 <h1 class="h3 mb-1">My reservations</h1>
@@ -1345,7 +1355,7 @@
       >
                 <div>
                     <a
-            class="h5 mb-0 text-body"
+            class="o_re_res_title text-body"
             t-attf-href="/my/real-estate/reservations/{{ reservation.id }}"
           >
                         <t t-esc="reservation.unit.name" /> · <t
@@ -1361,7 +1371,7 @@
                     </div>
                 </div>
                 <span
-          t-attf-class="badge {{ reservationState(reservation.state).badge }}"
+          t-attf-class="badge o_re_state {{ reservationState(reservation.state).badge }}"
           t-esc="reservationState(reservation.state).label"
         />
             </div>
@@ -1426,7 +1436,7 @@
             class="small fw-semibold"
           >Contract <i class="fa fa-arrow-right" /></span>
                     <span
-            t-attf-class="badge {{ reservationState(reservation.state).badge }}"
+            t-attf-class="badge o_re_state {{ reservationState(reservation.state).badge }}"
             t-esc="reservationState(reservation.state).label"
           />
                 </span>
