@@ -45,11 +45,11 @@ export function formatDate(value) {
 export function reservationState(state) {
   const states = {
     requested: [_t("Requested"), "text-bg-secondary"],
-    agent_confirmed: [_t("Agent Confirmed"), "text-bg-info"],
+    agent_confirmed: [_t("Agent confirmed"), "text-bg-info"],
     reserved: [_t("Reserved"), "text-bg-warning"],
     converted: [_t("Converted"), "text-bg-success"],
-    rejected: [_t("Rejected"), "text-bg-light border"],
-    expired: [_t("Expired"), "text-bg-light border"],
+    rejected: [_t("Rejected"), "text-bg-danger"],
+    expired: [_t("Expired"), "text-bg-secondary"],
   };
   const [label, badge] = states[state] || [state, "text-bg-light"];
   return {label, badge};

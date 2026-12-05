@@ -23,7 +23,7 @@ export class WorkflowSteps extends Component {
  * the workflow is complete; `stop` is {label, date} when it ended early:
  * the steps reached, then the red stop, and nothing after it.
  */
-function buildSteps(order, dates, current, stop = null) {
+function buildSteps(order, dates, current, stop = null, notes = {}) {
   // An entry may carry the labels of its states: [key, label, {now, done}].
   const stateLabel = (label, labels, status) => (labels || {})[status] || label;
   const steps = order.map(([key, label, labels], index) => {
@@ -32,6 +32,7 @@ function buildSteps(order, dates, current, stop = null) {
       key,
       label: stateLabel(label, labels, status),
       date: index <= current ? dates[key] || null : null,
+      note: notes[key] || null,
       status,
     };
   });
@@ -66,7 +67,22 @@ export function reservationSteps(reservation) {
   const position = {requested: 1, agent_confirmed: 2, reserved: 3, converted: 4};
   const state = reservation.state;
   if (state in position) {
-    return buildSteps(order, {...dates, converted: dates.closed}, position[state]);
+    // Under the step a held unit stands on: how long the hold lasts. Under
+    // the contract, while it is not reached: when it comes.
+    const notes = {};
+    if (state === "agent_confirmed" && reservation.hold_until) {
+      notes.reserved = _t("now · %s left", dayCount(daysLeft(reservation.hold_until)));
+    }
+    if (position[state] < 3) {
+      notes.converted = _t("after payment");
+    }
+    return buildSteps(
+      order,
+      {...dates, converted: dates.closed},
+      position[state],
+      null,
+      notes
+    );
   }
   // Rejected or expired: after the last step it reached. Only a held
   // reservation expires (BR-53), so an expired one was at least confirmed,
