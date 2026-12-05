@@ -59,10 +59,10 @@ export function reservationState(state) {
 export function contractState(state) {
   const states = {
     draft: [_t("Draft"), "text-bg-secondary"],
-    confirmed: [_t("Confirmed"), "text-bg-primary"],
-    delivered: [_t("Delivered"), "text-bg-info"],
+    confirmed: [_t("Confirmed"), "text-bg-info"],
+    delivered: [_t("Delivered"), "text-bg-success"],
     closed: [_t("Closed"), "text-bg-success"],
-    cancelled: [_t("Cancelled"), "text-bg-light border"],
+    cancelled: [_t("Cancelled"), "text-bg-danger"],
   };
   const [label, badge] = states[state] || [state, "text-bg-light"];
   return {label, badge};
@@ -73,7 +73,7 @@ export function contractState(state) {
  * not paid. */
 export function installmentState(line) {
   if (line.state === "cancelled") {
-    return {label: _t("Cancelled"), badge: "text-bg-light border"};
+    return {label: _t("Cancelled"), badge: "text-bg-secondary"};
   }
   if (line.state === "paid") {
     return {label: _t("Paid"), badge: "text-bg-success"};
@@ -84,7 +84,7 @@ export function installmentState(line) {
   if (line.amount_paid > 0) {
     return {label: _t("Partly paid"), badge: "text-bg-warning"};
   }
-  return {label: _t("To pay"), badge: "text-bg-light border"};
+  return {label: _t("To pay"), badge: "text-bg-secondary"};
 }
 
 /** BR-58: Previous / Next over a paginated list ({page, limit, total}). */

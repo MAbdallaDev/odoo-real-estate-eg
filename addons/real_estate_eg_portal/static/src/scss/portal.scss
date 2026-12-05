@@ -561,6 +561,40 @@
     height: 0.85rem;
   }
 
+  // US-19: the contract pages use the green of "paid" for the bar and figures.
+  .o_re_tile .o_re_progress {
+    height: 0.625rem;
+  }
+
+  .o_re_tile .o_re_progress .progress-bar,
+  .o_re_progress_lg .progress-bar {
+    background: #1e7d4f !important;
+  }
+
+  .o_re_progress_lg {
+    height: 0.875rem;
+  }
+
+  .o_re_paid_text {
+    color: #1e7d4f;
+  }
+
+  .o_re_contract_value {
+    font-size: 1.0625rem;
+    font-weight: 700;
+  }
+
+  .o_re_contract_figure {
+    font-size: 1.25rem;
+    font-weight: 700;
+  }
+
+  .o_re_next_amount {
+    font-size: 1.875rem;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
   .o_re_progress_warn .progress-bar {
     background: $warning;
   }
@@ -908,8 +942,12 @@
   }
 
   .o_re_next_card {
-    border-color: rgba($primary, 0.25);
-    background: rgba($primary, 0.06);
+    border-color: #e2d6df;
+    background: #f3eef2;
+
+    .o_re_eyebrow {
+      color: $primary;
+    }
   }
 
   // The thin step bar of the reservation cards.
@@ -985,9 +1023,8 @@
     th {
       background: $gray-100;
       color: $gray-700;
-      font-size: 0.75rem;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
+      font-size: 0.8125rem;
+      font-weight: 600;
       white-space: nowrap;
     }
 
@@ -1002,7 +1039,7 @@
   }
 
   .o_re_schedule_note {
-    background: $gray-100;
+    background: #faf9fb;
   }
 
   // The pill menu under Odoo's header: Home / Units / Reservations / Contracts.

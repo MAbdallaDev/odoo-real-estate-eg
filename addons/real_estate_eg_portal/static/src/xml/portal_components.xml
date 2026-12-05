@@ -1447,7 +1447,7 @@
 
     <!-- AC-16.2 / US-19: my contracts, one card each. -->
     <t t-name="real_estate_eg_portal.ContractList">
-        <div class="mb-3">
+        <div class="mb-3 o_re_page_title">
             <h1 class="h3 mb-1">My contracts</h1>
             <p
         class="text-muted mb-0"
@@ -1471,7 +1471,7 @@
         class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-3"
       >
                 <div>
-                    <div class="h5 mb-0">
+                    <div class="o_re_res_title text-body">
                         Unit <t t-esc="contract.unit.name" /> · <t
               t-esc="contract.project.name"
             />
@@ -1484,7 +1484,7 @@
                     </div>
                 </div>
                 <span
-          t-attf-class="badge {{ contractState(contract.state).badge }}"
+          t-attf-class="badge o_re_state {{ contractState(contract.state).badge }}"
           t-esc="contractState(contract.state).label"
         />
             </div>
@@ -1512,7 +1512,7 @@
                 <div class="col-6 col-md-4">
                     <div class="small text-muted">Left to pay</div>
                     <div
-            class="fw-bold"
+            class="o_re_contract_value"
             t-esc="formatMoney(contract.amount_left, contract.currency)"
           />
                 </div>
@@ -1520,7 +1520,7 @@
                     <div class="small text-muted">Next payment</div>
                     <t t-if="contract.next_installment">
                         <div
-              class="fw-bold"
+              class="o_re_contract_value"
               t-esc="formatMoney(contract.next_installment.amount, contract.currency)"
             />
                         <div
@@ -1528,16 +1528,16 @@
               t-esc="formatDate(contract.next_installment.date_due)"
             />
                     </t>
-                    <div t-else="" class="fw-bold">—</div>
+                    <div t-else="" class="o_re_contract_value">—</div>
                 </div>
                 <div class="col-6 col-md-4">
                     <div class="small text-muted">Overdue</div>
                     <div
             t-if="contract.overdue_amount"
-            class="fw-bold text-danger"
+            class="o_re_contract_value text-danger"
             t-esc="formatMoney(contract.overdue_amount, contract.currency)"
           />
-                    <div t-else="" class="fw-bold text-success">None</div>
+                    <div t-else="" class="o_re_contract_value o_re_paid_text">None</div>
                 </div>
             </div>
         </a>
@@ -1550,9 +1550,11 @@
         <t t-if="contract">
             <div class="mb-3">
                 <div class="d-flex flex-wrap align-items-center gap-2">
-                    <h1 class="h3 mb-0">Unit <t t-esc="contract.unit.name" /></h1>
+                    <h1 class="h3 mb-0 o_re_unit_title">Unit <t
+              t-esc="contract.unit.name"
+            /></h1>
                     <span
-            t-attf-class="badge {{ contractState(contract.state).badge }}"
+            t-attf-class="badge o_re_state {{ contractState(contract.state).badge }}"
             t-esc="contractState(contract.state).label"
           />
                 </div>
@@ -1591,7 +1593,7 @@
                             <div class="col-4">
                                 <div class="small text-muted">Paid</div>
                                 <div
-                  class="fs-5 fw-bold text-success"
+                  class="o_re_contract_figure o_re_paid_text"
                   t-esc="formatMoney(contract.amount_paid)"
                 />
                                 <div class="small text-muted"><t
@@ -1601,14 +1603,14 @@
                             <div class="col-4">
                                 <div class="small text-muted">Left to pay</div>
                                 <div
-                  class="fs-5 fw-bold"
+                  class="o_re_contract_figure"
                   t-esc="formatMoney(contract.amount_left)"
                 />
                             </div>
                             <div class="col-4">
                                 <div class="small text-muted">Overdue</div>
                                 <div
-                  t-attf-class="fs-5 fw-bold {{ contract.overdue_amount ? 'text-danger' : '' }}"
+                  t-attf-class="o_re_contract_figure {{ contract.overdue_amount ? 'text-danger' : '' }}"
                   t-esc="formatMoney(contract.overdue_amount)"
                 />
                                 <div
@@ -1637,7 +1639,7 @@
             >
                             <t t-if="contract.next_installment">
                                 <div
-                  class="fs-3 fw-bold"
+                  class="o_re_next_amount"
                   t-esc="formatMoney(contract.next_installment.amount, contract.currency)"
                 />
                                 <div>
@@ -1646,6 +1648,7 @@
                   /> · due <strong
                     t-esc="formatDate(contract.next_installment.date_due)"
                   />
+                                    <t t-if="nextDue"> (<t t-esc="nextDue" />)</t>
                                 </div>
                             </t>
                             <div t-else="" class="fw-bold mt-1">
@@ -1688,39 +1691,35 @@
                     </div>
                 </div>
             </div>
-            <div class="o_re_card p-0 overflow-hidden">
-                <div
-          class="d-flex flex-wrap justify-content-between align-items-center gap-2 p-3 border-bottom"
-        >
-                    <h2 class="h5 mb-0">Installment schedule</h2>
-                    <div class="o_re_seg" role="tablist" aria-label="Filter lines">
-                        <button
-              t-foreach="tabs"
-              t-as="tab"
-              t-key="tab.key"
-              type="button"
-              role="tab"
-              t-att-aria-selected="state.tab === tab.key ? 'true' : 'false'"
-              t-attf-class="btn btn-sm {{ state.tab === tab.key ? 'active' : '' }}"
-              t-on-click="() => this.setTab(tab.key)"
-              t-esc="tab.label"
-            />
-                    </div>
-                </div>
-        </div>
         </t>
         <t t-call="real_estate_eg_portal.Loading" />
-        <p
-      t-if="contract and !state.loading and !state.error and !visibleRecords.length"
-      class="text-muted my-4 text-center"
-    >
-            No installment to show.
-        </p>
         <div
-      t-if="!state.loading and visibleRecords.length"
+      t-if="contract and !state.loading"
       class="o_re_card o_re_schedule p-0 overflow-hidden mt-2"
     >
-            <div class="table-responsive">
+            <div
+        class="d-flex flex-wrap justify-content-between align-items-center gap-2 p-3 border-bottom"
+      >
+                <h2 class="h5 mb-0">Installment schedule</h2>
+                <div class="o_re_seg" role="tablist" aria-label="Filter lines">
+                    <button
+            t-foreach="tabs"
+            t-as="tab"
+            t-key="tab.key"
+            type="button"
+            role="tab"
+            t-att-aria-selected="state.tab === tab.key ? 'true' : 'false'"
+            t-attf-class="btn btn-sm {{ state.tab === tab.key ? 'active' : '' }}"
+            t-on-click="() => this.setTab(tab.key)"
+          >
+                        <t t-esc="tab.label" /> (<t t-esc="tab.count" />)
+                    </button>
+                </div>
+            </div>
+            <p t-if="!visibleRecords.length" class="text-muted my-4 text-center">
+                No installment to show.
+            </p>
+            <div t-if="visibleRecords.length" class="table-responsive">
                 <table class="table align-middle mb-0">
                     <thead>
                         <tr>
@@ -1759,13 +1758,25 @@
                 >Next</span>
                                 <span
                   t-else=""
-                  t-attf-class="badge {{ installmentState(line).badge }}"
+                  t-attf-class="badge o_re_state {{ installmentState(line).badge }}"
                   t-esc="installmentState(line).label"
                 />
                             </td>
                         </tr>
                     </tbody>
                 </table>
+            </div>
+            <div
+        t-if="!state.showAll and tabRecords.length > visibleRecords.length"
+        class="text-center p-2 border-top"
+      >
+                <button
+          type="button"
+          class="btn btn-link btn-sm"
+          t-on-click="() => state.showAll = true"
+        >
+                    Show all <t t-esc="tabRecords.length" /> lines
+                </button>
             </div>
             <p t-if="contract" class="small text-muted mb-0 p-3 o_re_schedule_note">
                 Amounts in <t t-esc="contract.currency" />. A line is "To pay" until its
