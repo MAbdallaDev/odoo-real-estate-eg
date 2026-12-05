@@ -8,6 +8,9 @@ docs/private/
 odoo-src/
 venv/
 
+# rtlcss (Node), installed by `make rtlcss`
+.tools/
+
 # Local Odoo config (holds machine-specific settings); odoo.conf.example is committed
 *.conf
 
