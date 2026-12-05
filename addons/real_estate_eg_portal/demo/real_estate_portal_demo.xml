@@ -70,6 +70,16 @@
       file="real_estate_eg_portal/static/img/demo/hnc_evening.png"
     />
     </record>
+    <record id="demo_image_pss_sunset" model="real.estate.image">
+        <field name="project_id" ref="real_estate_eg.demo_project_pss" />
+        <field name="name">At sunset</field>
+        <field name="sequence">2</field>
+        <field
+      name="image_1920"
+      type="base64"
+      file="real_estate_eg_portal/static/img/demo/pss_sunset.png"
+    />
+    </record>
     <record id="demo_image_pss_cover" model="real.estate.image">
         <field name="project_id" ref="real_estate_eg.demo_project_pss" />
         <field name="name">The beach</field>
@@ -88,6 +98,17 @@
       name="image_1920"
       type="base64"
       file="real_estate_eg_portal/static/img/demo/cbp_cover.png"
+    />
+    </record>
+
+    <record id="demo_image_cbp_evening" model="real.estate.image">
+        <field name="project_id" ref="real_estate_eg.demo_project_cbp" />
+        <field name="name">The business park at dusk</field>
+        <field name="sequence">2</field>
+        <field
+      name="image_1920"
+      type="base64"
+      file="real_estate_eg_portal/static/img/demo/cbp_evening.png"
     />
     </record>
 
