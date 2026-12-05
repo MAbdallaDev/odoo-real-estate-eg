@@ -327,4 +327,12 @@
             </div>
         </t>
     </template>
+    <!-- The language button is in the header (above): not twice. -->
+    <template
+    id="no_footer_language_selector"
+    inherit_id="portal.footer_language_selector"
+    name="Real Estate: no language button in the footer"
+  >
+        <xpath expr="//t[@id='language_selector_call']" position="replace" />
+    </template>
 </odoo>
