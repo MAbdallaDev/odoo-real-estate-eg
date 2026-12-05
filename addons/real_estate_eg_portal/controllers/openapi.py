@@ -526,6 +526,12 @@ def openapi_spec():
                             "description": "Everything still to pay on the "
                             "schedule, invoiced or not.",
                         },
+                        "unit_image_url": {"type": "string", "nullable": True},
+                        "maintenance_left": {
+                            **MONEY,
+                            "description": "The maintenance deposit still to "
+                            "pay (part of amount_left).",
+                        },
                         "currency": {"type": "string"},
                     },
                 },

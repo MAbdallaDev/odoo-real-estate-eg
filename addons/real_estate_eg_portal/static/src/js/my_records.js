@@ -108,8 +108,22 @@ export class ReservationList extends ApiList {
   }
 }
 
+/** How many schedule lines show before "Show all". */
+const SCHEDULE_PREVIEW = 8;
+
 /** AC-16.2: my contracts, with what is paid and what is left. */
 export class ContractList extends ApiList {
+  /** The maintenance deposit still to pay, shown once under the cards. */
+  get maintenanceNote() {
+    const withDeposit = this.state.records.filter((c) => c.maintenance_left > 0);
+    if (!withDeposit.length) {
+      return "";
+    }
+    return withDeposit
+      .map((c) => formatMoney(c.maintenance_left, c.currency))
+      .join(", ");
+  }
+
   static template = "real_estate_eg_portal.ContractList";
   static components = {Pager};
   path = "contracts";
@@ -127,14 +141,11 @@ export class ContractDetail extends ApiList {
   installmentState = installmentState;
 
   initialState() {
-    return {contract: null, tab: "topay"};
+    return {contract: null, tab: "topay", showAll: false};
   }
 
   params() {
-    return {
-      contract_id: this.props.contractId,
-      overdue: this.state.tab === "overdue" ? "1" : "",
-    };
+    return {contract_id: this.props.contractId};
   }
 
   async load() {
@@ -155,18 +166,21 @@ export class ContractDetail extends ApiList {
     return contractSteps(this.state.contract);
   }
 
+  /** US-19: the filter tabs, each with how many lines it holds. An overdue
+   * line is still to pay: it stays in "To pay", marked red. */
   get tabs() {
     return [
       {key: "topay", label: _t("To pay")},
       {key: "paid", label: _t("Paid")},
       {key: "all", label: _t("All")},
-      {key: "overdue", label: _t("Overdue")},
-    ];
+    ].map((tab) => ({
+      ...tab,
+      count: this.linesOf(tab.key).length,
+    }));
   }
 
-  /** The lines of the loaded page that the tab shows (paid or still open). */
-  get visibleRecords() {
-    const {tab, records} = this.state;
+  linesOf(tab) {
+    const records = this.state.records;
     if (tab === "paid") {
       return records.filter((line) => line.state === "paid");
     }
@@ -174,6 +188,27 @@ export class ContractDetail extends ApiList {
       return records.filter((line) => !["paid", "cancelled"].includes(line.state));
     }
     return records;
+  }
+
+  /** The lines of the loaded page that the tab shows (paid or still open). */
+  get tabRecords() {
+    return this.linesOf(this.state.tab);
+  }
+
+  /** The first lines only, until the customer asks for all of them. */
+  get visibleRecords() {
+    const lines = this.tabRecords;
+    return this.state.showAll ? lines : lines.slice(0, SCHEDULE_PREVIEW);
+  }
+
+  /** The "next payment" line, with the days left until it is due. */
+  get nextDue() {
+    const next = this.state.contract && this.state.contract.next_installment;
+    if (!next || !next.date_due) {
+      return "";
+    }
+    const days = daysLeft(next.date_due);
+    return days > 0 ? _t("in %s", dayCount(days)) : _t("today");
   }
 
   /** The line the "Next payment" box talks about. */
@@ -184,8 +219,7 @@ export class ContractDetail extends ApiList {
 
   setTab(tab) {
     this.state.tab = tab;
-    this.state.page = 1;
-    this.load();
+    this.state.showAll = false;
   }
 }
 
