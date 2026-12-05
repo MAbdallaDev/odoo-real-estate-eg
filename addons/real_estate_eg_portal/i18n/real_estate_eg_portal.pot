@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 19:05+0000\n"
-"PO-Revision-Date: 2026-12-05 19:05+0000\n"
+"POT-Creation-Date: 2026-12-05 19:39+0000\n"
+"PO-Revision-Date: 2026-12-05 19:39+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -244,6 +244,11 @@ msgstr ""
 #. module: real_estate_eg_portal
 #: model:ir.model.fields,field_description:real_estate_eg_portal.field_real_estate_contract__at_risk
 msgid "At Risk"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#: model:real.estate.image,name:real_estate_eg_portal.demo_image_hnc_evening
+msgid "At sunset"
 msgstr ""
 
 #. module: real_estate_eg_portal
@@ -724,6 +729,11 @@ msgid "List price"
 msgstr ""
 
 #. module: real_estate_eg_portal
+#: model:real.estate.image,name:real_estate_eg_portal.demo_image_hnc_b08_1202_living
+msgid "Living room"
+msgstr ""
+
+#. module: real_estate_eg_portal
 #. odoo-javascript
 #: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
 msgid "Loading…"
@@ -738,6 +748,11 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/real_estate_eg_portal/static/src/js/unit_list.js:0
 msgid "Lowest price"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#: model:real.estate.image,name:real_estate_eg_portal.demo_image_hnc_b08_1202_bedroom
+msgid "Main bedroom"
 msgstr ""
 
 #. module: real_estate_eg_portal
@@ -1280,9 +1295,29 @@ msgid "The amount is part of your down payment."
 msgstr ""
 
 #. module: real_estate_eg_portal
+#: model:real.estate.image,name:real_estate_eg_portal.demo_image_pss_cover
+msgid "The beach"
+msgstr ""
+
+#. module: real_estate_eg_portal
 #. odoo-python
 #: code:addons/real_estate_eg_portal/controllers/main.py:0
 msgid "The body must be a JSON object."
+msgstr ""
+
+#. module: real_estate_eg_portal
+#: model:real.estate.image,name:real_estate_eg_portal.demo_image_cbp_cover
+msgid "The business park"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#: model:real.estate.image,name:real_estate_eg_portal.demo_image_pss_b06_0001
+msgid "The chalet"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#: model:real.estate.image,name:real_estate_eg_portal.demo_image_hnc_cover
+msgid "The compound by day"
 msgstr ""
 
 #. module: real_estate_eg_portal

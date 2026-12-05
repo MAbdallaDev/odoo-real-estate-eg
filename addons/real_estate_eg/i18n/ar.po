@@ -648,6 +648,11 @@ msgid "Bounced"
 msgstr "مرتجع"
 
 #. module: real_estate_eg
+#: model:real.estate.plan.template,name:real_estate_eg.demo_plan_biz_5m
+msgid "Business 5 years"
+msgstr "خطة الأعمال 5 سنوات"
+
+#. module: real_estate_eg
 #: model_terms:ir.ui.view,arch_db:real_estate_eg.real_estate_contract_view_form
 msgid "Cancel"
 msgstr "إلغاء"
@@ -693,6 +698,16 @@ msgstr "إلغاء %s"
 #: model:ir.model.fields.selection,name:real_estate_eg.selection__real_estate_contract__state__cancelled model:ir.model.fields.selection,name:real_estate_eg.selection__real_estate_installment__state__cancelled model_terms:ir.ui.view,arch_db:real_estate_eg.real_estate_contract_view_search
 msgid "Cancelled"
 msgstr "ملغي"
+
+#. module: real_estate_eg
+#: model:real.estate.project,name:real_estate_eg.demo_project_cbp
+msgid "Capital Business Park"
+msgstr "كابيتال بيزنس بارك"
+
+#. module: real_estate_eg
+#: model:real.estate.plan.template,name:real_estate_eg.demo_plan_cash
+msgid "Cash"
+msgstr "كاش"
 
 #. module: real_estate_eg
 #: model:ir.model.fields.selection,name:real_estate_eg.selection__real_estate_unit__unit_type__chalet
@@ -1009,6 +1024,11 @@ msgid "Expired"
 msgstr "منتهي"
 
 #. module: real_estate_eg
+#: model:real.estate.plan.template,name:real_estate_eg.demo_plan_ext_10q
+msgid "Extended 10 years"
+msgstr "الممتدة 10 سنوات"
+
+#. module: real_estate_eg
 #: model:ir.model.fields,field_description:real_estate_eg.field_real_estate_unit_import__file
 msgid "File"
 msgstr "الملف"
@@ -1105,6 +1125,11 @@ msgstr "في الخزينة"
 #: model:ir.model.fields,field_description:real_estate_eg.field_real_estate_reservation__date_expiry
 msgid "Hold Until"
 msgstr "محجوزة حتى"
+
+#. module: real_estate_eg
+#: model:real.estate.project,name:real_estate_eg.demo_project_hnc
+msgid "Horizon New Cairo"
+msgstr "هورايزن القاهرة الجديدة"
 
 #. module: real_estate_eg
 #: model:ir.model.fields,field_description:real_estate_eg.field_real_estate_cheque__id model:ir.model.fields,field_description:real_estate_eg.field_real_estate_contract__id model:ir.model.fields,field_description:real_estate_eg.field_real_estate_contract_cancel__id model:ir.model.fields,field_description:real_estate_eg.field_real_estate_installment__id model:ir.model.fields,field_description:real_estate_eg.field_real_estate_plan_template__id model:ir.model.fields,field_description:real_estate_eg.field_real_estate_project__id model:ir.model.fields,field_description:real_estate_eg.field_real_estate_reservation__id model:ir.model.fields,field_description:real_estate_eg.field_real_estate_schedule_generate__id model:ir.model.fields,field_description:real_estate_eg.field_real_estate_unit__id model:ir.model.fields,field_description:real_estate_eg.field_real_estate_unit_import__id model:ir.model.fields,field_description:real_estate_eg.field_report_real_estate_eg_report_contract__id model:ir.model.fields,field_description:real_estate_eg.field_res_company__id model:ir.model.fields,field_description:real_estate_eg.field_res_config_settings__id model:ir.model.fields,field_description:real_estate_eg.field_res_partner__id
@@ -1386,6 +1411,16 @@ msgid "New"
 msgstr "جديد"
 
 #. module: real_estate_eg
+#: model:real.estate.project,location:real_estate_eg.demo_project_cbp
+msgid "New Administrative Capital"
+msgstr "العاصمة الإدارية الجديدة"
+
+#. module: real_estate_eg
+#: model:real.estate.project,location:real_estate_eg.demo_project_hnc
+msgid "New Cairo"
+msgstr "القاهرة الجديدة"
+
+#. module: real_estate_eg
 #. odoo-python
 #: code:addons/real_estate_eg/models/real_estate_reservation.py:0
 msgid "New reservation request"
@@ -1410,6 +1445,11 @@ msgstr "نوع النشاط التالي"
 #: model_terms:ir.ui.view,arch_db:real_estate_eg.report_contract_document
 msgid "No schedule generated yet."
 msgstr "No schedule generated yet."
+
+#. module: real_estate_eg
+#: model:real.estate.project,location:real_estate_eg.demo_project_pss
+msgid "North Coast"
+msgstr "الساحل الشمالي"
 
 #. module: real_estate_eg
 #: model:ir.model.fields,field_description:real_estate_eg.field_real_estate_reservation__note
@@ -1588,6 +1628,11 @@ msgstr "تحليل المتأخرات"
 #: model:ir.model.fields,field_description:real_estate_eg.field_real_estate_installment__amount_paid model:ir.model.fields.selection,name:real_estate_eg.selection__real_estate_installment__state__paid
 msgid "Paid"
 msgstr "مدفوع"
+
+#. module: real_estate_eg
+#: model:real.estate.project,name:real_estate_eg.demo_project_pss
+msgid "Palm Shores Sahel"
+msgstr "بالم شورز الساحل"
 
 #. module: real_estate_eg
 #: model:ir.model.fields.selection,name:real_estate_eg.selection__real_estate_installment__state__partially_paid
@@ -1839,6 +1884,11 @@ msgid "SMS Delivery error"
 msgstr "خطأ في تسليم الرسائل النصية"
 
 #. module: real_estate_eg
+#: model:real.estate.plan.template,name:real_estate_eg.demo_plan_sahel_7q
+msgid "Sahel 7 years"
+msgstr "الساحل 7 سنوات"
+
+#. module: real_estate_eg
 #: model:ir.model.fields,field_description:real_estate_eg.field_real_estate_contract__user_id model:ir.model.fields,field_description:real_estate_eg.field_real_estate_installment__user_id model:ir.model.fields,field_description:real_estate_eg.field_real_estate_project__user_id model:ir.model.fields,field_description:real_estate_eg.field_real_estate_reservation__user_id model:res.groups,name:real_estate_eg.group_real_estate_agent model_terms:ir.ui.view,arch_db:real_estate_eg.real_estate_contract_view_search
 msgid "Sales Agent"
 msgstr "مندوب المبيعات"
@@ -1938,6 +1988,11 @@ msgstr "فائدة بسيطة بنسبة شهرية (1/30 منها عن كل ي�
 #: model:ir.model.fields.selection,name:real_estate_eg.selection__real_estate_unit__state__sold model_terms:ir.ui.view,arch_db:real_estate_eg.real_estate_unit_view_search
 msgid "Sold"
 msgstr "مباعة"
+
+#. module: real_estate_eg
+#: model:real.estate.plan.template,name:real_estate_eg.demo_plan_std_8q
+msgid "Standard 8 years"
+msgstr "القياسية 8 سنوات"
 
 #. module: real_estate_eg
 #: model:ir.model.fields,field_description:real_estate_eg.field_real_estate_cheque__state model:ir.model.fields,field_description:real_estate_eg.field_real_estate_contract__state model:ir.model.fields,field_description:real_estate_eg.field_real_estate_installment__state model:ir.model.fields,field_description:real_estate_eg.field_real_estate_reservation__state model:ir.model.fields,field_description:real_estate_eg.field_real_estate_unit__state model_terms:ir.ui.view,arch_db:real_estate_eg.real_estate_cheque_view_search model_terms:ir.ui.view,arch_db:real_estate_eg.real_estate_contract_view_search model_terms:ir.ui.view,arch_db:real_estate_eg.real_estate_reservation_view_search

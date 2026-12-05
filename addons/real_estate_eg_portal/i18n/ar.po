@@ -245,6 +245,11 @@ msgid "At Risk"
 msgstr "معرّض للخطر"
 
 #. module: real_estate_eg_portal
+#: model:real.estate.image,name:real_estate_eg_portal.demo_image_hnc_evening
+msgid "At sunset"
+msgstr "وقت الغروب"
+
+#. module: real_estate_eg_portal
 #. odoo-javascript
 #: code:addons/real_estate_eg_portal/static/src/js/unit_list.js:0
 msgid "Available"
@@ -695,6 +700,11 @@ msgid "List price"
 msgstr "السعر المعروض"
 
 #. module: real_estate_eg_portal
+#: model:real.estate.image,name:real_estate_eg_portal.demo_image_hnc_b08_1202_living
+msgid "Living room"
+msgstr "غرفة المعيشة"
+
+#. module: real_estate_eg_portal
 #. odoo-javascript
 #: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
 msgid "Loading…"
@@ -710,6 +720,11 @@ msgstr "تسجيل الدخول والأمان"
 #: code:addons/real_estate_eg_portal/static/src/js/unit_list.js:0
 msgid "Lowest price"
 msgstr "الأقل سعرًا"
+
+#. module: real_estate_eg_portal
+#: model:real.estate.image,name:real_estate_eg_portal.demo_image_hnc_b08_1202_bedroom
+msgid "Main bedroom"
+msgstr "غرفة النوم الرئيسية"
 
 #. module: real_estate_eg_portal
 #. odoo-javascript
@@ -1240,10 +1255,30 @@ msgid "The amount is part of your down payment."
 msgstr "هذا المبلغ يُحتسب ضمن دفعتك المقدمة."
 
 #. module: real_estate_eg_portal
+#: model:real.estate.image,name:real_estate_eg_portal.demo_image_pss_cover
+msgid "The beach"
+msgstr "الشاطئ"
+
+#. module: real_estate_eg_portal
 #. odoo-python
 #: code:addons/real_estate_eg_portal/controllers/main.py:0
 msgid "The body must be a JSON object."
 msgstr "يجب أن يكون المحتوى كائن JSON."
+
+#. module: real_estate_eg_portal
+#: model:real.estate.image,name:real_estate_eg_portal.demo_image_cbp_cover
+msgid "The business park"
+msgstr "بيزنس بارك"
+
+#. module: real_estate_eg_portal
+#: model:real.estate.image,name:real_estate_eg_portal.demo_image_pss_b06_0001
+msgid "The chalet"
+msgstr "الشاليه"
+
+#. module: real_estate_eg_portal
+#: model:real.estate.image,name:real_estate_eg_portal.demo_image_hnc_cover
+msgid "The compound by day"
+msgstr "الكمبوند نهارًا"
 
 #. module: real_estate_eg_portal
 #. odoo-javascript

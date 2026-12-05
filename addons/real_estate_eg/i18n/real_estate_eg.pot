@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 19:16+0000\n"
-"PO-Revision-Date: 2026-12-05 19:16+0000\n"
+"POT-Creation-Date: 2026-12-05 19:39+0000\n"
+"PO-Revision-Date: 2026-12-05 19:39+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -619,6 +619,11 @@ msgid "Bounced"
 msgstr ""
 
 #. module: real_estate_eg
+#: model:real.estate.plan.template,name:real_estate_eg.demo_plan_biz_5m
+msgid "Business 5 years"
+msgstr ""
+
+#. module: real_estate_eg
 #: model_terms:ir.ui.view,arch_db:real_estate_eg.real_estate_contract_view_form
 msgid "Cancel"
 msgstr ""
@@ -667,6 +672,16 @@ msgstr ""
 #: model:ir.model.fields.selection,name:real_estate_eg.selection__real_estate_installment__state__cancelled
 #: model_terms:ir.ui.view,arch_db:real_estate_eg.real_estate_contract_view_search
 msgid "Cancelled"
+msgstr ""
+
+#. module: real_estate_eg
+#: model:real.estate.project,name:real_estate_eg.demo_project_cbp
+msgid "Capital Business Park"
+msgstr ""
+
+#. module: real_estate_eg
+#: model:real.estate.plan.template,name:real_estate_eg.demo_plan_cash
+msgid "Cash"
 msgstr ""
 
 #. module: real_estate_eg
@@ -1061,6 +1076,11 @@ msgid "Expired"
 msgstr ""
 
 #. module: real_estate_eg
+#: model:real.estate.plan.template,name:real_estate_eg.demo_plan_ext_10q
+msgid "Extended 10 years"
+msgstr ""
+
+#. module: real_estate_eg
 #: model:ir.model.fields,field_description:real_estate_eg.field_real_estate_unit_import__file
 msgid "File"
 msgstr ""
@@ -1166,6 +1186,11 @@ msgstr ""
 #. module: real_estate_eg
 #: model:ir.model.fields,field_description:real_estate_eg.field_real_estate_reservation__date_expiry
 msgid "Hold Until"
+msgstr ""
+
+#. module: real_estate_eg
+#: model:real.estate.project,name:real_estate_eg.demo_project_hnc
+msgid "Horizon New Cairo"
 msgstr ""
 
 #. module: real_estate_eg
@@ -1516,6 +1541,16 @@ msgid "New"
 msgstr ""
 
 #. module: real_estate_eg
+#: model:real.estate.project,location:real_estate_eg.demo_project_cbp
+msgid "New Administrative Capital"
+msgstr ""
+
+#. module: real_estate_eg
+#: model:real.estate.project,location:real_estate_eg.demo_project_hnc
+msgid "New Cairo"
+msgstr ""
+
+#. module: real_estate_eg
 #. odoo-python
 #: code:addons/real_estate_eg/models/real_estate_reservation.py:0
 msgid "New reservation request"
@@ -1542,6 +1577,11 @@ msgstr ""
 #. module: real_estate_eg
 #: model_terms:ir.ui.view,arch_db:real_estate_eg.report_contract_document
 msgid "No schedule generated yet."
+msgstr ""
+
+#. module: real_estate_eg
+#: model:real.estate.project,location:real_estate_eg.demo_project_pss
+msgid "North Coast"
 msgstr ""
 
 #. module: real_estate_eg
@@ -1740,6 +1780,11 @@ msgstr ""
 #: model:ir.model.fields,field_description:real_estate_eg.field_real_estate_installment__amount_paid
 #: model:ir.model.fields.selection,name:real_estate_eg.selection__real_estate_installment__state__paid
 msgid "Paid"
+msgstr ""
+
+#. module: real_estate_eg
+#: model:real.estate.project,name:real_estate_eg.demo_project_pss
+msgid "Palm Shores Sahel"
 msgstr ""
 
 #. module: real_estate_eg
@@ -2024,6 +2069,11 @@ msgid "SMS Delivery error"
 msgstr ""
 
 #. module: real_estate_eg
+#: model:real.estate.plan.template,name:real_estate_eg.demo_plan_sahel_7q
+msgid "Sahel 7 years"
+msgstr ""
+
+#. module: real_estate_eg
 #: model:ir.model.fields,field_description:real_estate_eg.field_real_estate_contract__user_id
 #: model:ir.model.fields,field_description:real_estate_eg.field_real_estate_installment__user_id
 #: model:ir.model.fields,field_description:real_estate_eg.field_real_estate_project__user_id
@@ -2133,6 +2183,11 @@ msgstr ""
 #: model:ir.model.fields.selection,name:real_estate_eg.selection__real_estate_unit__state__sold
 #: model_terms:ir.ui.view,arch_db:real_estate_eg.real_estate_unit_view_search
 msgid "Sold"
+msgstr ""
+
+#. module: real_estate_eg
+#: model:real.estate.plan.template,name:real_estate_eg.demo_plan_std_8q
+msgid "Standard 8 years"
 msgstr ""
 
 #. module: real_estate_eg
