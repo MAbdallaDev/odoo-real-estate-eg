@@ -84,6 +84,21 @@
         t-value="'nav-link o_re_user_pill' if re_customer else 'nav-link'"
       />
         </xpath>
+        <!-- The language button next to the user menu (Odoo shows it in the
+             footer only), once a second language is active. -->
+        <xpath expr="//t[@t-call='portal.user_dropdown']" position="before">
+            <li
+        t-if="request.env.user.has_group('base.group_portal')"
+        class="nav-item o_re_lang"
+      >
+                <t
+          t-call="portal.language_selector"
+          _div_classes="'dropdown'"
+          _btn_class="'btn btn-sm btn-link nav-link text-body'"
+          _dropdown_menu_class="'dropdown-menu-end'"
+        />
+            </li>
+        </xpath>
         <xpath expr="//ul[@id='top_menu']" position="before">
             <div
         t-if="request.env.user.has_group('base.group_portal')"
