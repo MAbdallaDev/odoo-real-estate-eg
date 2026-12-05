@@ -1083,8 +1083,13 @@
 }
 
 // The home of the portal (/my) and its header, after the design (US-19).
+// One page colour from the header down, the breadcrumb row included.
+.o_portal main {
+  background: #f7f6f8;
+}
+
 .o_portal #wrap {
-  background: $gray-100;
+  background: transparent;
 }
 
 // The company name in place of Odoo's "Your logo" placeholder.
