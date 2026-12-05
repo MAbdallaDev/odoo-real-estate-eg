@@ -1622,6 +1622,14 @@
                   class="o_re_contract_figure"
                   t-esc="formatMoney(contract.amount_left)"
                 />
+                                <div
+                  t-if="contract.open_installments or contract.has_open_deposit"
+                  class="small text-muted"
+                ><t t-if="contract.open_installments"><t
+                      t-esc="contract.open_installments"
+                    /> installments</t><t
+                    t-if="contract.open_installments and contract.has_open_deposit"
+                  > + </t><t t-if="contract.has_open_deposit">deposit</t></div>
                             </div>
                             <div class="col-4">
                                 <div class="small text-muted">Overdue</div>
@@ -1634,6 +1642,15 @@
                   class="small fw-semibold text-success"
                 >all on time</div>
                             </div>
+                        </div>
+                        <div
+              t-if="contract.maintenance_left > 0"
+              class="small text-muted border-top mt-3 pt-3"
+            >
+                            Left to pay includes the maintenance deposit, <t
+                t-esc="formatMoney(contract.maintenance_left, contract.currency)"
+              />
+                            (not part of the price), due before delivery.
                         </div>
                     </div>
                 </div>

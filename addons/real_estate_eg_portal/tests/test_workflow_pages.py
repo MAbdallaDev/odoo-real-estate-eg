@@ -191,6 +191,16 @@ class TestWorkflowPages(HttpCase):
                 [("contract_id", "=", self.contract.id)]
             ),
         )
+        # US-19: how far the schedule has gone.
+        schedule = self.contract.installment_ids
+        deposits = schedule.filtered(lambda line: line.line_type == "maintenance")
+        self.assertEqual(data["lines_total"], len(schedule))
+        self.assertEqual(data["lines_paid"], 0)
+        self.assertEqual(data["open_installments"], len(schedule - deposits))
+        self.assertEqual(data["has_open_deposit"], bool(deposits))
+        self.assertEqual(
+            data["last_due_date"], str(max(d for d in schedule.mapped("date_due") if d))
+        )
 
         # Confirmed (written directly: the invoicing of a real confirmation
         # is not what is tested here).

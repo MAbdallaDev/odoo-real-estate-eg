@@ -371,8 +371,21 @@ class PortalApi(http.Controller):
         )
         to_pay = self._left_to_pay
         upcoming = lines.filtered(lambda line: line.date_due and not line.is_overdue)
+        # US-19: how far the schedule has gone, for the steps and the figures.
+        schedule = contract.installment_ids.filtered(
+            lambda line: line.state != "cancelled"
+        )
+        open_lines = lines.filtered(lambda line: line.line_type != "maintenance")
+        dates = [date for date in schedule.mapped("date_due") if date]
         return {
             **self._contract(contract),
+            "lines_total": len(schedule),
+            "lines_paid": len(schedule.filtered(lambda line: line.state == "paid")),
+            # Installments (and the down payment) still to pay: the deposit
+            # is counted apart.
+            "open_installments": len(open_lines),
+            "has_open_deposit": bool(lines - open_lines),
+            "last_due_date": max(dates) if dates else None,
             "steps": {
                 "draft": contract.create_date,
                 "confirmed": contract.confirmation_date or None,

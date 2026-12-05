@@ -1,6 +1,6 @@
 import {Component} from "@odoo/owl";
 import {_t} from "@web/core/l10n/translation";
-import {formatDate} from "./common";
+import {formatDate, formatMonth} from "./common";
 
 /**
  * US-18 / BR-64: a record's workflow as a row of steps. Each step is
@@ -106,7 +106,23 @@ export function contractSteps(contract) {
   ];
   const position = {draft: 0, confirmed: 1, delivered: 2, closed: 4};
   if (contract.state in position) {
-    return buildSteps(order, dates, position[contract.state]);
+    // Under a step: how far the schedule has gone, what the next steps are.
+    const at = position[contract.state];
+    const notes = {};
+    if (at === 1 && contract.lines_total) {
+      notes.confirmed = _t(
+        "%s of %s lines paid",
+        contract.lines_paid,
+        contract.lines_total
+      );
+    }
+    if (at < 2) {
+      notes.delivered = _t("key handover");
+    }
+    if (at < 4 && contract.last_due_date) {
+      notes.closed = _t("last line %s", formatMonth(contract.last_due_date));
+    }
+    return buildSteps(order, dates, at, null, notes);
   }
   // Cancelled: a delivered contract cannot be cancelled (BR-32), so it
   // went no further than confirmed, even if a delivery date was typed.
