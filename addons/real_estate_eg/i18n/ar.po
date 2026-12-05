@@ -24,8 +24,8 @@ msgid ""
 "                            <strong>Installments:</strong>"
 msgstr ""
 "%\n"
-"                            <br/>\n"
-"                            <strong>Installments:</strong>"
+"<br/>\n"
+"<strong>الأقساط:</strong>"
 
 #. module: real_estate_eg
 #. odoo-python
@@ -88,8 +88,8 @@ msgid ""
 "                            <strong>Down payment:</strong>"
 msgstr ""
 ")\n"
-"                            <br/>\n"
-"                            <strong>Down payment:</strong>"
+"<br/>\n"
+"<strong>الدفعة المقدمة:</strong>"
 
 #. module: real_estate_eg
 #: model_terms:ir.ui.view,arch_db:real_estate_eg.report_contract_document
@@ -98,7 +98,7 @@ msgid ""
 "                                <strong>National ID:</strong>"
 msgstr ""
 "<br/>\n"
-"                                <strong>National ID:</strong>"
+"<strong>الرقم القومي:</strong>"
 
 #. module: real_estate_eg
 #: model_terms:ir.ui.view,arch_db:real_estate_eg.report_contract_document
@@ -107,7 +107,7 @@ msgid ""
 "                                <strong>Passport number:</strong>"
 msgstr ""
 "<br/>\n"
-"                                <strong>Passport number:</strong>"
+"<strong>رقم جواز السفر:</strong>"
 
 #. module: real_estate_eg
 #: model_terms:ir.ui.view,arch_db:real_estate_eg.report_contract_document
@@ -134,7 +134,7 @@ msgid ""
 "                            <strong>Area:</strong>"
 msgstr ""
 "<br/>\n"
-"                            <strong>Area:</strong>"
+"<strong>المساحة:</strong>"
 
 #. module: real_estate_eg
 #: model_terms:ir.ui.view,arch_db:real_estate_eg.report_contract_document
@@ -143,7 +143,7 @@ msgid ""
 "                            <strong>Contract date:</strong>"
 msgstr ""
 "<br/>\n"
-"                            <strong>Contract date:</strong>"
+"<strong>تاريخ العقد:</strong>"
 
 #. module: real_estate_eg
 #: model_terms:ir.ui.view,arch_db:real_estate_eg.report_contract_document
@@ -152,7 +152,7 @@ msgid ""
 "                            <strong>Maintenance deposit:</strong>"
 msgstr ""
 "<br/>\n"
-"                            <strong>Maintenance deposit:</strong>"
+"<strong>وديعة الصيانة:</strong>"
 
 #. module: real_estate_eg
 #: model_terms:ir.ui.view,arch_db:real_estate_eg.report_contract_document
@@ -161,7 +161,7 @@ msgid ""
 "                            <strong>Project:</strong>"
 msgstr ""
 "<br/>\n"
-"                            <strong>Project:</strong>"
+"<strong>المشروع:</strong>"
 
 #. module: real_estate_eg
 #: model_terms:ir.ui.view,arch_db:real_estate_eg.report_contract_document
@@ -170,7 +170,7 @@ msgid ""
 "                            <strong>Type:</strong>"
 msgstr ""
 "<br/>\n"
-"                            <strong>Type:</strong>"
+"<strong>النوع:</strong>"
 
 #. module: real_estate_eg
 #: model_terms:ir.ui.view,arch_db:real_estate_eg.report_contract_document
@@ -247,7 +247,7 @@ msgstr ""
 #. module: real_estate_eg
 #: model_terms:ir.ui.view,arch_db:real_estate_eg.report_contract_document
 msgid "<strong>Buyer:</strong>"
-msgstr "<strong>Buyer:</strong>"
+msgstr "<strong>المشتري:</strong>"
 
 #. module: real_estate_eg
 #: model_terms:ir.ui.view,arch_db:real_estate_eg.report_contract_document
@@ -256,34 +256,34 @@ msgid ""
 "                            <br/>\n"
 "                            Signature:"
 msgstr ""
-"<strong>Buyer</strong>\n"
-"                            <br/>\n"
-"                            Signature:"
+"<strong>المشتري</strong>\n"
+"<br/>\n"
+"التوقيع:"
 
 #. module: real_estate_eg
 #: model_terms:ir.ui.view,arch_db:real_estate_eg.report_contract_document
 msgid "<strong>Contract price:</strong>"
-msgstr "<strong>Contract price:</strong>"
+msgstr "<strong>سعر العقد:</strong>"
 
 #. module: real_estate_eg
 #: model_terms:ir.ui.view,arch_db:real_estate_eg.report_contract_document
 msgid "<strong>Payment plan:</strong>"
-msgstr "<strong>Payment plan:</strong>"
+msgstr "<strong>خطة السداد:</strong>"
 
 #. module: real_estate_eg
 #: model_terms:ir.ui.view,arch_db:real_estate_eg.report_contract_document
 msgid "<strong>Reference:</strong>"
-msgstr "<strong>Reference:</strong>"
+msgstr "<strong>رقم العقد:</strong>"
 
 #. module: real_estate_eg
 #: model_terms:ir.ui.view,arch_db:real_estate_eg.report_contract_document
 msgid "<strong>Sales agent:</strong>"
-msgstr "<strong>Sales agent:</strong>"
+msgstr "<strong>مندوب المبيعات:</strong>"
 
 #. module: real_estate_eg
 #: model_terms:ir.ui.view,arch_db:real_estate_eg.report_contract_document
 msgid "<strong>Seller:</strong>"
-msgstr "<strong>Seller:</strong>"
+msgstr "<strong>البائع:</strong>"
 
 #. module: real_estate_eg
 #: model_terms:ir.ui.view,arch_db:real_estate_eg.report_contract_document
@@ -292,14 +292,14 @@ msgid ""
 "                            <br/>\n"
 "                            Signature:"
 msgstr ""
-"<strong>Seller</strong>\n"
-"                            <br/>\n"
-"                            Signature:"
+"<strong>البائع</strong>\n"
+"<br/>\n"
+"التوقيع:"
 
 #. module: real_estate_eg
 #: model_terms:ir.ui.view,arch_db:real_estate_eg.report_contract_document
 msgid "<strong>Unit code:</strong>"
-msgstr "<strong>Unit code:</strong>"
+msgstr "<strong>كود الوحدة:</strong>"
 
 #. module: real_estate_eg
 #: model_terms:ir.ui.view,arch_db:real_estate_eg.report_contract_document
@@ -539,7 +539,7 @@ msgstr "المبلغ المستلم"
 #. module: real_estate_eg
 #: model_terms:ir.ui.view,arch_db:real_estate_eg.report_contract_document
 msgid "Amount<br/><span class=\"o_re_ar\" dir=\"rtl\">المبلغ</span>"
-msgstr "Amount<br/><span class=\"o_re_ar\" dir=\"rtl\">المبلغ</span>"
+msgstr "المبلغ<br/><span class=\"o_re_ar\" dir=\"rtl\">المبلغ</span>"
 
 #. module: real_estate_eg
 #. odoo-python
@@ -900,7 +900,7 @@ msgstr "حساب الدفعات المقدمة من العملاء"
 #. module: real_estate_eg
 #: model_terms:ir.ui.view,arch_db:real_estate_eg.report_contract_document
 msgid "DRAFT: not for signature"
-msgstr "DRAFT: not for signature"
+msgstr "مسودة: غير صالحة للتوقيع"
 
 #. module: real_estate_eg
 #: model:ir.model.fields,field_description:real_estate_eg.field_real_estate_installment__days_past_due
@@ -946,7 +946,7 @@ msgstr "مودَع"
 #. module: real_estate_eg
 #: model_terms:ir.ui.view,arch_db:real_estate_eg.report_contract_document
 msgid "Description"
-msgstr "Description"
+msgstr "البيان"
 
 #. module: real_estate_eg
 #: model_terms:ir.ui.view,arch_db:real_estate_eg.real_estate_contract_cancel_view_form model_terms:ir.ui.view,arch_db:real_estate_eg.real_estate_schedule_generate_view_form model_terms:ir.ui.view,arch_db:real_estate_eg.real_estate_unit_import_view_form
@@ -991,7 +991,7 @@ msgstr "مستحق هذا الشهر"
 #. module: real_estate_eg
 #: model_terms:ir.ui.view,arch_db:real_estate_eg.report_contract_document
 msgid "Due date<br/><span class=\"o_re_ar\" dir=\"rtl\">تاريخ الاستحقاق</span>"
-msgstr "Due date<br/><span class=\"o_re_ar\" dir=\"rtl\">تاريخ الاستحقاق</span>"
+msgstr "تاريخ الاستحقاق<br/><span class=\"o_re_ar\" dir=\"rtl\">تاريخ الاستحقاق</span>"
 
 #. module: real_estate_eg
 #: model:ir.model.fields.selection,name:real_estate_eg.selection__real_estate_unit__unit_type__duplex
@@ -1444,7 +1444,7 @@ msgstr "نوع النشاط التالي"
 #. module: real_estate_eg
 #: model_terms:ir.ui.view,arch_db:real_estate_eg.report_contract_document
 msgid "No schedule generated yet."
-msgstr "No schedule generated yet."
+msgstr "لم يتم إنشاء جدول السداد بعد."
 
 #. module: real_estate_eg
 #: model:real.estate.project,location:real_estate_eg.demo_project_pss
@@ -1518,7 +1518,7 @@ msgstr "محجوزة مؤقتًا"
 #. module: real_estate_eg
 #: model_terms:ir.ui.view,arch_db:real_estate_eg.report_contract_line
 msgid "On delivery <span class=\"o_re_ar\" dir=\"rtl\">عند الاستلام</span>"
-msgstr "On delivery <span class=\"o_re_ar\" dir=\"rtl\">عند الاستلام</span>"
+msgstr "عند الاستلام <span class=\"o_re_ar\" dir=\"rtl\">عند الاستلام</span>"
 
 #. module: real_estate_eg
 #. odoo-python
@@ -1642,7 +1642,7 @@ msgstr "مدفوع جزئيًا"
 #. module: real_estate_eg
 #: model_terms:ir.ui.view,arch_db:real_estate_eg.report_contract_document
 msgid "Parties"
-msgstr "Parties"
+msgstr "الأطراف"
 
 #. module: real_estate_eg
 #: model:ir.model.fields,field_description:real_estate_eg.field_res_partner__passport_number model:ir.model.fields,field_description:real_estate_eg.field_res_users__passport_number
@@ -1672,7 +1672,7 @@ msgstr "بند جدول السداد"
 #. module: real_estate_eg
 #: model_terms:ir.ui.view,arch_db:real_estate_eg.report_contract_document
 msgid "Payment schedule"
-msgstr "Payment schedule"
+msgstr "جدول السداد"
 
 #. module: real_estate_eg
 #: model_terms:ir.ui.view,arch_db:real_estate_eg.res_config_settings_view_form
@@ -1692,7 +1692,7 @@ msgstr "شيك آجل"
 #. module: real_estate_eg
 #: model_terms:ir.ui.view,arch_db:real_estate_eg.report_contract_document
 msgid "Preliminary Sale Contract"
-msgstr "Preliminary Sale Contract"
+msgstr "عقد بيع ابتدائي"
 
 #. module: real_estate_eg
 #: model:ir.model.fields,field_description:real_estate_eg.field_real_estate_contract__price model_terms:ir.ui.view,arch_db:real_estate_eg.real_estate_plan_template_view_form
@@ -1702,7 +1702,7 @@ msgstr "السعر"
 #. module: real_estate_eg
 #: model_terms:ir.ui.view,arch_db:real_estate_eg.report_contract_document
 msgid "Price and payment plan"
-msgstr "Price and payment plan"
+msgstr "السعر وخطة السداد"
 
 #. module: real_estate_eg
 #: model:ir.model.fields,field_description:real_estate_eg.field_real_estate_unit__price_per_sqm
@@ -2258,7 +2258,7 @@ msgstr "إجمالي المدفوع"
 #. module: real_estate_eg
 #: model_terms:ir.ui.view,arch_db:real_estate_eg.report_contract_document
 msgid "Total of the price"
-msgstr "Total of the price"
+msgstr "إجمالي ثمن الوحدة"
 
 #. module: real_estate_eg
 #: model:ir.model.fields.selection,name:real_estate_eg.selection__real_estate_unit__unit_type__twin_house
@@ -2452,7 +2452,7 @@ msgstr "k للقسط رقم k، و0 لباقي البنود."
 #. module: real_estate_eg
 #: model_terms:ir.ui.view,arch_db:real_estate_eg.report_contract_document
 msgid "m²"
-msgstr "m²"
+msgstr "م²"
 
 #. module: real_estate_eg
 #: model_terms:ir.ui.view,arch_db:real_estate_eg.report_contract_document
@@ -2461,14 +2461,14 @@ msgid ""
 "                            <br/>\n"
 "                            <strong>Floor:</strong>"
 msgstr ""
-"m²\n"
-"                            <br/>\n"
-"                            <strong>Floor:</strong>"
+"م²\n"
+"<br/>\n"
+"<strong>الطابق:</strong>"
 
 #. module: real_estate_eg
 #: model_terms:ir.ui.view,arch_db:real_estate_eg.report_contract_document
 msgid "none (cash)"
-msgstr "none (cash)"
+msgstr "بدون أقساط (كاش)"
 
 #. module: real_estate_eg
 #. odoo-python
