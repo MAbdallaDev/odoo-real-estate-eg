@@ -1243,3 +1243,15 @@
     height: 1.65rem;
   }
 }
+
+// Right-to-left (Arabic): rtlcss turns left/right and margins around, but not
+// the arrows of Font Awesome icons: they would point the wrong way on the
+// pager (previous / next) and on the "Contract" link. rtl:raw: is read by
+// rtlcss only and added to the right-to-left bundle.
+/* rtl:raw:
+.o_re_portal .fa-chevron-left,
+.o_re_portal .fa-chevron-right,
+.o_re_portal .fa-arrow-right {
+  transform: scaleX(-1);
+}
+*/

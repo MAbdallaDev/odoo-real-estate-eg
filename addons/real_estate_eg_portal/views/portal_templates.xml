@@ -27,22 +27,24 @@
         class="h4 col-12 mt-4 mb-2 o_re_account_title"
       >Account</h2>
         </xpath>
-        <!-- The design's words on the Account tiles (a later t-set wins). -->
+        <!-- The design's words on the Account tiles (a later t-set wins). The
+             tiles are found by their link, not by Odoo's English words: those
+             are translated when the page is read in another language. -->
         <xpath
-      expr="//t[@t-set='text'][.='Follow, download or pay your invoices']"
+      expr="//t[@t-set='placeholder_count'][@t-value=&quot;'invoice_count'&quot;]"
       position="after"
     >
             <t t-set="title">Invoices</t>
             <t t-set="text">Download or pay</t>
         </xpath>
         <xpath
-      expr="//t[@t-set='text'][.='Add, remove or modify your addresses']"
+      expr="//t[@t-set='url'][@t-value=&quot;'/my/addresses'&quot;]"
       position="after"
     >
             <t t-set="text">Where we send papers</t>
         </xpath>
         <xpath
-      expr="//t[@t-set='text'][.='Configure your connection parameters']"
+      expr="//t[@t-set='url'][@t-value=&quot;'/my/security'&quot;]"
       position="after"
     >
             <t t-set="title">Login &amp; security</t>

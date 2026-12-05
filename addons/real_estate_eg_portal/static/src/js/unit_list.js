@@ -294,6 +294,16 @@ export class UnitDetail extends Component {
     return {label, badge};
   }
 
+  /** The alternative text of the floor plan image. */
+  floorPlanAlt(unit) {
+    return _t("Floor plan of %s", unit.code);
+  }
+
+  /** The label of a gallery thumbnail without a caption. */
+  photoLabel(index) {
+    return _t("Photo %s", index + 1);
+  }
+
   get currentPlan() {
     return this.state.unit.plans[this.state.plan];
   }

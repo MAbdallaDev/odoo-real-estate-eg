@@ -37,6 +37,16 @@ class IrHttp(models.AbstractModel):
     _inherit = "ir.http"
 
     @classmethod
+    def _get_translation_frontend_modules_name(cls):
+        """The portal pages are OWL components in the frontend: Odoo sends
+        to the browser the translations of the modules listed here only, so
+        the ``_t()`` and template terms of this module need to be listed."""
+        return [
+            *super()._get_translation_frontend_modules_name(),
+            "real_estate_eg_portal",
+        ]
+
+    @classmethod
     def _auth_method_re_portal_api(cls):
         """BR-55 / BR-59: the authentication of every /api/v1/ endpoint.
 

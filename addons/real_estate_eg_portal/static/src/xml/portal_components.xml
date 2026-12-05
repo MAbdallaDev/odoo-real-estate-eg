@@ -506,7 +506,7 @@
                                 <img
                   class="o_re_gallery_main o_re_gallery_plan"
                   t-att-src="unit.floor_plan_url"
-                  t-attf-alt="Floor plan of {{ unit.code }}"
+                  t-att-alt="floorPlanAlt(unit)"
                 />
                                 <figcaption
                   class="o_re_gallery_count"
@@ -538,7 +538,7 @@
                 t-key="image.id"
                 type="button"
                 t-attf-class="btn p-0 {{ image_index === state.photo ? 'active' : '' }}"
-                t-att-aria-label="image.caption or ('Photo ' + (image_index + 1))"
+                t-att-aria-label="image.caption or photoLabel(image_index)"
                 t-att-aria-pressed="image_index === state.photo ? 'true' : 'false'"
                 t-on-click="() => this.showPhoto(image_index)"
               >
@@ -591,7 +591,7 @@
                             <img
                 class="o_re_floor_plan rounded border w-100"
                 t-att-src="unit.floor_plan_url"
-                t-attf-alt="Floor plan of {{ unit.code }}"
+                t-att-alt="floorPlanAlt(unit)"
                 loading="lazy"
               />
                         </a>
