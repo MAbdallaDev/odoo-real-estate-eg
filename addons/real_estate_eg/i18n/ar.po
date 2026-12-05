@@ -1,0 +1,2484 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* real_estate_eg
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-05 19:16+0000\n"
+"PO-Revision-Date: 2026-12-05 19:16+0000\n"
+"Last-Translator: \n"
+"Language-Team: Arabic\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+
+#. module: real_estate_eg
+#: model_terms:ir.ui.view,arch_db:real_estate_eg.report_contract_document
+msgid ""
+"%\n"
+"                            <br/>\n"
+"                            <strong>Installments:</strong>"
+msgstr ""
+"%\n"
+"                            <br/>\n"
+"                            <strong>Installments:</strong>"
+
+#. module: real_estate_eg
+#. odoo-python
+#: code:addons/real_estate_eg/wizard/real_estate_unit_import.py:0
+msgid "%(column)s %(value)s is not a number"
+msgstr "قيمة %(column)s (%(value)s) ليست رقمًا"
+
+#. module: real_estate_eg
+#. odoo-python
+#: code:addons/real_estate_eg/wizard/real_estate_unit_import.py:0
+msgid "%(column)s %(value)s must be a whole number"
+msgstr "قيمة %(column)s (%(value)s) يجب أن تكون عددًا صحيحًا"
+
+#. module: real_estate_eg
+#. odoo-python
+#: code:addons/real_estate_eg/wizard/real_estate_unit_import.py:0
+msgid "%(column)s %(value)s: write numbers without commas"
+msgstr "قيمة %(column)s (%(value)s): اكتب الأرقام بدون فواصل"
+
+#. module: real_estate_eg
+#. odoo-python
+#: code:addons/real_estate_eg/wizard/real_estate_unit_import.py:0
+msgid "%(column)s is empty"
+msgstr "العمود %(column)s فارغ"
+
+#. module: real_estate_eg
+#. odoo-python
+#: code:addons/real_estate_eg/wizard/real_estate_unit_import.py:0
+msgid "%(column)s is not a number"
+msgstr "قيمة %(column)s ليست رقمًا"
+
+#. module: real_estate_eg
+#. odoo-python
+#: code:addons/real_estate_eg/wizard/real_estate_unit_import.py:0
+msgid "%(column)s must be %(rule)s 0"
+msgstr "يجب أن تكون قيمة %(column)s %(rule)s 0"
+
+#. module: real_estate_eg
+#. odoo-python
+#: code:addons/real_estate_eg/wizard/real_estate_unit_import.py:0
+msgid "%(created)s created, %(updated)s updated, %(unchanged)s unchanged."
+msgstr "تم إنشاء %(created)s، وتحديث %(updated)s، وبقي %(unchanged)s بدون تغيير."
+
+#. module: real_estate_eg
+#. odoo-python
+#: code:addons/real_estate_eg/models/real_estate_contract.py:0
+msgid "%s - Late fees"
+msgstr "%s - غرامات التأخير"
+
+#. module: real_estate_eg
+#: model:ir.actions.report,print_report_name:real_estate_eg.action_report_contract
+msgid "'Contract - %s' % object.name"
+msgstr "'عقد - %s' % object.name"
+
+#. module: real_estate_eg
+#: model_terms:ir.ui.view,arch_db:real_estate_eg.report_contract_document
+msgid ""
+")\n"
+"                            <br/>\n"
+"                            <strong>Down payment:</strong>"
+msgstr ""
+")\n"
+"                            <br/>\n"
+"                            <strong>Down payment:</strong>"
+
+#. module: real_estate_eg
+#: model_terms:ir.ui.view,arch_db:real_estate_eg.report_contract_document
+msgid ""
+"<br/>\n"
+"                                <strong>National ID:</strong>"
+msgstr ""
+"<br/>\n"
+"                                <strong>National ID:</strong>"
+
+#. module: real_estate_eg
+#: model_terms:ir.ui.view,arch_db:real_estate_eg.report_contract_document
+msgid ""
+"<br/>\n"
+"                                <strong>Passport number:</strong>"
+msgstr ""
+"<br/>\n"
+"                                <strong>Passport number:</strong>"
+
+#. module: real_estate_eg
+#: model_terms:ir.ui.view,arch_db:real_estate_eg.report_contract_document
+msgid ""
+"<br/>\n"
+"                                <strong>الرقم القومي:</strong>"
+msgstr ""
+"<br/>\n"
+"                                <strong>الرقم القومي:</strong>"
+
+#. module: real_estate_eg
+#: model_terms:ir.ui.view,arch_db:real_estate_eg.report_contract_document
+msgid ""
+"<br/>\n"
+"                                <strong>رقم جواز السفر:</strong>"
+msgstr ""
+"<br/>\n"
+"                                <strong>رقم جواز السفر:</strong>"
+
+#. module: real_estate_eg
+#: model_terms:ir.ui.view,arch_db:real_estate_eg.report_contract_document
+msgid ""
+"<br/>\n"
+"                            <strong>Area:</strong>"
+msgstr ""
+"<br/>\n"
+"                            <strong>Area:</strong>"
+
+#. module: real_estate_eg
+#: model_terms:ir.ui.view,arch_db:real_estate_eg.report_contract_document
+msgid ""
+"<br/>\n"
+"                            <strong>Contract date:</strong>"
+msgstr ""
+"<br/>\n"
+"                            <strong>Contract date:</strong>"
+
+#. module: real_estate_eg
+#: model_terms:ir.ui.view,arch_db:real_estate_eg.report_contract_document
+msgid ""
+"<br/>\n"
+"                            <strong>Maintenance deposit:</strong>"
+msgstr ""
+"<br/>\n"
+"                            <strong>Maintenance deposit:</strong>"
+
+#. module: real_estate_eg
+#: model_terms:ir.ui.view,arch_db:real_estate_eg.report_contract_document
+msgid ""
+"<br/>\n"
+"                            <strong>Project:</strong>"
+msgstr ""
+"<br/>\n"
+"                            <strong>Project:</strong>"
+
+#. module: real_estate_eg
+#: model_terms:ir.ui.view,arch_db:real_estate_eg.report_contract_document
+msgid ""
+"<br/>\n"
+"                            <strong>Type:</strong>"
+msgstr ""
+"<br/>\n"
+"                            <strong>Type:</strong>"
+
+#. module: real_estate_eg
+#: model_terms:ir.ui.view,arch_db:real_estate_eg.report_contract_document
+msgid ""
+"<br/>\n"
+"                            <strong>الدور:</strong>"
+msgstr ""
+"<br/>\n"
+"                            <strong>الدور:</strong>"
+
+#. module: real_estate_eg
+#: model_terms:ir.ui.view,arch_db:real_estate_eg.report_contract_document
+msgid ""
+"<br/>\n"
+"                            <strong>المساحة:</strong>"
+msgstr ""
+"<br/>\n"
+"                            <strong>المساحة:</strong>"
+
+#. module: real_estate_eg
+#: model_terms:ir.ui.view,arch_db:real_estate_eg.report_contract_document
+msgid ""
+"<br/>\n"
+"                            <strong>المشروع:</strong>"
+msgstr ""
+"<br/>\n"
+"                            <strong>المشروع:</strong>"
+
+#. module: real_estate_eg
+#: model_terms:ir.ui.view,arch_db:real_estate_eg.report_contract_document
+msgid ""
+"<br/>\n"
+"                            <strong>المقدم:</strong>"
+msgstr ""
+"<br/>\n"
+"                            <strong>المقدم:</strong>"
+
+#. module: real_estate_eg
+#: model_terms:ir.ui.view,arch_db:real_estate_eg.report_contract_document
+msgid ""
+"<br/>\n"
+"                            <strong>النوع:</strong>"
+msgstr ""
+"<br/>\n"
+"                            <strong>النوع:</strong>"
+
+#. module: real_estate_eg
+#: model_terms:ir.ui.view,arch_db:real_estate_eg.report_contract_document
+msgid ""
+"<br/>\n"
+"                            <strong>تاريخ العقد:</strong>"
+msgstr ""
+"<br/>\n"
+"                            <strong>تاريخ العقد:</strong>"
+
+#. module: real_estate_eg
+#: model_terms:ir.ui.view,arch_db:real_estate_eg.report_contract_document
+msgid ""
+"<br/>\n"
+"                            <strong>عدد الأقساط:</strong>"
+msgstr ""
+"<br/>\n"
+"                            <strong>عدد الأقساط:</strong>"
+
+#. module: real_estate_eg
+#: model_terms:ir.ui.view,arch_db:real_estate_eg.report_contract_document
+msgid ""
+"<br/>\n"
+"                            <strong>وديعة الصيانة:</strong>"
+msgstr ""
+"<br/>\n"
+"                            <strong>وديعة الصيانة:</strong>"
+
+#. module: real_estate_eg
+#: model_terms:ir.ui.view,arch_db:real_estate_eg.report_contract_document
+msgid "<strong>Buyer:</strong>"
+msgstr "<strong>Buyer:</strong>"
+
+#. module: real_estate_eg
+#: model_terms:ir.ui.view,arch_db:real_estate_eg.report_contract_document
+msgid ""
+"<strong>Buyer</strong>\n"
+"                            <br/>\n"
+"                            Signature:"
+msgstr ""
+"<strong>Buyer</strong>\n"
+"                            <br/>\n"
+"                            Signature:"
+
+#. module: real_estate_eg
+#: model_terms:ir.ui.view,arch_db:real_estate_eg.report_contract_document
+msgid "<strong>Contract price:</strong>"
+msgstr "<strong>Contract price:</strong>"
+
+#. module: real_estate_eg
+#: model_terms:ir.ui.view,arch_db:real_estate_eg.report_contract_document
+msgid "<strong>Payment plan:</strong>"
+msgstr "<strong>Payment plan:</strong>"
+
+#. module: real_estate_eg
+#: model_terms:ir.ui.view,arch_db:real_estate_eg.report_contract_document
+msgid "<strong>Reference:</strong>"
+msgstr "<strong>Reference:</strong>"
+
+#. module: real_estate_eg
+#: model_terms:ir.ui.view,arch_db:real_estate_eg.report_contract_document
+msgid "<strong>Sales agent:</strong>"
+msgstr "<strong>Sales agent:</strong>"
+
+#. module: real_estate_eg
+#: model_terms:ir.ui.view,arch_db:real_estate_eg.report_contract_document
+msgid "<strong>Seller:</strong>"
+msgstr "<strong>Seller:</strong>"
+
+#. module: real_estate_eg
+#: model_terms:ir.ui.view,arch_db:real_estate_eg.report_contract_document
+msgid ""
+"<strong>Seller</strong>\n"
+"                            <br/>\n"
+"                            Signature:"
+msgstr ""
+"<strong>Seller</strong>\n"
+"                            <br/>\n"
+"                            Signature:"
+
+#. module: real_estate_eg
+#: model_terms:ir.ui.view,arch_db:real_estate_eg.report_contract_document
+msgid "<strong>Unit code:</strong>"
+msgstr "<strong>Unit code:</strong>"
+
+#. module: real_estate_eg
+#: model_terms:ir.ui.view,arch_db:real_estate_eg.report_contract_document
+msgid "<strong>البائع:</strong>"
+msgstr "<strong>البائع:</strong>"
+
+#. module: real_estate_eg
+#: model_terms:ir.ui.view,arch_db:real_estate_eg.report_contract_document
+msgid ""
+"<strong>البائع</strong>\n"
+"                            <br/>\n"
+"                            التوقيع:"
+msgstr ""
+"<strong>البائع</strong>\n"
+"                            <br/>\n"
+"                            التوقيع:"
+
+#. module: real_estate_eg
+#: model_terms:ir.ui.view,arch_db:real_estate_eg.report_contract_document
+msgid "<strong>المشتري:</strong>"
+msgstr "<strong>المشتري:</strong>"
+
+#. module: real_estate_eg
+#: model_terms:ir.ui.view,arch_db:real_estate_eg.report_contract_document
+msgid ""
+"<strong>المشتري</strong>\n"
+"                            <br/>\n"
+"                            التوقيع:"
+msgstr ""
+"<strong>المشتري</strong>\n"
+"                            <br/>\n"
+"                            التوقيع:"
+
+#. module: real_estate_eg
+#: model_terms:ir.ui.view,arch_db:real_estate_eg.report_contract_document
+msgid "<strong>رقم العقد:</strong>"
+msgstr "<strong>رقم العقد:</strong>"
+
+#. module: real_estate_eg
+#: model_terms:ir.ui.view,arch_db:real_estate_eg.report_contract_document
+msgid "<strong>سعر العقد:</strong>"
+msgstr "<strong>سعر العقد:</strong>"
+
+#. module: real_estate_eg
+#: model_terms:ir.ui.view,arch_db:real_estate_eg.report_contract_document
+msgid "<strong>كود الوحدة:</strong>"
+msgstr "<strong>كود الوحدة:</strong>"
+
+#. module: real_estate_eg
+#: model_terms:ir.ui.view,arch_db:real_estate_eg.report_contract_document
+msgid "<strong>مندوب المبيعات:</strong>"
+msgstr "<strong>مندوب المبيعات:</strong>"
+
+#. module: real_estate_eg
+#: model_terms:ir.ui.view,arch_db:real_estate_eg.report_contract_document
+msgid "<strong>نظام السداد:</strong>"
+msgstr "<strong>نظام السداد:</strong>"
+
+#. module: real_estate_eg
+#. odoo-python
+#: code:addons/real_estate_eg/models/real_estate_plan_template.py:0
+msgid "A 100% down payment leaves nothing for the installments."
+msgstr "دفعة مقدمة بنسبة 100% لا تترك شيئًا للأقساط."
+
+#. module: real_estate_eg
+#: model_terms:ir.ui.view,arch_db:real_estate_eg.real_estate_unit_import_view_form
+msgid ""
+"A <b>.csv</b> (UTF-8, comma separated) or <b>.xlsx</b> file (first sheet).\n"
+"                    Row 1 holds the column names:\n"
+"                    <code>code, project_code, unit_type, area, list_price</code> (required),\n"
+"                    <code>bedrooms, floor</code> (optional)."
+msgstr ""
+"ملف <b>.csv</b> (بترميز UTF-8 ومفصول بفواصل) أو ملف <b>.xlsx</b> (الورقة الأولى).\n"
+"يحتوي الصف 1 على أسماء الأعمدة:\n"
+"<code>code, project_code, unit_type, area, list_price</code> (إلزامية)،\n"
+"<code>bedrooms, floor</code> (اختيارية)."
+
+#. module: real_estate_eg
+#. odoo-python
+#: code:addons/real_estate_eg/models/real_estate_cheque.py:0
+msgid "A cheque cannot go from %(old)s to %(new)s."
+msgstr "لا يمكن تغيير حالة الشيك من «%(old)s» إلى «%(new)s»."
+
+#. module: real_estate_eg
+#: model:ir.model.constraint,message:real_estate_eg.constraint_real_estate_cheque_amount_positive
+msgid "A cheque must have an amount above 0."
+msgstr "يجب أن يكون مبلغ الشيك أكبر من صفر."
+
+#. module: real_estate_eg
+#. odoo-python
+#: code:addons/real_estate_eg/models/real_estate_reservation.py:0
+msgid "A contract is created only from a reserved reservation."
+msgstr "يُنشأ العقد فقط من حجز تم تثبيته."
+
+#. module: real_estate_eg
+#: model_terms:ir.ui.view,arch_db:real_estate_eg.res_config_settings_view_form
+msgid "A contract with a line more than this many days past due is flagged at risk."
+msgstr "يُعلَّم العقد بأنه معرّض للخطر إذا تأخر أحد بنوده أكثر من هذا العدد من الأيام."
+
+#. module: real_estate_eg
+#. odoo-python
+#: code:addons/real_estate_eg/models/real_estate_contract.py:0
+msgid "A delivered or closed contract cannot be cancelled."
+msgstr "لا يمكن إلغاء عقد تم تسليمه أو إغلاقه."
+
+#. module: real_estate_eg
+#. odoo-python
+#: code:addons/real_estate_eg/models/real_estate_contract.py:0
+msgid "A foreign customer needs a passport number."
+msgstr "يلزم رقم جواز السفر للعميل الأجنبي."
+
+#. module: real_estate_eg
+#: model_terms:real.estate.project,portal_description:real_estate_eg.demo_project_hnc
+msgid "A gated compound of apartments and duplexes around a central park in New Cairo: 18 buildings on 42 feddans, a club house, schools and a commercial strip."
+msgstr "كمبوند مغلق من الشقق والدوبلكسات حول حديقة مركزية في القاهرة الجديدة: 18 عمارة على 42 فدانًا، مع نادٍ اجتماعي ومدارس ومنطقة تجارية."
+
+#. module: real_estate_eg
+#: model_terms:ir.ui.view,arch_db:real_estate_eg.res_config_settings_view_form
+msgid "A line is overdue once it is unpaid this many days after its effective due date."
+msgstr "يصبح البند متأخرًا إذا ظل غير مدفوع هذا العدد من الأيام بعد تاريخ استحقاقه الفعلي."
+
+#. module: real_estate_eg
+#: model_terms:ir.ui.view,arch_db:real_estate_eg.res_config_settings_view_form
+msgid "A line's total late fee never exceeds this percent of its amount."
+msgstr "لا يتجاوز إجمالي غرامة التأخير على البند هذه النسبة من مبلغه."
+
+#. module: real_estate_eg
+#: model:ir.model.constraint,message:real_estate_eg.constraint_real_estate_plan_template_code_company_unique
+msgid "A plan code must be unique within its company."
+msgstr "لا يمكن تكرار كود الخطة داخل الشركة نفسها."
+
+#. module: real_estate_eg
+#. odoo-python
+#: code:addons/real_estate_eg/models/real_estate_plan_template.py:0
+msgid "A plan with no installments needs a 100% down payment."
+msgstr "الخطة التي ليس لها أقساط تحتاج إلى دفعة مقدمة بنسبة 100%."
+
+#. module: real_estate_eg
+#: model:ir.model.constraint,message:real_estate_eg.constraint_real_estate_project_code_company_unique
+msgid "A project code must be unique within its company."
+msgstr "لا يمكن تكرار كود المشروع داخل الشركة نفسها."
+
+#. module: real_estate_eg
+#. odoo-python
+#: code:addons/real_estate_eg/models/real_estate_reservation.py:0
+msgid "A reservation cannot go from %(old)s to %(new)s."
+msgstr "لا يمكن تغيير حالة الحجز من «%(old)s» إلى «%(new)s»."
+
+#. module: real_estate_eg
+#: model:ir.model.constraint,message:real_estate_eg.constraint_real_estate_installment_amount_positive
+msgid "A schedule line must have an amount above 0."
+msgstr "يجب أن يكون مبلغ بند السداد أكبر من صفر."
+
+#. module: real_estate_eg
+#: model:ir.model.constraint,message:real_estate_eg.constraint_real_estate_unit_code_company_unique
+msgid "A unit code must be unique within its company."
+msgstr "لا يمكن تكرار كود الوحدة داخل الشركة نفسها."
+
+#. module: real_estate_eg
+#: model_terms:ir.ui.view,arch_db:real_estate_eg.real_estate_unit_import_view_form
+msgid ""
+"A unit whose code already exists in this company is updated; a new\n"
+"                        code creates a unit. Importing the same file again creates nothing."
+msgstr "إذا كان كود الوحدة موجودًا بالفعل في هذه الشركة تُحدَّث الوحدة، والكود الجديد يُنشئ وحدة جديدة. واستيراد الملف نفسه مرة أخرى لا يُنشئ شيئًا."
+
+#. module: real_estate_eg
+#. odoo-python
+#: code:addons/real_estate_eg/models/real_estate_contract.py:0
+msgid "A written reason is required."
+msgstr "يرجى كتابة سبب الإلغاء."
+
+#. module: real_estate_eg
+#: model_terms:ir.ui.view,arch_db:real_estate_eg.res_config_settings_view_form
+msgid "Accounting"
+msgstr "المحاسبة"
+
+#. module: real_estate_eg
+#: model:ir.model.fields,field_description:real_estate_eg.field_real_estate_installment__late_fee_accrued
+msgid "Accrued Late Fee (unrounded)"
+msgstr "غرامة التأخير المستحقة (بدون تقريب)"
+
+#. module: real_estate_eg
+#: model:ir.model.fields,field_description:real_estate_eg.field_real_estate_contract__late_fee_accrued
+msgid "Accrued Late Fees"
+msgstr "غرامات التأخير المستحقة"
+
+#. module: real_estate_eg
+#: model:ir.model.fields,field_description:real_estate_eg.field_real_estate_cheque__message_needaction model:ir.model.fields,field_description:real_estate_eg.field_real_estate_contract__message_needaction model:ir.model.fields,field_description:real_estate_eg.field_real_estate_reservation__message_needaction
+msgid "Action Needed"
+msgstr "إجراء مطلوب"
+
+#. module: real_estate_eg
+#: model:ir.model.fields,field_description:real_estate_eg.field_real_estate_plan_template__active model:ir.model.fields,field_description:real_estate_eg.field_real_estate_project__active model:ir.model.fields,field_description:real_estate_eg.field_real_estate_unit__active
+msgid "Active"
+msgstr "نشط"
+
+#. module: real_estate_eg
+#: model:ir.model.fields,field_description:real_estate_eg.field_real_estate_contract__activity_ids model:ir.model.fields,field_description:real_estate_eg.field_real_estate_reservation__activity_ids
+msgid "Activities"
+msgstr "الأنشطة"
+
+#. module: real_estate_eg
+#: model:ir.model.fields,field_description:real_estate_eg.field_real_estate_contract__activity_exception_decoration model:ir.model.fields,field_description:real_estate_eg.field_real_estate_reservation__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "زخرفة استثناء النشاط"
+
+#. module: real_estate_eg
+#: model:ir.model.fields,field_description:real_estate_eg.field_real_estate_contract__activity_state model:ir.model.fields,field_description:real_estate_eg.field_real_estate_reservation__activity_state
+msgid "Activity State"
+msgstr "حالة النشاط"
+
+#. module: real_estate_eg
+#: model:ir.model.fields,field_description:real_estate_eg.field_real_estate_contract__activity_type_icon model:ir.model.fields,field_description:real_estate_eg.field_real_estate_reservation__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "أيقونة نوع النشاط"
+
+#. module: real_estate_eg
+#: model:ir.model.fields.selection,name:real_estate_eg.selection__real_estate_reservation__state__agent_confirmed
+msgid "Agent Confirmed"
+msgstr "أكّده المندوب"
+
+#. module: real_estate_eg
+#: model:ir.model.fields,field_description:real_estate_eg.field_real_estate_installment__aging_bucket model_terms:ir.ui.view,arch_db:real_estate_eg.real_estate_installment_view_search
+msgid "Aging Bucket"
+msgstr "شريحة التأخير"
+
+#. module: real_estate_eg
+#: model:ir.model.fields,field_description:real_estate_eg.field_real_estate_cheque__amount model:ir.model.fields,field_description:real_estate_eg.field_real_estate_installment__amount
+msgid "Amount"
+msgstr "المبلغ"
+
+#. module: real_estate_eg
+#: model:ir.model.fields,field_description:real_estate_eg.field_real_estate_reservation__amount_received
+msgid "Amount Received"
+msgstr "المبلغ المستلم"
+
+#. module: real_estate_eg
+#: model_terms:ir.ui.view,arch_db:real_estate_eg.report_contract_document
+msgid "Amount<br/><span class=\"o_re_ar\" dir=\"rtl\">المبلغ</span>"
+msgstr "Amount<br/><span class=\"o_re_ar\" dir=\"rtl\">المبلغ</span>"
+
+#. module: real_estate_eg
+#. odoo-python
+#: code:addons/real_estate_eg/models/real_estate_contract.py:0
+msgid "An Egyptian customer needs a national ID."
+msgstr "يلزم الرقم القومي للعميل المصري."
+
+#. module: real_estate_eg
+#: model:ir.model.fields.selection,name:real_estate_eg.selection__real_estate_plan_template__frequency__annual
+msgid "Annual"
+msgstr "سنوي"
+
+#. module: real_estate_eg
+#: model_terms:ir.ui.view,arch_db:real_estate_eg.real_estate_schedule_generate_view_form
+msgid "Any schedule already on this contract is replaced."
+msgstr "سيُستبدل أي جدول سداد موجود على هذا العقد."
+
+#. module: real_estate_eg
+#: model:ir.model.fields.selection,name:real_estate_eg.selection__real_estate_unit__unit_type__apartment
+msgid "Apartment"
+msgstr "شقة"
+
+#. module: real_estate_eg
+#: model_terms:ir.ui.view,arch_db:real_estate_eg.real_estate_plan_template_view_search model_terms:ir.ui.view,arch_db:real_estate_eg.real_estate_project_view_search model_terms:ir.ui.view,arch_db:real_estate_eg.real_estate_unit_view_search
+msgid "Archived"
+msgstr "مؤرشف"
+
+#. module: real_estate_eg
+#: model:ir.model.fields,field_description:real_estate_eg.field_real_estate_unit__area
+msgid "Area (m²)"
+msgstr "المساحة (م²)"
+
+#. module: real_estate_eg
+#: model:ir.model.fields,field_description:real_estate_eg.field_real_estate_contract__at_risk model_terms:ir.ui.view,arch_db:real_estate_eg.real_estate_contract_view_form model_terms:ir.ui.view,arch_db:real_estate_eg.real_estate_contract_view_search
+msgid "At Risk"
+msgstr "معرّض للخطر"
+
+#. module: real_estate_eg
+#: model_terms:ir.ui.view,arch_db:real_estate_eg.res_config_settings_view_form
+msgid "At Risk After"
+msgstr "معرّض للخطر بعد"
+
+#. module: real_estate_eg
+#: model:ir.model.fields,field_description:real_estate_eg.field_res_company__re_at_risk_days model:ir.model.fields,field_description:real_estate_eg.field_res_config_settings__re_at_risk_days
+msgid "At Risk After (days)"
+msgstr "معرّض للخطر بعد (أيام)"
+
+#. module: real_estate_eg
+#: model:ir.model.fields.selection,name:real_estate_eg.selection__real_estate_plan_template__maintenance_due__delivery
+msgid "At delivery"
+msgstr "عند التسليم"
+
+#. module: real_estate_eg
+#: model:ir.model.fields.selection,name:real_estate_eg.selection__real_estate_plan_template__maintenance_due__signing
+msgid "At signing"
+msgstr "عند التوقيع"
+
+#. module: real_estate_eg
+#: model:ir.actions.act_window,name:real_estate_eg.real_estate_contract_action_at_risk model:ir.ui.menu,name:real_estate_eg.real_estate_contract_at_risk_menu
+msgid "At-Risk Contracts"
+msgstr "العقود المعرّضة للخطر"
+
+#. module: real_estate_eg
+#: model:ir.model.fields,field_description:real_estate_eg.field_real_estate_cheque__message_attachment_count model:ir.model.fields,field_description:real_estate_eg.field_real_estate_contract__message_attachment_count model:ir.model.fields,field_description:real_estate_eg.field_real_estate_reservation__message_attachment_count
+msgid "Attachment Count"
+msgstr "عدد المرفقات"
+
+#. module: real_estate_eg
+#: model:ir.model.fields.selection,name:real_estate_eg.selection__real_estate_unit__state__available model_terms:ir.ui.view,arch_db:real_estate_eg.real_estate_unit_view_search
+msgid "Available"
+msgstr "متاحة"
+
+#. module: real_estate_eg
+#: model:ir.model.fields,field_description:real_estate_eg.field_real_estate_cheque__bank_name model_terms:ir.ui.view,arch_db:real_estate_eg.real_estate_cheque_view_search
+msgid "Bank"
+msgstr "البنك"
+
+#. module: real_estate_eg
+#: model:ir.model.fields,field_description:real_estate_eg.field_real_estate_unit__bedrooms
+msgid "Bedrooms"
+msgstr "غرف النوم"
+
+#. module: real_estate_eg
+#: model:ir.model,name:real_estate_eg.model_report_real_estate_eg_report_contract
+msgid "Bilingual Contract Report"
+msgstr "تقرير العقد ثنائي اللغة"
+
+#. module: real_estate_eg
+#: model_terms:ir.ui.view,arch_db:real_estate_eg.real_estate_contract_view_form
+msgid "Bill Late Fees"
+msgstr "فوترة غرامات التأخير"
+
+#. module: real_estate_eg
+#: model_terms:ir.ui.view,arch_db:real_estate_eg.real_estate_contract_view_form
+msgid "Billed Late Fee"
+msgstr "غرامة التأخير المفوترة"
+
+#. module: real_estate_eg
+#: model:ir.model.fields,field_description:real_estate_eg.field_real_estate_installment__late_fee_billed
+msgid "Billed Late Fee (unrounded)"
+msgstr "غرامة التأخير المفوترة (بدون تقريب)"
+
+#. module: real_estate_eg
+#: model:ir.model.fields.selection,name:real_estate_eg.selection__real_estate_cheque__state__bounced model_terms:ir.ui.view,arch_db:real_estate_eg.real_estate_cheque_view_form model_terms:ir.ui.view,arch_db:real_estate_eg.real_estate_cheque_view_search
+msgid "Bounced"
+msgstr "مرتجع"
+
+#. module: real_estate_eg
+#: model_terms:ir.ui.view,arch_db:real_estate_eg.real_estate_contract_view_form
+msgid "Cancel"
+msgstr "إلغاء"
+
+#. module: real_estate_eg
+#. odoo-python
+#: code:addons/real_estate_eg/models/real_estate_contract.py:0 model_terms:ir.ui.view,arch_db:real_estate_eg.real_estate_contract_cancel_view_form
+msgid "Cancel Contract"
+msgstr "إلغاء العقد"
+
+#. module: real_estate_eg
+#: model:ir.model.fields,field_description:real_estate_eg.field_real_estate_contract__cancel_reason
+msgid "Cancel Reason"
+msgstr "سبب الإلغاء"
+
+#. module: real_estate_eg
+#: model:ir.model,name:real_estate_eg.model_real_estate_contract_cancel
+msgid "Cancel a Confirmed Contract"
+msgstr "إلغاء عقد مؤكد"
+
+#. module: real_estate_eg
+#: model_terms:ir.ui.view,arch_db:real_estate_eg.real_estate_contract_view_form
+msgid "Cancellation"
+msgstr "الإلغاء"
+
+#. module: real_estate_eg
+#: model_terms:ir.ui.view,arch_db:real_estate_eg.res_config_settings_view_form
+msgid "Cancellation Retention"
+msgstr "نسبة الاحتجاز عند الإلغاء"
+
+#. module: real_estate_eg
+#: model:ir.model.fields,field_description:real_estate_eg.field_res_company__re_retention_percent model:ir.model.fields,field_description:real_estate_eg.field_res_config_settings__re_retention_percent
+msgid "Cancellation Retention (%)"
+msgstr "نسبة الاحتجاز عند الإلغاء (%)"
+
+#. module: real_estate_eg
+#. odoo-python
+#: code:addons/real_estate_eg/models/real_estate_installment.py:0
+msgid "Cancellation of %s"
+msgstr "إلغاء %s"
+
+#. module: real_estate_eg
+#: model:ir.model.fields.selection,name:real_estate_eg.selection__real_estate_contract__state__cancelled model:ir.model.fields.selection,name:real_estate_eg.selection__real_estate_installment__state__cancelled model_terms:ir.ui.view,arch_db:real_estate_eg.real_estate_contract_view_search
+msgid "Cancelled"
+msgstr "ملغي"
+
+#. module: real_estate_eg
+#: model:ir.model.fields.selection,name:real_estate_eg.selection__real_estate_unit__unit_type__chalet
+msgid "Chalet"
+msgstr "شاليه"
+
+#. module: real_estate_eg
+#: model_terms:real.estate.project,portal_description:real_estate_eg.demo_project_pss
+msgid "Chalets and twin houses on the North Coast, first row on a private beach, with pools and a marina walk."
+msgstr "شاليهات وتوين هاوس في الساحل الشمالي، صف أول على شاطئ خاص، مع حمامات سباحة وممشى على المارينا."
+
+#. module: real_estate_eg
+#: model:ir.model.fields,field_description:real_estate_eg.field_real_estate_contract__cheque_count
+msgid "Cheque Count"
+msgstr "عدد الشيكات"
+
+#. module: real_estate_eg
+#: model:ir.model.fields,field_description:real_estate_eg.field_real_estate_cheque__date
+msgid "Cheque Date"
+msgstr "تاريخ الشيك"
+
+#. module: real_estate_eg
+#: model:ir.model.fields,field_description:real_estate_eg.field_real_estate_cheque__name
+msgid "Cheque Number"
+msgstr "رقم الشيك"
+
+#. module: real_estate_eg
+#: model:ir.actions.act_window,name:real_estate_eg.real_estate_cheque_action model:ir.model.fields,field_description:real_estate_eg.field_real_estate_installment__cheque_ids model:ir.ui.menu,name:real_estate_eg.real_estate_cheque_menu model_terms:ir.ui.view,arch_db:real_estate_eg.real_estate_contract_view_form
+msgid "Cheques"
+msgstr "الشيكات"
+
+#. module: real_estate_eg
+#. odoo-python
+#: code:addons/real_estate_eg/models/real_estate_cheque.py:0
+msgid "Cheques are recorded only on confirmed or delivered contracts."
+msgstr "تُسجَّل الشيكات على العقود المؤكدة أو التي تم تسليمها فقط."
+
+#. module: real_estate_eg
+#: model:ir.ui.menu,name:real_estate_eg.real_estate_cheque_to_deposit_menu
+msgid "Cheques to Deposit"
+msgstr "شيكات للإيداع"
+
+#. module: real_estate_eg
+#: model:ir.model.fields.selection,name:real_estate_eg.selection__real_estate_cheque__state__cleared model_terms:ir.ui.view,arch_db:real_estate_eg.real_estate_cheque_view_form
+msgid "Cleared"
+msgstr "تم التحصيل"
+
+#. module: real_estate_eg
+#: model:ir.model.fields.selection,name:real_estate_eg.selection__real_estate_contract__state__closed
+msgid "Closed"
+msgstr "مغلق"
+
+#. module: real_estate_eg
+#: model:ir.model.fields,field_description:real_estate_eg.field_real_estate_plan_template__code model:ir.model.fields,field_description:real_estate_eg.field_real_estate_project__code model:ir.model.fields,field_description:real_estate_eg.field_real_estate_unit__code
+msgid "Code"
+msgstr "الكود"
+
+#. module: real_estate_eg
+#: model:ir.ui.menu,name:real_estate_eg.real_estate_collections_menu model_terms:ir.ui.view,arch_db:real_estate_eg.res_config_settings_view_form
+msgid "Collections"
+msgstr "التحصيل"
+
+#. module: real_estate_eg
+#: model:res.groups,name:real_estate_eg.group_real_estate_collections
+msgid "Collections Officer"
+msgstr "مسؤول التحصيل"
+
+#. module: real_estate_eg
+#. odoo-python
+#: code:addons/real_estate_eg/wizard/real_estate_unit_import.py:0
+msgid "Columns must be separated by commas, not semicolons."
+msgstr "يجب فصل الأعمدة بفواصل (,) وليس بفواصل منقوطة (;)."
+
+#. module: real_estate_eg
+#: model:ir.model,name:real_estate_eg.model_res_company
+msgid "Companies"
+msgstr "الشركات"
+
+#. module: real_estate_eg
+#: model:ir.model.fields,field_description:real_estate_eg.field_real_estate_cheque__company_id model:ir.model.fields,field_description:real_estate_eg.field_real_estate_contract__company_id model:ir.model.fields,field_description:real_estate_eg.field_real_estate_installment__company_id model:ir.model.fields,field_description:real_estate_eg.field_real_estate_plan_template__company_id model:ir.model.fields,field_description:real_estate_eg.field_real_estate_project__company_id model:ir.model.fields,field_description:real_estate_eg.field_real_estate_reservation__company_id model:ir.model.fields,field_description:real_estate_eg.field_real_estate_schedule_generate__company_id model:ir.model.fields,field_description:real_estate_eg.field_real_estate_unit__company_id
+msgid "Company"
+msgstr "الشركة"
+
+#. module: real_estate_eg
+#: model:ir.model,name:real_estate_eg.model_res_config_settings
+msgid "Config Settings"
+msgstr "إعدادات التهيئة"
+
+#. module: real_estate_eg
+#: model:ir.ui.menu,name:real_estate_eg.real_estate_config_menu
+msgid "Configuration"
+msgstr "التهيئة"
+
+#. module: real_estate_eg
+#: model_terms:ir.ui.view,arch_db:real_estate_eg.real_estate_contract_view_form
+msgid "Confirm"
+msgstr "تأكيد"
+
+#. module: real_estate_eg
+#: model_terms:ir.ui.view,arch_db:real_estate_eg.real_estate_reservation_view_form
+msgid "Confirm Request"
+msgstr "تأكيد الطلب"
+
+#. module: real_estate_eg
+#: model:ir.model.fields,field_description:real_estate_eg.field_real_estate_contract__confirmation_date
+msgid "Confirmation Date"
+msgstr "تاريخ التأكيد"
+
+#. module: real_estate_eg
+#: model:ir.model.fields.selection,name:real_estate_eg.selection__real_estate_contract__state__confirmed model_terms:ir.ui.view,arch_db:real_estate_eg.real_estate_contract_view_search
+msgid "Confirmed"
+msgstr "مؤكد"
+
+#. module: real_estate_eg
+#: model:ir.model,name:real_estate_eg.model_res_partner
+msgid "Contact"
+msgstr "جهة الاتصال"
+
+#. module: real_estate_eg
+#: model:ir.model.fields,field_description:real_estate_eg.field_real_estate_cheque__contract_id model:ir.model.fields,field_description:real_estate_eg.field_real_estate_contract_cancel__contract_id model:ir.model.fields,field_description:real_estate_eg.field_real_estate_installment__contract_id model:ir.model.fields,field_description:real_estate_eg.field_real_estate_reservation__contract_id model:ir.model.fields,field_description:real_estate_eg.field_real_estate_schedule_generate__contract_id model_terms:ir.ui.view,arch_db:real_estate_eg.real_estate_cheque_view_search model_terms:ir.ui.view,arch_db:real_estate_eg.real_estate_installment_view_search
+msgid "Contract"
+msgstr "العقد"
+
+#. module: real_estate_eg
+#: model:ir.actions.report,name:real_estate_eg.action_report_contract
+msgid "Contract (Arabic / English)"
+msgstr "العقد (عربي / إنجليزي)"
+
+#. module: real_estate_eg
+#: model_terms:ir.ui.view,arch_db:real_estate_eg.real_estate_installment_view_search
+msgid "Contract At Risk"
+msgstr "عقد معرّض للخطر"
+
+#. module: real_estate_eg
+#: model:ir.model.fields,field_description:real_estate_eg.field_real_estate_contract__date
+msgid "Contract Date"
+msgstr "تاريخ العقد"
+
+#. module: real_estate_eg
+#: model:ir.actions.act_window,name:real_estate_eg.real_estate_contract_action model:ir.model.fields,field_description:real_estate_eg.field_real_estate_unit__contract_ids model:ir.ui.menu,name:real_estate_eg.real_estate_contract_menu
+msgid "Contracts"
+msgstr "العقود"
+
+#. module: real_estate_eg
+#: model:ir.model.fields.selection,name:real_estate_eg.selection__real_estate_reservation__state__converted
+msgid "Converted"
+msgstr "تحوّل إلى عقد"
+
+#. module: real_estate_eg
+#: model_terms:ir.ui.view,arch_db:real_estate_eg.real_estate_reservation_view_form
+msgid "Create Contract"
+msgstr "إنشاء العقد"
+
+#. module: real_estate_eg
+#: model:ir.model.fields,field_description:real_estate_eg.field_real_estate_cheque__create_uid model:ir.model.fields,field_description:real_estate_eg.field_real_estate_contract__create_uid model:ir.model.fields,field_description:real_estate_eg.field_real_estate_contract_cancel__create_uid model:ir.model.fields,field_description:real_estate_eg.field_real_estate_installment__create_uid model:ir.model.fields,field_description:real_estate_eg.field_real_estate_plan_template__create_uid model:ir.model.fields,field_description:real_estate_eg.field_real_estate_project__create_uid model:ir.model.fields,field_description:real_estate_eg.field_real_estate_reservation__create_uid model:ir.model.fields,field_description:real_estate_eg.field_real_estate_schedule_generate__create_uid model:ir.model.fields,field_description:real_estate_eg.field_real_estate_unit__create_uid model:ir.model.fields,field_description:real_estate_eg.field_real_estate_unit_import__create_uid
+msgid "Created by"
+msgstr "أنشئ بواسطة"
+
+#. module: real_estate_eg
+#: model:ir.model.fields,field_description:real_estate_eg.field_real_estate_cheque__create_date model:ir.model.fields,field_description:real_estate_eg.field_real_estate_contract__create_date model:ir.model.fields,field_description:real_estate_eg.field_real_estate_contract_cancel__create_date model:ir.model.fields,field_description:real_estate_eg.field_real_estate_installment__create_date model:ir.model.fields,field_description:real_estate_eg.field_real_estate_plan_template__create_date model:ir.model.fields,field_description:real_estate_eg.field_real_estate_project__create_date model:ir.model.fields,field_description:real_estate_eg.field_real_estate_reservation__create_date model:ir.model.fields,field_description:real_estate_eg.field_real_estate_schedule_generate__create_date model:ir.model.fields,field_description:real_estate_eg.field_real_estate_unit__create_date model:ir.model.fields,field_description:real_estate_eg.field_real_estate_unit_import__create_date
+msgid "Created on"
+msgstr "أنشئ في"
+
+#. module: real_estate_eg
+#: model:res.groups,comment:real_estate_eg.group_real_estate_agent
+msgid "Creates contracts for available units and their customers."
+msgstr "ينشئ العقود للوحدات المتاحة وعملائها."
+
+#. module: real_estate_eg
+#: model:ir.model.fields,field_description:real_estate_eg.field_real_estate_cheque__currency_id model:ir.model.fields,field_description:real_estate_eg.field_real_estate_contract__currency_id model:ir.model.fields,field_description:real_estate_eg.field_real_estate_installment__currency_id model:ir.model.fields,field_description:real_estate_eg.field_real_estate_project__currency_id model:ir.model.fields,field_description:real_estate_eg.field_real_estate_reservation__currency_id model:ir.model.fields,field_description:real_estate_eg.field_real_estate_unit__currency_id
+msgid "Currency"
+msgstr "العملة"
+
+#. module: real_estate_eg
+#: model:ir.model.fields,field_description:real_estate_eg.field_real_estate_cheque__partner_id model:ir.model.fields,field_description:real_estate_eg.field_real_estate_contract__partner_id model:ir.model.fields,field_description:real_estate_eg.field_real_estate_installment__partner_id model:ir.model.fields,field_description:real_estate_eg.field_real_estate_reservation__partner_id
+msgid "Customer"
+msgstr "العميل"
+
+#. module: real_estate_eg
+#. odoo-python
+#: code:addons/real_estate_eg/models/real_estate_installment.py:0 model_terms:ir.ui.view,arch_db:real_estate_eg.res_config_settings_view_form
+msgid "Customer Advances"
+msgstr "الدفعات المقدمة من العملاء"
+
+#. module: real_estate_eg
+#: model:ir.model.fields,field_description:real_estate_eg.field_res_company__re_advance_account_id model:ir.model.fields,field_description:real_estate_eg.field_res_config_settings__re_advance_account_id
+msgid "Customer Advances Account"
+msgstr "حساب الدفعات المقدمة من العملاء"
+
+#. module: real_estate_eg
+#: model_terms:ir.ui.view,arch_db:real_estate_eg.report_contract_document
+msgid "DRAFT: not for signature"
+msgstr "DRAFT: not for signature"
+
+#. module: real_estate_eg
+#: model:ir.model.fields,field_description:real_estate_eg.field_real_estate_installment__days_past_due
+msgid "Days Past Due"
+msgstr "أيام التأخير"
+
+#. module: real_estate_eg
+#: model_terms:ir.ui.view,arch_db:real_estate_eg.res_config_settings_view_form
+msgid "Days a confirmed or reserved reservation keeps its unit before it expires."
+msgstr "عدد الأيام التي تظل فيها الوحدة محجوزة للحجز المؤكد أو المثبَّت قبل انتهاء مهلته."
+
+#. module: real_estate_eg
+#: model_terms:ir.ui.view,arch_db:real_estate_eg.real_estate_contract_view_form
+msgid "Deliver"
+msgstr "تسليم"
+
+#. module: real_estate_eg
+#: model:ir.model.fields.selection,name:real_estate_eg.selection__real_estate_contract__state__delivered model:ir.model.fields.selection,name:real_estate_eg.selection__real_estate_unit__state__delivered model_terms:ir.ui.view,arch_db:real_estate_eg.real_estate_contract_view_search model_terms:ir.ui.view,arch_db:real_estate_eg.real_estate_unit_view_search
+msgid "Delivered"
+msgstr "تم التسليم"
+
+#. module: real_estate_eg
+#: model:ir.model.fields,field_description:real_estate_eg.field_real_estate_contract__delivery_date
+msgid "Delivery Date"
+msgstr "تاريخ التسليم"
+
+#. module: real_estate_eg
+#. odoo-python
+#: code:addons/real_estate_eg/demo/real_estate_demo.py:0
+msgid "Demo data needs a bank journal and Outstanding Receipts."
+msgstr "تحتاج البيانات التجريبية إلى دفتر يومية بنكي وحساب «المقبوضات المعلّقة»."
+
+#. module: real_estate_eg
+#: model_terms:ir.ui.view,arch_db:real_estate_eg.real_estate_cheque_view_form
+msgid "Deposit"
+msgstr "إيداع"
+
+#. module: real_estate_eg
+#: model:ir.model.fields.selection,name:real_estate_eg.selection__real_estate_cheque__state__deposited model_terms:ir.ui.view,arch_db:real_estate_eg.real_estate_cheque_view_search
+msgid "Deposited"
+msgstr "مودَع"
+
+#. module: real_estate_eg
+#: model_terms:ir.ui.view,arch_db:real_estate_eg.report_contract_document
+msgid "Description"
+msgstr "Description"
+
+#. module: real_estate_eg
+#: model_terms:ir.ui.view,arch_db:real_estate_eg.real_estate_contract_cancel_view_form model_terms:ir.ui.view,arch_db:real_estate_eg.real_estate_schedule_generate_view_form model_terms:ir.ui.view,arch_db:real_estate_eg.real_estate_unit_import_view_form
+msgid "Discard"
+msgstr "تجاهل"
+
+#. module: real_estate_eg
+#: model:ir.model.fields,field_description:real_estate_eg.field_real_estate_cheque__display_name model:ir.model.fields,field_description:real_estate_eg.field_real_estate_contract__display_name model:ir.model.fields,field_description:real_estate_eg.field_real_estate_contract_cancel__display_name model:ir.model.fields,field_description:real_estate_eg.field_real_estate_installment__display_name model:ir.model.fields,field_description:real_estate_eg.field_real_estate_plan_template__display_name model:ir.model.fields,field_description:real_estate_eg.field_real_estate_project__display_name model:ir.model.fields,field_description:real_estate_eg.field_real_estate_reservation__display_name model:ir.model.fields,field_description:real_estate_eg.field_real_estate_schedule_generate__display_name model:ir.model.fields,field_description:real_estate_eg.field_real_estate_unit__display_name model:ir.model.fields,field_description:real_estate_eg.field_real_estate_unit_import__display_name model:ir.model.fields,field_description:real_estate_eg.field_report_real_estate_eg_report_contract__display_name model:ir.model.fields,field_description:real_estate_eg.field_res_company__display_name model:ir.model.fields,field_description:real_estate_eg.field_res_config_settings__display_name model:ir.model.fields,field_description:real_estate_eg.field_res_partner__display_name
+msgid "Display Name"
+msgstr "الاسم المعروض"
+
+#. module: real_estate_eg
+#: model:ir.model.fields.selection,name:real_estate_eg.selection__real_estate_installment__line_type__down_payment model:product.template,name:real_estate_eg.product_down_payment_product_template
+msgid "Down Payment"
+msgstr "الدفعة المقدمة"
+
+#. module: real_estate_eg
+#: model:ir.model.fields,field_description:real_estate_eg.field_real_estate_plan_template__down_payment_percent
+msgid "Down Payment (%)"
+msgstr "الدفعة المقدمة (%)"
+
+#. module: real_estate_eg
+#: model_terms:ir.ui.view,arch_db:real_estate_eg.real_estate_unit_import_view_form
+msgid "Download a sample file"
+msgstr "تحميل ملف نموذجي"
+
+#. module: real_estate_eg
+#: model:ir.model.fields.selection,name:real_estate_eg.selection__real_estate_contract__state__draft model_terms:ir.ui.view,arch_db:real_estate_eg.real_estate_contract_view_search
+msgid "Draft"
+msgstr "مسودة"
+
+#. module: real_estate_eg
+#: model:ir.model.fields,field_description:real_estate_eg.field_real_estate_installment__date_due
+msgid "Due Date"
+msgstr "تاريخ الاستحقاق"
+
+#. module: real_estate_eg
+#: model:ir.actions.act_window,name:real_estate_eg.real_estate_installment_action_due model:ir.ui.menu,name:real_estate_eg.real_estate_installment_due_menu model_terms:ir.ui.view,arch_db:real_estate_eg.real_estate_installment_view_search
+msgid "Due This Month"
+msgstr "مستحق هذا الشهر"
+
+#. module: real_estate_eg
+#: model_terms:ir.ui.view,arch_db:real_estate_eg.report_contract_document
+msgid "Due date<br/><span class=\"o_re_ar\" dir=\"rtl\">تاريخ الاستحقاق</span>"
+msgstr "Due date<br/><span class=\"o_re_ar\" dir=\"rtl\">تاريخ الاستحقاق</span>"
+
+#. module: real_estate_eg
+#: model:ir.model.fields.selection,name:real_estate_eg.selection__real_estate_unit__unit_type__duplex
+msgid "Duplex"
+msgstr "دوبلكس"
+
+#. module: real_estate_eg
+#: model:ir.model.fields,field_description:real_estate_eg.field_real_estate_installment__date_effective_due
+msgid "Effective Due Date"
+msgstr "تاريخ الاستحقاق الفعلي"
+
+#. module: real_estate_eg
+#: model:ir.model.fields.selection,name:real_estate_eg.selection__res_partner__nationality__egyptian
+msgid "Egyptian"
+msgstr "مصري"
+
+#. module: real_estate_eg
+#: model:ir.model.fields,help:real_estate_eg.field_real_estate_plan_template__frequency
+msgid "Empty for a cash plan."
+msgstr "اتركه فارغًا لخطة الدفع الكاش."
+
+#. module: real_estate_eg
+#: model:ir.model.fields,field_description:real_estate_eg.field_real_estate_project__expected_delivery_date
+msgid "Expected Delivery Date"
+msgstr "تاريخ التسليم المتوقع"
+
+#. module: real_estate_eg
+#: model:ir.model.fields.selection,name:real_estate_eg.selection__real_estate_reservation__state__expired
+msgid "Expired"
+msgstr "منتهي"
+
+#. module: real_estate_eg
+#: model:ir.model.fields,field_description:real_estate_eg.field_real_estate_unit_import__file
+msgid "File"
+msgstr "الملف"
+
+#. module: real_estate_eg
+#: model:ir.model.fields,field_description:real_estate_eg.field_real_estate_unit_import__filename
+msgid "Filename"
+msgstr "اسم الملف"
+
+#. module: real_estate_eg
+#: model:ir.model.fields,field_description:real_estate_eg.field_real_estate_plan_template__first_installment_months
+msgid "First Installment After (months)"
+msgstr "أول قسط بعد (شهور)"
+
+#. module: real_estate_eg
+#: model:ir.model.fields,field_description:real_estate_eg.field_real_estate_unit__floor
+msgid "Floor"
+msgstr "الطابق"
+
+#. module: real_estate_eg
+#: model:ir.model.fields,field_description:real_estate_eg.field_real_estate_cheque__message_follower_ids model:ir.model.fields,field_description:real_estate_eg.field_real_estate_contract__message_follower_ids model:ir.model.fields,field_description:real_estate_eg.field_real_estate_reservation__message_follower_ids
+msgid "Followers"
+msgstr "المتابعون"
+
+#. module: real_estate_eg
+#: model:ir.model.fields,field_description:real_estate_eg.field_real_estate_cheque__message_partner_ids model:ir.model.fields,field_description:real_estate_eg.field_real_estate_contract__message_partner_ids model:ir.model.fields,field_description:real_estate_eg.field_real_estate_reservation__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "المتابعون (الشركاء)"
+
+#. module: real_estate_eg
+#: model:ir.model.fields,help:real_estate_eg.field_real_estate_contract__activity_type_icon model:ir.model.fields,help:real_estate_eg.field_real_estate_reservation__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr "أيقونة Font Awesome، مثل fa-tasks"
+
+#. module: real_estate_eg
+#: model:ir.model.fields.selection,name:real_estate_eg.selection__res_partner__nationality__foreign
+msgid "Foreign"
+msgstr "أجنبي"
+
+#. module: real_estate_eg
+#: model:ir.model.fields,field_description:real_estate_eg.field_real_estate_plan_template__frequency
+msgid "Frequency"
+msgstr "دورية الأقساط"
+
+#. module: real_estate_eg
+#: model_terms:ir.ui.view,arch_db:real_estate_eg.real_estate_schedule_generate_view_form
+msgid "Generate"
+msgstr "إنشاء"
+
+#. module: real_estate_eg
+#. odoo-python
+#: code:addons/real_estate_eg/models/real_estate_contract.py:0 model_terms:ir.ui.view,arch_db:real_estate_eg.real_estate_contract_view_form
+msgid "Generate Schedule"
+msgstr "إنشاء جدول السداد"
+
+#. module: real_estate_eg
+#: model:ir.model,name:real_estate_eg.model_real_estate_schedule_generate
+msgid "Generate a Payment Schedule"
+msgstr "إنشاء جدول سداد"
+
+#. module: real_estate_eg
+#. odoo-python
+#: code:addons/real_estate_eg/models/real_estate_contract.py:0
+msgid "Generate the schedule first."
+msgstr "أنشئ جدول السداد أولًا."
+
+#. module: real_estate_eg
+#: model_terms:ir.ui.view,arch_db:real_estate_eg.res_config_settings_view_form
+msgid "Grace Period"
+msgstr "فترة السماح"
+
+#. module: real_estate_eg
+#: model:ir.model.fields,field_description:real_estate_eg.field_res_company__re_grace_days model:ir.model.fields,field_description:real_estate_eg.field_res_config_settings__re_grace_days
+msgid "Grace Period (days)"
+msgstr "فترة السماح (أيام)"
+
+#. module: real_estate_eg
+#. odoo-python
+#: code:addons/real_estate_eg/models/res_company.py:0
+msgid "Grace and at-risk days cannot be negative."
+msgstr "لا يمكن أن تكون أيام فترة السماح أو أيام التعرّض للخطر بالسالب."
+
+#. module: real_estate_eg
+#: model:ir.model.fields,field_description:real_estate_eg.field_real_estate_cheque__has_message model:ir.model.fields,field_description:real_estate_eg.field_real_estate_contract__has_message model:ir.model.fields,field_description:real_estate_eg.field_real_estate_reservation__has_message
+msgid "Has Message"
+msgstr "به رسالة"
+
+#. module: real_estate_eg
+#: model:ir.model.fields.selection,name:real_estate_eg.selection__real_estate_cheque__state__held model_terms:ir.ui.view,arch_db:real_estate_eg.real_estate_cheque_view_search
+msgid "Held"
+msgstr "في الخزينة"
+
+#. module: real_estate_eg
+#: model:ir.model.fields,field_description:real_estate_eg.field_real_estate_reservation__date_expiry
+msgid "Hold Until"
+msgstr "محجوزة حتى"
+
+#. module: real_estate_eg
+#: model:ir.model.fields,field_description:real_estate_eg.field_real_estate_cheque__id model:ir.model.fields,field_description:real_estate_eg.field_real_estate_contract__id model:ir.model.fields,field_description:real_estate_eg.field_real_estate_contract_cancel__id model:ir.model.fields,field_description:real_estate_eg.field_real_estate_installment__id model:ir.model.fields,field_description:real_estate_eg.field_real_estate_plan_template__id model:ir.model.fields,field_description:real_estate_eg.field_real_estate_project__id model:ir.model.fields,field_description:real_estate_eg.field_real_estate_reservation__id model:ir.model.fields,field_description:real_estate_eg.field_real_estate_schedule_generate__id model:ir.model.fields,field_description:real_estate_eg.field_real_estate_unit__id model:ir.model.fields,field_description:real_estate_eg.field_real_estate_unit_import__id model:ir.model.fields,field_description:real_estate_eg.field_report_real_estate_eg_report_contract__id model:ir.model.fields,field_description:real_estate_eg.field_res_company__id model:ir.model.fields,field_description:real_estate_eg.field_res_config_settings__id model:ir.model.fields,field_description:real_estate_eg.field_res_partner__id
+msgid "ID"
+msgstr "المعرّف"
+
+#. module: real_estate_eg
+#: model:ir.model.fields,field_description:real_estate_eg.field_real_estate_contract__activity_exception_icon model:ir.model.fields,field_description:real_estate_eg.field_real_estate_reservation__activity_exception_icon
+msgid "Icon"
+msgstr "الأيقونة"
+
+#. module: real_estate_eg
+#: model:ir.model.fields,help:real_estate_eg.field_real_estate_contract__activity_exception_icon model:ir.model.fields,help:real_estate_eg.field_real_estate_reservation__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "أيقونة تشير إلى نشاط استثنائي."
+
+#. module: real_estate_eg
+#: model_terms:ir.ui.view,arch_db:real_estate_eg.real_estate_unit_import_view_form
+msgid ""
+"If any row is wrong, nothing is imported, and every bad row is listed\n"
+"                        with its row number and the reason."
+msgstr "إذا كان في أي صف خطأ فلن يُستورد شيء، وستظهر كل الصفوف الخاطئة برقم الصف وسبب الخطأ."
+
+#. module: real_estate_eg
+#: model:ir.model.fields,help:real_estate_eg.field_real_estate_cheque__message_needaction model:ir.model.fields,help:real_estate_eg.field_real_estate_contract__message_needaction model:ir.model.fields,help:real_estate_eg.field_real_estate_reservation__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "إذا كان محددًا، فهناك رسائل جديدة تحتاج انتباهك."
+
+#. module: real_estate_eg
+#: model:ir.model.fields,help:real_estate_eg.field_real_estate_cheque__message_has_error model:ir.model.fields,help:real_estate_eg.field_real_estate_cheque__message_has_sms_error model:ir.model.fields,help:real_estate_eg.field_real_estate_contract__message_has_error model:ir.model.fields,help:real_estate_eg.field_real_estate_contract__message_has_sms_error model:ir.model.fields,help:real_estate_eg.field_real_estate_reservation__message_has_error model:ir.model.fields,help:real_estate_eg.field_real_estate_reservation__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "إذا كان محددًا، فهناك رسائل حدث خطأ في تسليمها."
+
+#. module: real_estate_eg
+#: model_terms:ir.ui.view,arch_db:real_estate_eg.real_estate_unit_import_view_form
+msgid "Import"
+msgstr "استيراد"
+
+#. module: real_estate_eg
+#: model:ir.actions.act_window,name:real_estate_eg.real_estate_unit_import_action model:ir.model,name:real_estate_eg.model_real_estate_unit_import model:ir.ui.menu,name:real_estate_eg.real_estate_unit_import_menu
+msgid "Import Units"
+msgstr "استيراد الوحدات"
+
+#. module: real_estate_eg
+#: model_terms:ir.ui.view,arch_db:real_estate_eg.res_config_settings_view_form
+msgid "Income account for billed late fees."
+msgstr "حساب الإيرادات لغرامات التأخير المفوترة."
+
+#. module: real_estate_eg
+#: model:ir.model.fields.selection,name:real_estate_eg.selection__real_estate_installment__line_type__installment model:product.template,name:real_estate_eg.product_installment_product_template model_terms:ir.ui.view,arch_db:real_estate_eg.report_contract_line
+msgid "Installment"
+msgstr "قسط"
+
+#. module: real_estate_eg
+#. odoo-python
+#: code:addons/real_estate_eg/models/real_estate_installment.py:0
+msgid "Installment %(number)s"
+msgstr "القسط %(number)s"
+
+#. module: real_estate_eg
+#: model:ir.model.fields,field_description:real_estate_eg.field_real_estate_plan_template__installment_count
+msgid "Installments"
+msgstr "عدد الأقساط"
+
+#. module: real_estate_eg
+#: model:ir.model.fields,field_description:real_estate_eg.field_real_estate_installment__invoice_id
+msgid "Invoice"
+msgstr "الفاتورة"
+
+#. module: real_estate_eg
+#: model:ir.model.fields,field_description:real_estate_eg.field_res_company__re_invoice_lead_days model:ir.model.fields,field_description:real_estate_eg.field_res_config_settings__re_invoice_lead_days model_terms:ir.ui.view,arch_db:real_estate_eg.res_config_settings_view_form
+msgid "Invoice Lead Days"
+msgstr "إصدار الفاتورة قبل الاستحقاق (أيام)"
+
+#. module: real_estate_eg
+#: model_terms:ir.ui.view,arch_db:real_estate_eg.res_config_settings_view_form
+msgid "Invoice a schedule line this many days before it is due."
+msgstr "تصدر فاتورة بند السداد قبل موعد استحقاقه بهذا العدد من الأيام."
+
+#. module: real_estate_eg
+#. odoo-python
+#: code:addons/real_estate_eg/models/res_company.py:0
+msgid "Invoice lead days cannot be negative."
+msgstr "لا يمكن أن يكون عدد أيام إصدار الفاتورة مسبقًا بالسالب."
+
+#. module: real_estate_eg
+#: model:ir.model.fields,field_description:real_estate_eg.field_real_estate_installment__invoice_date
+msgid "Invoice/Bill Date"
+msgstr "تاريخ الفاتورة"
+
+#. module: real_estate_eg
+#: model:ir.model.fields.selection,name:real_estate_eg.selection__real_estate_installment__state__invoiced
+msgid "Invoiced"
+msgstr "مفوتر"
+
+#. module: real_estate_eg
+#: model:ir.model.fields,field_description:real_estate_eg.field_real_estate_cheque__message_is_follower model:ir.model.fields,field_description:real_estate_eg.field_real_estate_contract__message_is_follower model:ir.model.fields,field_description:real_estate_eg.field_real_estate_reservation__message_is_follower
+msgid "Is Follower"
+msgstr "متابع"
+
+#. module: real_estate_eg
+#: model:ir.model.fields,field_description:real_estate_eg.field_real_estate_cheque__write_uid model:ir.model.fields,field_description:real_estate_eg.field_real_estate_contract__write_uid model:ir.model.fields,field_description:real_estate_eg.field_real_estate_contract_cancel__write_uid model:ir.model.fields,field_description:real_estate_eg.field_real_estate_installment__write_uid model:ir.model.fields,field_description:real_estate_eg.field_real_estate_plan_template__write_uid model:ir.model.fields,field_description:real_estate_eg.field_real_estate_project__write_uid model:ir.model.fields,field_description:real_estate_eg.field_real_estate_reservation__write_uid model:ir.model.fields,field_description:real_estate_eg.field_real_estate_schedule_generate__write_uid model:ir.model.fields,field_description:real_estate_eg.field_real_estate_unit__write_uid model:ir.model.fields,field_description:real_estate_eg.field_real_estate_unit_import__write_uid
+msgid "Last Updated by"
+msgstr "آخر تحديث بواسطة"
+
+#. module: real_estate_eg
+#: model:ir.model.fields,field_description:real_estate_eg.field_real_estate_cheque__write_date model:ir.model.fields,field_description:real_estate_eg.field_real_estate_contract__write_date model:ir.model.fields,field_description:real_estate_eg.field_real_estate_contract_cancel__write_date model:ir.model.fields,field_description:real_estate_eg.field_real_estate_installment__write_date model:ir.model.fields,field_description:real_estate_eg.field_real_estate_plan_template__write_date model:ir.model.fields,field_description:real_estate_eg.field_real_estate_project__write_date model:ir.model.fields,field_description:real_estate_eg.field_real_estate_reservation__write_date model:ir.model.fields,field_description:real_estate_eg.field_real_estate_schedule_generate__write_date model:ir.model.fields,field_description:real_estate_eg.field_real_estate_unit__write_date model:ir.model.fields,field_description:real_estate_eg.field_real_estate_unit_import__write_date
+msgid "Last Updated on"
+msgstr "آخر تحديث في"
+
+#. module: real_estate_eg
+#: model:ir.model.fields,field_description:real_estate_eg.field_real_estate_installment__late_fee_display model:product.template,name:real_estate_eg.product_late_fee_product_template
+msgid "Late Fee"
+msgstr "غرامة التأخير"
+
+#. module: real_estate_eg
+#: model_terms:ir.ui.view,arch_db:real_estate_eg.res_config_settings_view_form
+msgid "Late Fee Cap"
+msgstr "الحد الأقصى لغرامة التأخير"
+
+#. module: real_estate_eg
+#: model:ir.model.fields,field_description:real_estate_eg.field_res_company__re_late_fee_cap model:ir.model.fields,field_description:real_estate_eg.field_res_config_settings__re_late_fee_cap
+msgid "Late Fee Cap (% of the line)"
+msgstr "الحد الأقصى لغرامة التأخير (% من البند)"
+
+#. module: real_estate_eg
+#: model:ir.model.fields,field_description:real_estate_eg.field_real_estate_installment__late_fee_final
+msgid "Late Fee Final"
+msgstr "غرامة التأخير النهائية"
+
+#. module: real_estate_eg
+#: model:ir.model.fields,field_description:real_estate_eg.field_real_estate_contract__late_fee_invoice_ids model_terms:ir.ui.view,arch_db:real_estate_eg.real_estate_contract_view_form
+msgid "Late Fee Invoices"
+msgstr "فواتير غرامات التأخير"
+
+#. module: real_estate_eg
+#: model_terms:ir.ui.view,arch_db:real_estate_eg.res_config_settings_view_form
+msgid "Late Fee Rate"
+msgstr "نسبة غرامة التأخير"
+
+#. module: real_estate_eg
+#: model:ir.model.fields,field_description:real_estate_eg.field_res_company__re_late_fee_rate model:ir.model.fields,field_description:real_estate_eg.field_res_config_settings__re_late_fee_rate
+msgid "Late Fee Rate (% per month)"
+msgstr "نسبة غرامة التأخير (% شهريًا)"
+
+#. module: real_estate_eg
+#: model:ir.model.fields,field_description:real_estate_eg.field_res_company__re_late_fee_account_id model:ir.model.fields,field_description:real_estate_eg.field_res_config_settings__re_late_fee_account_id model_terms:ir.ui.view,arch_db:real_estate_eg.res_config_settings_view_form
+msgid "Late Fees Account"
+msgstr "حساب غرامات التأخير"
+
+#. module: real_estate_eg
+#. odoo-python
+#: code:addons/real_estate_eg/models/real_estate_contract.py:0
+msgid "Late fees are billed only on confirmed or delivered contracts."
+msgstr "تُفوتر غرامات التأخير على العقود المؤكدة أو التي تم تسليمها فقط."
+
+#. module: real_estate_eg
+#. odoo-python
+#: code:addons/real_estate_eg/models/real_estate_contract.py:0
+msgid "Late fees billed: %(amount)s EGP (%(invoice)s)."
+msgstr "تمت فوترة غرامات تأخير بقيمة %(amount)s EGP (%(invoice)s)."
+
+#. module: real_estate_eg
+#: model_terms:ir.ui.view,arch_db:real_estate_eg.res_config_settings_view_form
+msgid "Liability account for down payment and installment invoices."
+msgstr "حساب الالتزامات لفواتير الدفعة المقدمة والأقساط."
+
+#. module: real_estate_eg
+#: model_terms:ir.ui.view,arch_db:real_estate_eg.res_config_settings_view_form
+msgid "Liability account for maintenance deposit invoices."
+msgstr "حساب الالتزامات لفواتير وديعة الصيانة."
+
+#. module: real_estate_eg
+#: model:ir.model.fields,field_description:real_estate_eg.field_real_estate_installment__line_type
+msgid "Line Type"
+msgstr "نوع البند"
+
+#. module: real_estate_eg
+#. odoo-python
+#: code:addons/real_estate_eg/models/real_estate_reservation.py:0
+msgid "Link the customer's payment of the reservation amount."
+msgstr "اربط دفعة العميل الخاصة بمبلغ الحجز."
+
+#. module: real_estate_eg
+#: model:ir.model.fields,field_description:real_estate_eg.field_real_estate_unit__list_price
+msgid "List Price"
+msgstr "السعر المعروض"
+
+#. module: real_estate_eg
+#: model:ir.model.fields,field_description:real_estate_eg.field_real_estate_project__location
+msgid "Location"
+msgstr "الموقع"
+
+#. module: real_estate_eg
+#: model:ir.model.fields.selection,name:real_estate_eg.selection__real_estate_installment__line_type__maintenance model:product.template,name:real_estate_eg.product_maintenance_deposit_product_template model_terms:ir.ui.view,arch_db:real_estate_eg.real_estate_plan_template_view_form
+msgid "Maintenance Deposit"
+msgstr "وديعة الصيانة"
+
+#. module: real_estate_eg
+#: model:ir.model.fields,field_description:real_estate_eg.field_real_estate_plan_template__maintenance_percent
+msgid "Maintenance Deposit (%)"
+msgstr "وديعة الصيانة (%)"
+
+#. module: real_estate_eg
+#: model:ir.model.fields,field_description:real_estate_eg.field_real_estate_plan_template__maintenance_due
+msgid "Maintenance Deposit Due"
+msgstr "موعد استحقاق وديعة الصيانة"
+
+#. module: real_estate_eg
+#. odoo-python
+#: code:addons/real_estate_eg/models/real_estate_installment.py:0 model_terms:ir.ui.view,arch_db:real_estate_eg.res_config_settings_view_form
+msgid "Maintenance Deposits"
+msgstr "ودائع الصيانة"
+
+#. module: real_estate_eg
+#: model:ir.model.fields,field_description:real_estate_eg.field_res_company__re_maintenance_account_id model:ir.model.fields,field_description:real_estate_eg.field_res_config_settings__re_maintenance_account_id
+msgid "Maintenance Deposits Account"
+msgstr "حساب ودائع الصيانة"
+
+#. module: real_estate_eg
+#: model:ir.model.fields,field_description:real_estate_eg.field_real_estate_cheque__message_has_error model:ir.model.fields,field_description:real_estate_eg.field_real_estate_contract__message_has_error model:ir.model.fields,field_description:real_estate_eg.field_real_estate_reservation__message_has_error
+msgid "Message Delivery error"
+msgstr "خطأ في تسليم الرسالة"
+
+#. module: real_estate_eg
+#: model:ir.model.fields,field_description:real_estate_eg.field_real_estate_cheque__message_ids model:ir.model.fields,field_description:real_estate_eg.field_real_estate_contract__message_ids model:ir.model.fields,field_description:real_estate_eg.field_real_estate_reservation__message_ids
+msgid "Messages"
+msgstr "الرسائل"
+
+#. module: real_estate_eg
+#: model:ir.model.fields.selection,name:real_estate_eg.selection__real_estate_plan_template__frequency__monthly
+msgid "Monthly"
+msgstr "شهري"
+
+#. module: real_estate_eg
+#: model:ir.model.fields,help:real_estate_eg.field_real_estate_plan_template__first_installment_months
+msgid "Months from the contract date to installment 1."
+msgstr "عدد الشهور من تاريخ العقد حتى القسط الأول."
+
+#. module: real_estate_eg
+#: model:ir.model.fields,field_description:real_estate_eg.field_real_estate_contract__my_activity_date_deadline model:ir.model.fields,field_description:real_estate_eg.field_real_estate_reservation__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "موعد نشاطي النهائي"
+
+#. module: real_estate_eg
+#: model_terms:ir.ui.view,arch_db:real_estate_eg.real_estate_contract_view_search
+msgid "My Contracts"
+msgstr "عقودي"
+
+#. module: real_estate_eg
+#: model_terms:ir.ui.view,arch_db:real_estate_eg.real_estate_installment_view_search
+msgid "My Lines"
+msgstr "بنودي"
+
+#. module: real_estate_eg
+#: model_terms:ir.ui.view,arch_db:real_estate_eg.real_estate_reservation_view_search
+msgid "My Reservations"
+msgstr "حجوزاتي"
+
+#. module: real_estate_eg
+#: model:ir.model.fields,field_description:real_estate_eg.field_real_estate_installment__name model:ir.model.fields,field_description:real_estate_eg.field_real_estate_plan_template__name model:ir.model.fields,field_description:real_estate_eg.field_real_estate_project__name
+msgid "Name"
+msgstr "الاسم"
+
+#. module: real_estate_eg
+#: model:ir.model.fields,field_description:real_estate_eg.field_res_partner__national_id model:ir.model.fields,field_description:real_estate_eg.field_res_users__national_id
+msgid "National ID"
+msgstr "الرقم القومي"
+
+#. module: real_estate_eg
+#: model:ir.model.fields,field_description:real_estate_eg.field_res_partner__nationality model:ir.model.fields,field_description:real_estate_eg.field_res_users__nationality
+msgid "Nationality"
+msgstr "الجنسية"
+
+#. module: real_estate_eg
+#. odoo-python
+#: code:addons/real_estate_eg/models/real_estate_contract.py:0 code:addons/real_estate_eg/models/real_estate_reservation.py:0
+msgid "New"
+msgstr "جديد"
+
+#. module: real_estate_eg
+#. odoo-python
+#: code:addons/real_estate_eg/models/real_estate_reservation.py:0
+msgid "New reservation request"
+msgstr "طلب حجز جديد"
+
+#. module: real_estate_eg
+#: model:ir.model.fields,field_description:real_estate_eg.field_real_estate_contract__activity_date_deadline model:ir.model.fields,field_description:real_estate_eg.field_real_estate_reservation__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "الموعد النهائي للنشاط التالي"
+
+#. module: real_estate_eg
+#: model:ir.model.fields,field_description:real_estate_eg.field_real_estate_contract__activity_summary model:ir.model.fields,field_description:real_estate_eg.field_real_estate_reservation__activity_summary
+msgid "Next Activity Summary"
+msgstr "ملخص النشاط التالي"
+
+#. module: real_estate_eg
+#: model:ir.model.fields,field_description:real_estate_eg.field_real_estate_contract__activity_type_id model:ir.model.fields,field_description:real_estate_eg.field_real_estate_reservation__activity_type_id
+msgid "Next Activity Type"
+msgstr "نوع النشاط التالي"
+
+#. module: real_estate_eg
+#: model_terms:ir.ui.view,arch_db:real_estate_eg.report_contract_document
+msgid "No schedule generated yet."
+msgstr "No schedule generated yet."
+
+#. module: real_estate_eg
+#: model:ir.model.fields,field_description:real_estate_eg.field_real_estate_reservation__note
+msgid "Note"
+msgstr "ملاحظة"
+
+#. module: real_estate_eg
+#: model_terms:ir.ui.view,arch_db:real_estate_eg.real_estate_reservation_view_form
+msgid "Notes from the call with the customer"
+msgstr "ملاحظات من المكالمة مع العميل"
+
+#. module: real_estate_eg
+#. odoo-python
+#: code:addons/real_estate_eg/wizard/real_estate_unit_import.py:0
+msgid ""
+"Nothing was imported. Fix these rows and import the file again:\n"
+"%(errors)s"
+msgstr "لم يُستورد أي شيء. صحّح هذه الصفوف ثم استورد الملف مرة أخرى: %(errors)s"
+
+#. module: real_estate_eg
+#: model:ir.model.fields,field_description:real_estate_eg.field_real_estate_installment__number
+msgid "Number"
+msgstr "الرقم"
+
+#. module: real_estate_eg
+#: model:ir.model.fields,field_description:real_estate_eg.field_real_estate_cheque__message_needaction_counter model:ir.model.fields,field_description:real_estate_eg.field_real_estate_contract__message_needaction_counter model:ir.model.fields,field_description:real_estate_eg.field_real_estate_reservation__message_needaction_counter
+msgid "Number of Actions"
+msgstr "عدد الإجراءات"
+
+#. module: real_estate_eg
+#: model:ir.model.fields,field_description:real_estate_eg.field_real_estate_cheque__message_has_error_counter model:ir.model.fields,field_description:real_estate_eg.field_real_estate_contract__message_has_error_counter model:ir.model.fields,field_description:real_estate_eg.field_real_estate_reservation__message_has_error_counter
+msgid "Number of errors"
+msgstr "عدد الأخطاء"
+
+#. module: real_estate_eg
+#: model:ir.model.fields,help:real_estate_eg.field_real_estate_cheque__message_needaction_counter model:ir.model.fields,help:real_estate_eg.field_real_estate_contract__message_needaction_counter model:ir.model.fields,help:real_estate_eg.field_real_estate_reservation__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "عدد الرسائل التي تحتاج إلى إجراء"
+
+#. module: real_estate_eg
+#: model:ir.model.fields,help:real_estate_eg.field_real_estate_cheque__message_has_error_counter model:ir.model.fields,help:real_estate_eg.field_real_estate_contract__message_has_error_counter model:ir.model.fields,help:real_estate_eg.field_real_estate_reservation__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "عدد الرسائل التي بها خطأ في التسليم"
+
+#. module: real_estate_eg
+#: model:ir.model.fields.selection,name:real_estate_eg.selection__real_estate_unit__unit_type__office
+msgid "Office"
+msgstr "مكتب"
+
+#. module: real_estate_eg
+#: model_terms:real.estate.project,portal_description:real_estate_eg.demo_project_cbp
+msgid "Offices and retail in a business park with parking, a food court and 24-hour security."
+msgstr "مكاتب ومحلات تجارية في مجمع أعمال به جراج وفود كورت وأمن على مدار 24 ساعة."
+
+#. module: real_estate_eg
+#. odoo-python
+#: code:addons/real_estate_eg/wizard/real_estate_unit_import.py:0
+msgid "Old .xls files are not supported: save it as .xlsx."
+msgstr "ملفات .xls القديمة غير مدعومة: احفظ الملف بصيغة .xlsx."
+
+#. module: real_estate_eg
+#: model:ir.model.fields.selection,name:real_estate_eg.selection__real_estate_unit__state__on_hold model_terms:ir.ui.view,arch_db:real_estate_eg.real_estate_unit_view_search
+msgid "On Hold"
+msgstr "محجوزة مؤقتًا"
+
+#. module: real_estate_eg
+#: model_terms:ir.ui.view,arch_db:real_estate_eg.report_contract_line
+msgid "On delivery <span class=\"o_re_ar\" dir=\"rtl\">عند الاستلام</span>"
+msgstr "On delivery <span class=\"o_re_ar\" dir=\"rtl\">عند الاستلام</span>"
+
+#. module: real_estate_eg
+#. odoo-python
+#: code:addons/real_estate_eg/models/real_estate_contract.py:0
+msgid "Only a collections officer or a sales manager can bill late fees."
+msgstr "فوترة غرامات التأخير متاحة لمسؤول التحصيل أو مدير المبيعات فقط."
+
+#. module: real_estate_eg
+#. odoo-python
+#: code:addons/real_estate_eg/models/real_estate_contract.py:0
+msgid "Only a confirmed contract can be marked delivered."
+msgstr "يمكن تسليم العقد المؤكد فقط."
+
+#. module: real_estate_eg
+#. odoo-python
+#: code:addons/real_estate_eg/models/real_estate_contract.py:0
+msgid "Only a confirmed contract is cancelled this way."
+msgstr "تُستخدم هذه الطريقة لإلغاء العقد المؤكد فقط."
+
+#. module: real_estate_eg
+#. odoo-python
+#: code:addons/real_estate_eg/models/real_estate_contract.py:0
+msgid "Only a draft contract can be confirmed."
+msgstr "يمكن تأكيد العقد وهو مسودة فقط."
+
+#. module: real_estate_eg
+#. odoo-python
+#: code:addons/real_estate_eg/models/real_estate_cheque.py:0
+msgid "Only a held cheque can be corrected."
+msgstr "يمكن تعديل الشيك وهو في الخزينة فقط."
+
+#. module: real_estate_eg
+#. odoo-python
+#: code:addons/real_estate_eg/models/real_estate_reservation.py:0
+msgid "Only a manager can move a request to another project."
+msgstr "نقل الطلب إلى مشروع آخر متاح للمدير فقط."
+
+#. module: real_estate_eg
+#. odoo-python
+#: code:addons/real_estate_eg/models/real_estate_reservation.py:0
+msgid "Only a requested reservation can be confirmed."
+msgstr "يمكن تأكيد الحجز وهو في مرحلة الطلب فقط."
+
+#. module: real_estate_eg
+#. odoo-python
+#: code:addons/real_estate_eg/models/real_estate_reservation.py:0
+msgid "Only a reservation confirmed by the agent can be reserved."
+msgstr "يمكن تثبيت الحجز بعد أن يؤكده المندوب فقط."
+
+#. module: real_estate_eg
+#. odoo-python
+#: code:addons/real_estate_eg/models/real_estate_contract.py:0
+msgid "Only a sales manager can change a contract that is not draft."
+msgstr "تعديل العقد بعد مرحلة المسودة متاح لمدير المبيعات فقط."
+
+#. module: real_estate_eg
+#. odoo-python
+#: code:addons/real_estate_eg/models/real_estate_contract.py:0 code:addons/real_estate_eg/models/real_estate_reservation.py:0
+msgid "Only a sales manager can do this."
+msgstr "هذا الإجراء متاح لمدير المبيعات فقط."
+
+#. module: real_estate_eg
+#. odoo-python
+#: code:addons/real_estate_eg/models/real_estate_contract.py:0
+msgid "Only draft contracts can be deleted. Cancel the contract instead."
+msgstr "يمكن حذف العقود المسودة فقط. يمكنك إلغاء العقد بدلًا من حذفه."
+
+#. module: real_estate_eg
+#. odoo-python
+#: code:addons/real_estate_eg/models/real_estate_installment.py:0
+msgid "Only lines of a confirmed contract can be invoiced."
+msgstr "يمكن فوترة بنود العقد المؤكد فقط."
+
+#. module: real_estate_eg
+#. odoo-python
+#: code:addons/real_estate_eg/models/real_estate_contract.py:0
+msgid "Only the contract's agent or a manager can cancel it."
+msgstr "إلغاء العقد متاح لمندوب العقد أو المدير فقط."
+
+#. module: real_estate_eg
+#. odoo-python
+#: code:addons/real_estate_eg/models/real_estate_reservation.py:0
+msgid "Only the reservation's agent or a manager can do this."
+msgstr "هذا الإجراء متاح لمندوب الحجز أو المدير فقط."
+
+#. module: real_estate_eg
+#: model_terms:ir.ui.view,arch_db:real_estate_eg.real_estate_reservation_view_search
+msgid "Open"
+msgstr "المفتوحة"
+
+#. module: real_estate_eg
+#: model:ir.model.fields,field_description:real_estate_eg.field_real_estate_installment__amount_residual
+msgid "Outstanding"
+msgstr "المتبقي"
+
+#. module: real_estate_eg
+#: model:ir.actions.act_window,name:real_estate_eg.real_estate_installment_action_overdue model:ir.model.fields,field_description:real_estate_eg.field_real_estate_installment__is_overdue model:ir.ui.menu,name:real_estate_eg.real_estate_installment_overdue_menu model_terms:ir.ui.view,arch_db:real_estate_eg.real_estate_contract_view_search model_terms:ir.ui.view,arch_db:real_estate_eg.real_estate_installment_view_search
+msgid "Overdue"
+msgstr "متأخر"
+
+#. module: real_estate_eg
+#: model:ir.actions.act_window,name:real_estate_eg.real_estate_installment_action_analysis model:ir.ui.menu,name:real_estate_eg.real_estate_installment_analysis_menu model_terms:ir.ui.view,arch_db:real_estate_eg.real_estate_installment_view_graph model_terms:ir.ui.view,arch_db:real_estate_eg.real_estate_installment_view_pivot
+msgid "Overdue Analysis"
+msgstr "تحليل المتأخرات"
+
+#. module: real_estate_eg
+#: model:ir.model.fields,field_description:real_estate_eg.field_real_estate_installment__amount_paid model:ir.model.fields.selection,name:real_estate_eg.selection__real_estate_installment__state__paid
+msgid "Paid"
+msgstr "مدفوع"
+
+#. module: real_estate_eg
+#: model:ir.model.fields.selection,name:real_estate_eg.selection__real_estate_installment__state__partially_paid
+msgid "Partially Paid"
+msgstr "مدفوع جزئيًا"
+
+#. module: real_estate_eg
+#: model_terms:ir.ui.view,arch_db:real_estate_eg.report_contract_document
+msgid "Parties"
+msgstr "Parties"
+
+#. module: real_estate_eg
+#: model:ir.model.fields,field_description:real_estate_eg.field_res_partner__passport_number model:ir.model.fields,field_description:real_estate_eg.field_res_users__passport_number
+msgid "Passport Number"
+msgstr "رقم جواز السفر"
+
+#. module: real_estate_eg
+#: model:ir.model.fields,field_description:real_estate_eg.field_real_estate_contract__plan_id model:ir.model.fields,field_description:real_estate_eg.field_real_estate_schedule_generate__plan_id
+msgid "Payment Plan"
+msgstr "خطة السداد"
+
+#. module: real_estate_eg
+#: model:ir.model,name:real_estate_eg.model_real_estate_plan_template
+msgid "Payment Plan Template"
+msgstr "قالب خطة السداد"
+
+#. module: real_estate_eg
+#: model:ir.actions.act_window,name:real_estate_eg.real_estate_plan_template_action model:ir.ui.menu,name:real_estate_eg.real_estate_plan_template_menu
+msgid "Payment Plans"
+msgstr "خطط السداد"
+
+#. module: real_estate_eg
+#: model:ir.model,name:real_estate_eg.model_real_estate_installment
+msgid "Payment Schedule Line"
+msgstr "بند جدول السداد"
+
+#. module: real_estate_eg
+#: model_terms:ir.ui.view,arch_db:real_estate_eg.report_contract_document
+msgid "Payment schedule"
+msgstr "Payment schedule"
+
+#. module: real_estate_eg
+#: model_terms:ir.ui.view,arch_db:real_estate_eg.res_config_settings_view_form
+msgid "Percent of the paid down payment and installments kept when a confirmed contract is cancelled."
+msgstr "النسبة التي تُحتجز من المدفوع من الدفعة المقدمة والأقساط عند إلغاء عقد مؤكد."
+
+#. module: real_estate_eg
+#: model:ir.model.fields,field_description:real_estate_eg.field_real_estate_installment__partner_phone
+msgid "Phone"
+msgstr "الهاتف"
+
+#. module: real_estate_eg
+#: model:ir.model,name:real_estate_eg.model_real_estate_cheque
+msgid "Post-dated Cheque"
+msgstr "شيك آجل"
+
+#. module: real_estate_eg
+#: model_terms:ir.ui.view,arch_db:real_estate_eg.report_contract_document
+msgid "Preliminary Sale Contract"
+msgstr "Preliminary Sale Contract"
+
+#. module: real_estate_eg
+#: model:ir.model.fields,field_description:real_estate_eg.field_real_estate_contract__price model_terms:ir.ui.view,arch_db:real_estate_eg.real_estate_plan_template_view_form
+msgid "Price"
+msgstr "السعر"
+
+#. module: real_estate_eg
+#: model_terms:ir.ui.view,arch_db:real_estate_eg.report_contract_document
+msgid "Price and payment plan"
+msgstr "Price and payment plan"
+
+#. module: real_estate_eg
+#: model:ir.model.fields,field_description:real_estate_eg.field_real_estate_unit__price_per_sqm
+msgid "Price per m²"
+msgstr "سعر المتر المربع"
+
+#. module: real_estate_eg
+#: model:ir.model.fields,field_description:real_estate_eg.field_real_estate_contract__project_id model:ir.model.fields,field_description:real_estate_eg.field_real_estate_installment__project_id model:ir.model.fields,field_description:real_estate_eg.field_real_estate_reservation__project_id model:ir.model.fields,field_description:real_estate_eg.field_real_estate_unit__project_id model_terms:ir.ui.view,arch_db:real_estate_eg.real_estate_contract_view_search model_terms:ir.ui.view,arch_db:real_estate_eg.real_estate_installment_view_search model_terms:ir.ui.view,arch_db:real_estate_eg.real_estate_reservation_view_search model_terms:ir.ui.view,arch_db:real_estate_eg.real_estate_unit_view_search
+msgid "Project"
+msgstr "المشروع"
+
+#. module: real_estate_eg
+#: model:ir.actions.act_window,name:real_estate_eg.real_estate_project_action model:ir.ui.menu,name:real_estate_eg.real_estate_project_menu
+msgid "Projects"
+msgstr "المشاريع"
+
+#. module: real_estate_eg
+#: model:ir.model.fields.selection,name:real_estate_eg.selection__real_estate_plan_template__frequency__quarterly
+msgid "Quarterly"
+msgstr "ربع سنوي"
+
+#. module: real_estate_eg
+#: model:res.groups,comment:real_estate_eg.group_real_estate_collections
+msgid "Reads all contracts and schedules; follows up payments."
+msgstr "يطّلع على كل العقود وجداول السداد، ويتابع المدفوعات."
+
+#. module: real_estate_eg
+#: model:ir.ui.menu,name:real_estate_eg.real_estate_menu_root model:res.groups.privilege,name:real_estate_eg.res_groups_privilege_real_estate model_terms:ir.ui.view,arch_db:real_estate_eg.res_config_settings_view_form
+msgid "Real Estate"
+msgstr "العقارات"
+
+#. module: real_estate_eg
+#: model:ir.model,name:real_estate_eg.model_real_estate_contract
+msgid "Real Estate Contract"
+msgstr "عقد عقاري"
+
+#. module: real_estate_eg
+#: model:ir.model,name:real_estate_eg.model_real_estate_project
+msgid "Real Estate Project"
+msgstr "مشروع عقاري"
+
+#. module: real_estate_eg
+#: model:ir.model,name:real_estate_eg.model_real_estate_unit
+msgid "Real Estate Unit"
+msgstr "وحدة عقارية"
+
+#. module: real_estate_eg
+#: model:ir.actions.server,name:real_estate_eg.ir_cron_real_estate_reservation_expire_ir_actions_server
+msgid "Real Estate: expire reservations"
+msgstr "العقارات: إنهاء الحجوزات المنتهية مهلتها"
+
+#. module: real_estate_eg
+#: model:ir.actions.server,name:real_estate_eg.ir_cron_real_estate_nightly_ir_actions_server
+msgid "Real Estate: nightly run"
+msgstr "العقارات: التشغيل الليلي"
+
+#. module: real_estate_eg
+#: model:ir.model.fields,field_description:real_estate_eg.field_real_estate_contract_cancel__reason
+msgid "Reason"
+msgstr "السبب"
+
+#. module: real_estate_eg
+#: model:ir.model.fields,field_description:real_estate_eg.field_real_estate_contract__name model:ir.model.fields,field_description:real_estate_eg.field_real_estate_reservation__name
+msgid "Reference"
+msgstr "المرجع"
+
+#. module: real_estate_eg
+#: model:ir.model.fields,field_description:real_estate_eg.field_real_estate_contract__refundable_amount
+msgid "Refundable Amount"
+msgstr "المبلغ المسترد"
+
+#. module: real_estate_eg
+#: model_terms:ir.ui.view,arch_db:real_estate_eg.real_estate_reservation_view_form
+msgid "Reject"
+msgstr "رفض"
+
+#. module: real_estate_eg
+#: model_terms:ir.ui.view,arch_db:real_estate_eg.real_estate_reservation_view_form
+msgid "Reject this reservation?"
+msgstr "هل تريد رفض هذا الحجز؟"
+
+#. module: real_estate_eg
+#: model:ir.model.fields.selection,name:real_estate_eg.selection__real_estate_reservation__state__rejected
+msgid "Rejected"
+msgstr "مرفوض"
+
+#. module: real_estate_eg
+#. odoo-python
+#: code:addons/real_estate_eg/models/real_estate_reservation.py:0
+msgid "Rejected automatically: unit %(unit)s is sold (contract %(contract)s confirmed)."
+msgstr "رُفض تلقائيًا: تم بيع الوحدة %(unit)s (تم تأكيد العقد %(contract)s)."
+
+#. module: real_estate_eg
+#: model:ir.model.fields.selection,name:real_estate_eg.selection__real_estate_reservation__state__requested
+msgid "Requested"
+msgstr "تم الطلب"
+
+#. module: real_estate_eg
+#: model_terms:ir.ui.view,arch_db:real_estate_eg.real_estate_reservation_view_search
+msgid "Requests"
+msgstr "الطلبات"
+
+#. module: real_estate_eg
+#: model:ir.model.fields,field_description:real_estate_eg.field_real_estate_contract__reservation_id
+msgid "Reservation"
+msgstr "الحجز"
+
+#. module: real_estate_eg
+#: model:ir.model.fields,field_description:real_estate_eg.field_real_estate_project__reservation_amount model:ir.model.fields,field_description:real_estate_eg.field_real_estate_reservation__amount
+msgid "Reservation Amount"
+msgstr "مبلغ الحجز"
+
+#. module: real_estate_eg
+#: model_terms:ir.ui.view,arch_db:real_estate_eg.res_config_settings_view_form
+msgid "Reservation Hold"
+msgstr "مهلة الحجز"
+
+#. module: real_estate_eg
+#: model:ir.model.fields,field_description:real_estate_eg.field_res_company__re_reservation_hold_days model:ir.model.fields,field_description:real_estate_eg.field_res_config_settings__re_reservation_hold_days
+msgid "Reservation Hold (days)"
+msgstr "مهلة الحجز (أيام)"
+
+#. module: real_estate_eg
+#: model:ir.model.fields,field_description:real_estate_eg.field_real_estate_reservation__payment_id
+msgid "Reservation Payment"
+msgstr "دفعة الحجز"
+
+#. module: real_estate_eg
+#. odoo-python
+#: code:addons/real_estate_eg/models/res_company.py:0
+msgid "Reservation hold days cannot be negative."
+msgstr "لا يمكن أن تكون أيام مهلة الحجز بالسالب."
+
+#. module: real_estate_eg
+#: model:ir.actions.act_window,name:real_estate_eg.real_estate_reservation_action model:ir.model.fields,field_description:real_estate_eg.field_real_estate_unit__reservation_ids model:ir.ui.menu,name:real_estate_eg.real_estate_reservation_menu model_terms:ir.ui.view,arch_db:real_estate_eg.res_config_settings_view_form
+msgid "Reservations"
+msgstr "الحجوزات"
+
+#. module: real_estate_eg
+#: model_terms:ir.ui.view,arch_db:real_estate_eg.real_estate_reservation_view_form
+msgid "Reserve"
+msgstr "تثبيت الحجز"
+
+#. module: real_estate_eg
+#: model:ir.model.fields.selection,name:real_estate_eg.selection__real_estate_reservation__state__reserved model:ir.model.fields.selection,name:real_estate_eg.selection__real_estate_unit__state__reserved model_terms:ir.ui.view,arch_db:real_estate_eg.real_estate_reservation_view_search model_terms:ir.ui.view,arch_db:real_estate_eg.real_estate_unit_view_search
+msgid "Reserved"
+msgstr "تم الحجز"
+
+#. module: real_estate_eg
+#: model:ir.model.fields,field_description:real_estate_eg.field_real_estate_contract__activity_user_id model:ir.model.fields,field_description:real_estate_eg.field_real_estate_reservation__activity_user_id
+msgid "Responsible User"
+msgstr "المستخدم المسؤول"
+
+#. module: real_estate_eg
+#: model:ir.model.fields.selection,name:real_estate_eg.selection__real_estate_unit__unit_type__retail
+msgid "Retail"
+msgstr "محل تجاري"
+
+#. module: real_estate_eg
+#: model:ir.model.fields,field_description:real_estate_eg.field_real_estate_contract__retention_amount
+msgid "Retention Amount"
+msgstr "المبلغ المحتجز"
+
+#. module: real_estate_eg
+#. odoo-python
+#: code:addons/real_estate_eg/wizard/real_estate_unit_import.py:0
+msgid "Row %(row)s: %(reasons)s"
+msgstr "الصف %(row)s: %(reasons)s"
+
+#. module: real_estate_eg
+#. odoo-python
+#: code:addons/real_estate_eg/wizard/real_estate_unit_import.py:0
+msgid "Row 1 (header): missing columns: %(missing)s; unknown columns: %(unknown)s. Expected: %(expected)s."
+msgstr "الصف 1 (العناوين): أعمدة ناقصة: %(missing)s؛ أعمدة غير معروفة: %(unknown)s. الأعمدة المتوقعة: %(expected)s."
+
+#. module: real_estate_eg
+#: model:ir.model.fields,field_description:real_estate_eg.field_real_estate_cheque__message_has_sms_error model:ir.model.fields,field_description:real_estate_eg.field_real_estate_contract__message_has_sms_error model:ir.model.fields,field_description:real_estate_eg.field_real_estate_reservation__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "خطأ في تسليم الرسائل النصية"
+
+#. module: real_estate_eg
+#: model:ir.model.fields,field_description:real_estate_eg.field_real_estate_contract__user_id model:ir.model.fields,field_description:real_estate_eg.field_real_estate_installment__user_id model:ir.model.fields,field_description:real_estate_eg.field_real_estate_project__user_id model:ir.model.fields,field_description:real_estate_eg.field_real_estate_reservation__user_id model:res.groups,name:real_estate_eg.group_real_estate_agent model_terms:ir.ui.view,arch_db:real_estate_eg.real_estate_contract_view_search
+msgid "Sales Agent"
+msgstr "مندوب المبيعات"
+
+#. module: real_estate_eg
+#: model:res.groups,name:real_estate_eg.group_real_estate_manager
+msgid "Sales Manager"
+msgstr "مدير المبيعات"
+
+#. module: real_estate_eg
+#: model:ir.model.fields,field_description:real_estate_eg.field_real_estate_contract__installment_ids model_terms:ir.ui.view,arch_db:real_estate_eg.real_estate_contract_view_form
+msgid "Schedule"
+msgstr "جدول السداد"
+
+#. module: real_estate_eg
+#: model:ir.model.fields,field_description:real_estate_eg.field_real_estate_cheque__line_id
+msgid "Schedule Line"
+msgstr "بند السداد"
+
+#. module: real_estate_eg
+#: model:ir.model.fields,field_description:real_estate_eg.field_real_estate_contract__schedule_total
+msgid "Schedule Total"
+msgstr "إجمالي جدول السداد"
+
+#. module: real_estate_eg
+#: model:ir.model.fields.selection,name:real_estate_eg.selection__real_estate_installment__state__scheduled
+msgid "Scheduled"
+msgstr "مجدول"
+
+#. module: real_estate_eg
+#: model:res.groups,comment:real_estate_eg.group_real_estate_manager
+msgid "Sees and edits all contracts; confirms, delivers and cancels them."
+msgstr "يرى كل العقود ويعدّلها، ويؤكدها ويسلّمها ويلغيها."
+
+#. module: real_estate_eg
+#: model:ir.model.fields.selection,name:real_estate_eg.selection__real_estate_plan_template__frequency__semi_annual
+msgid "Semi-annual"
+msgstr "نصف سنوي"
+
+#. module: real_estate_eg
+#: model:ir.model.fields,field_description:real_estate_eg.field_real_estate_installment__sequence
+msgid "Sequence"
+msgstr "الترتيب"
+
+#. module: real_estate_eg
+#. odoo-python
+#: code:addons/real_estate_eg/models/real_estate_plan_template.py:0
+msgid "Set how often the installments fall due."
+msgstr "حدد دورية استحقاق الأقساط."
+
+#. module: real_estate_eg
+#. odoo-python
+#: code:addons/real_estate_eg/models/real_estate_installment.py:0
+msgid "Set the %(setting)s account in Settings > Real Estate first."
+msgstr "حدد أولًا حساب %(setting)s في الإعدادات > العقارات."
+
+#. module: real_estate_eg
+#. odoo-python
+#: code:addons/real_estate_eg/models/real_estate_contract.py:0
+msgid "Set the Customer Advances and Maintenance Deposits accounts in Settings > Real Estate first."
+msgstr "حدد أولًا حسابي الدفعات المقدمة من العملاء وودائع الصيانة في الإعدادات > العقارات."
+
+#. module: real_estate_eg
+#. odoo-python
+#: code:addons/real_estate_eg/models/real_estate_contract.py:0
+msgid "Set the Late Fees account in Settings > Real Estate first."
+msgstr "حدد أولًا حساب غرامات التأخير في الإعدادات > العقارات."
+
+#. module: real_estate_eg
+#. odoo-python
+#: code:addons/real_estate_eg/models/real_estate_contract.py:0
+msgid "Set the contract date before generating the schedule."
+msgstr "حدد تاريخ العقد قبل إنشاء جدول السداد."
+
+#. module: real_estate_eg
+#. odoo-python
+#: code:addons/real_estate_eg/models/real_estate_contract.py:0
+msgid "Set the customer's nationality first."
+msgstr "حدد جنسية العميل أولًا."
+
+#. module: real_estate_eg
+#: model:ir.model.fields,help:real_estate_eg.field_real_estate_project__code
+msgid "Short code used in unit codes, e.g. HNC."
+msgstr "كود مختصر يُستخدم في أكواد الوحدات، مثل HNC."
+
+#. module: real_estate_eg
+#: model:ir.model.fields,help:real_estate_eg.field_real_estate_plan_template__code
+msgid "Short code, e.g. NH-STD-8Q."
+msgstr "كود مختصر، مثل NH-STD-8Q."
+
+#. module: real_estate_eg
+#: model_terms:ir.ui.view,arch_db:real_estate_eg.res_config_settings_view_form
+msgid "Simple interest, percent per month (1/30 of it per day), on the amount unpaid each day."
+msgstr "فائدة بسيطة بنسبة شهرية (1/30 منها عن كل يوم) تُحسب على المبلغ غير المدفوع في كل يوم."
+
+#. module: real_estate_eg
+#: model:ir.model.fields.selection,name:real_estate_eg.selection__real_estate_unit__state__sold model_terms:ir.ui.view,arch_db:real_estate_eg.real_estate_unit_view_search
+msgid "Sold"
+msgstr "مباعة"
+
+#. module: real_estate_eg
+#: model:ir.model.fields,field_description:real_estate_eg.field_real_estate_cheque__state model:ir.model.fields,field_description:real_estate_eg.field_real_estate_contract__state model:ir.model.fields,field_description:real_estate_eg.field_real_estate_installment__state model:ir.model.fields,field_description:real_estate_eg.field_real_estate_reservation__state model:ir.model.fields,field_description:real_estate_eg.field_real_estate_unit__state model_terms:ir.ui.view,arch_db:real_estate_eg.real_estate_cheque_view_search model_terms:ir.ui.view,arch_db:real_estate_eg.real_estate_contract_view_search model_terms:ir.ui.view,arch_db:real_estate_eg.real_estate_reservation_view_search
+msgid "Status"
+msgstr "الحالة"
+
+#. module: real_estate_eg
+#: model:ir.model.fields,help:real_estate_eg.field_real_estate_contract__activity_state model:ir.model.fields,help:real_estate_eg.field_real_estate_reservation__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+"الحالة حسب الأنشطة\n"
+"متأخر: تاريخ الاستحقاق قد مضى\n"
+"اليوم: تاريخ النشاط هو اليوم\n"
+"مخطط: أنشطة مستقبلية."
+
+#. module: real_estate_eg
+#. odoo-python
+#: code:addons/real_estate_eg/wizard/real_estate_unit_import.py:0
+msgid "The CSV file is not UTF-8: save it as CSV UTF-8."
+msgstr "ملف CSV ليس بترميز UTF-8: احفظه بصيغة CSV UTF-8."
+
+#. module: real_estate_eg
+#: model:ir.model.constraint,message:real_estate_eg.constraint_real_estate_unit_area_positive
+msgid "The area must be positive."
+msgstr "يجب أن تكون المساحة أكبر من صفر."
+
+#. module: real_estate_eg
+#. odoo-python
+#: code:addons/real_estate_eg/models/real_estate_contract.py:0
+msgid "The contract date can be changed only on a draft contract."
+msgstr "يمكن تغيير تاريخ العقد وهو مسودة فقط."
+
+#. module: real_estate_eg
+#. odoo-python
+#: code:addons/real_estate_eg/models/real_estate_contract.py:0
+msgid "The contract date cannot be later than the confirmation date."
+msgstr "لا يمكن أن يكون تاريخ العقد بعد تاريخ التأكيد."
+
+#. module: real_estate_eg
+#. odoo-python
+#: code:addons/real_estate_eg/models/real_estate_reservation.py:0
+msgid "The customer and the unit can be changed only on a request."
+msgstr "يمكن تغيير العميل والوحدة في مرحلة الطلب فقط."
+
+#. module: real_estate_eg
+#. odoo-python
+#: code:addons/real_estate_eg/models/real_estate_contract.py:0
+msgid "The delivery date cannot be before the contract date."
+msgstr "لا يمكن أن يكون تاريخ التسليم قبل تاريخ العقد."
+
+#. module: real_estate_eg
+#. odoo-python
+#: code:addons/real_estate_eg/models/real_estate_contract.py:0
+msgid "The delivery date cannot be in the future."
+msgstr "لا يمكن أن يكون تاريخ التسليم في المستقبل."
+
+#. module: real_estate_eg
+#: model:ir.model.constraint,message:real_estate_eg.constraint_real_estate_plan_template_down_payment_percent_range
+msgid "The down payment must be between 0% and 100%."
+msgstr "يجب أن تكون الدفعة المقدمة بين 0% و100%."
+
+#. module: real_estate_eg
+#. odoo-python
+#: code:addons/real_estate_eg/wizard/real_estate_unit_import.py:0
+msgid "The file has no units after the header."
+msgstr "لا يحتوي الملف على وحدات بعد صف العناوين."
+
+#. module: real_estate_eg
+#. odoo-python
+#: code:addons/real_estate_eg/wizard/real_estate_unit_import.py:0
+msgid "The file is empty."
+msgstr "الملف فارغ."
+
+#. module: real_estate_eg
+#. odoo-python
+#: code:addons/real_estate_eg/wizard/real_estate_unit_import.py:0
+msgid "The file is not a valid .xlsx file."
+msgstr "الملف ليس ملف .xlsx صالحًا."
+
+#. module: real_estate_eg
+#. odoo-python
+#: code:addons/real_estate_eg/models/res_company.py:0
+msgid "The late fee cap must be between 0 and 100%."
+msgstr "يجب أن يكون الحد الأقصى لغرامة التأخير بين 0 و100%."
+
+#. module: real_estate_eg
+#. odoo-python
+#: code:addons/real_estate_eg/models/res_company.py:0
+msgid "The late fee rate must be between 0 and 100%."
+msgstr "يجب أن تكون نسبة غرامة التأخير بين 0 و100%."
+
+#. module: real_estate_eg
+#. odoo-python
+#: code:addons/real_estate_eg/models/real_estate_reservation.py:0
+msgid "The linked payment must be a posted payment from this customer."
+msgstr "يجب أن تكون الدفعة المرتبطة دفعة مُرحّلة من هذا العميل."
+
+#. module: real_estate_eg
+#. odoo-python
+#: code:addons/real_estate_eg/models/real_estate_reservation.py:0
+msgid "The linked payment of %(paid)s is less than the reservation amount %(amount)s."
+msgstr "الدفعة المرتبطة (%(paid)s) أقل من مبلغ الحجز (%(amount)s)."
+
+#. module: real_estate_eg
+#: model:ir.model.constraint,message:real_estate_eg.constraint_real_estate_unit_list_price_not_negative
+msgid "The list price cannot be negative."
+msgstr "لا يمكن أن يكون السعر المعروض بالسالب."
+
+#. module: real_estate_eg
+#: model:ir.model.constraint,message:real_estate_eg.constraint_real_estate_plan_template_maintenance_percent_range
+msgid "The maintenance deposit must be between 0% and 100%."
+msgstr "يجب أن تكون وديعة الصيانة بين 0% و100%."
+
+#. module: real_estate_eg
+#. odoo-python
+#: code:addons/real_estate_eg/models/res_partner.py:0
+msgid "The national ID %(national_id)s is not valid."
+msgstr "الرقم القومي %(national_id)s غير صحيح."
+
+#. module: real_estate_eg
+#. odoo-python
+#: code:addons/real_estate_eg/models/res_partner.py:0
+msgid "The national ID %(number)s already belongs to %(contact)s."
+msgstr "الرقم القومي %(number)s مسجّل بالفعل باسم %(contact)s."
+
+#. module: real_estate_eg
+#: model:ir.model.constraint,message:real_estate_eg.constraint_real_estate_plan_template_counts_not_negative
+msgid "The number of installments and the months cannot be negative."
+msgstr "لا يمكن أن يكون عدد الأقساط أو عدد الشهور بالسالب."
+
+#. module: real_estate_eg
+#. odoo-python
+#: code:addons/real_estate_eg/models/res_partner.py:0
+msgid "The passport number %(number)s already belongs to %(contact)s."
+msgstr "رقم جواز السفر %(number)s مسجّل بالفعل باسم %(contact)s."
+
+#. module: real_estate_eg
+#. odoo-python
+#: code:addons/real_estate_eg/models/real_estate_contract.py:0
+msgid "The price %(price)s is too small for plan %(plan)s."
+msgstr "السعر %(price)s أقل من أن يُقسَّم على خطة السداد %(plan)s."
+
+#. module: real_estate_eg
+#: model:ir.model.constraint,message:real_estate_eg.constraint_real_estate_reservation_amount_not_negative
+msgid "The reservation amount cannot be negative."
+msgstr "لا يمكن أن يكون مبلغ الحجز بالسالب."
+
+#. module: real_estate_eg
+#. odoo-python
+#: code:addons/real_estate_eg/models/real_estate_reservation.py:0
+msgid "The reservation amount is fixed once the unit is reserved."
+msgstr "لا يمكن تغيير مبلغ الحجز بعد تثبيت حجز الوحدة."
+
+#. module: real_estate_eg
+#. odoo-python
+#: code:addons/real_estate_eg/models/real_estate_contract.py:0
+msgid "The reservation link is set by the reservation only."
+msgstr "يُربط العقد بالحجز من الحجز نفسه فقط."
+
+#. module: real_estate_eg
+#. odoo-python
+#: code:addons/real_estate_eg/models/res_company.py:0
+msgid "The retention must be between 0 and 100%."
+msgstr "يجب أن تكون نسبة الاحتجاز بين 0 و100%."
+
+#. module: real_estate_eg
+#. odoo-python
+#: code:addons/real_estate_eg/models/real_estate_contract.py:0
+msgid "The schedule adds up to %(total)s, not the contract price %(price)s."
+msgstr "إجمالي جدول السداد %(total)s، وهو لا يساوي سعر العقد %(price)s."
+
+#. module: real_estate_eg
+#. odoo-python
+#: code:addons/real_estate_eg/models/real_estate_contract.py:0
+msgid "The schedule can be generated only on a draft contract."
+msgstr "يمكن إنشاء جدول السداد والعقد مسودة فقط."
+
+#. module: real_estate_eg
+#. odoo-python
+#: code:addons/real_estate_eg/models/real_estate_installment.py:0
+msgid "The schedule is locked once the contract is confirmed (BR-19)."
+msgstr "يُقفل جدول السداد بمجرد تأكيد العقد (BR-19)."
+
+#. module: real_estate_eg
+#. odoo-python
+#: code:addons/real_estate_eg/models/real_estate_reservation.py:0
+msgid "The status changes only through the reservation's buttons."
+msgstr "تتغير الحالة من خلال أزرار الحجز فقط."
+
+#. module: real_estate_eg
+#. odoo-python
+#: code:addons/real_estate_eg/models/real_estate_contract.py:0
+msgid "The unit can be changed only on a draft contract."
+msgstr "يمكن تغيير الوحدة والعقد مسودة فقط."
+
+#. module: real_estate_eg
+#. odoo-python
+#: code:addons/real_estate_eg/models/real_estate_contract.py:0
+msgid "This contract is already cancelled."
+msgstr "هذا العقد ملغي بالفعل."
+
+#. module: real_estate_eg
+#: model:ir.model.constraint,message:real_estate_eg.constraint_res_partner_national_id_unique
+msgid "This national ID already belongs to another contact."
+msgstr "هذا الرقم القومي مسجّل بالفعل لجهة اتصال أخرى."
+
+#. module: real_estate_eg
+#: model:ir.model.constraint,message:real_estate_eg.constraint_res_partner_passport_number_unique
+msgid "This passport number already belongs to another contact."
+msgstr "رقم جواز السفر هذا مسجّل بالفعل لجهة اتصال أخرى."
+
+#. module: real_estate_eg
+#. odoo-python
+#: code:addons/real_estate_eg/models/real_estate_reservation.py:0
+msgid "This payment is already used by reservation %(reference)s."
+msgstr "هذه الدفعة مستخدمة بالفعل في الحجز %(reference)s."
+
+#. module: real_estate_eg
+#. odoo-python
+#: code:addons/real_estate_eg/models/real_estate_reservation.py:0
+msgid "This reservation is already closed."
+msgstr "هذا الحجز مغلق بالفعل."
+
+#. module: real_estate_eg
+#: model:ir.model.constraint,message:real_estate_eg.constraint_real_estate_contract_unit_live_unique
+msgid "This unit already has a contract that is not cancelled."
+msgstr "هذه الوحدة لها بالفعل عقد غير ملغي."
+
+#. module: real_estate_eg
+#: model:ir.model.constraint,message:real_estate_eg.constraint_real_estate_reservation_unit_held_unique
+msgid "This unit is already held by another reservation."
+msgstr "هذه الوحدة محجوزة بالفعل بحجز آخر."
+
+#. module: real_estate_eg
+#: model_terms:ir.ui.view,arch_db:real_estate_eg.real_estate_reservation_view_search
+msgid "To Approve"
+msgstr "بانتظار الموافقة"
+
+#. module: real_estate_eg
+#: model:ir.actions.act_window,name:real_estate_eg.real_estate_cheque_action_to_deposit
+msgid "To Deposit"
+msgstr "للإيداع"
+
+#. module: real_estate_eg
+#: model_terms:ir.ui.view,arch_db:real_estate_eg.real_estate_cheque_view_list model_terms:ir.ui.view,arch_db:real_estate_eg.real_estate_contract_view_list model_terms:ir.ui.view,arch_db:real_estate_eg.real_estate_installment_view_list_collections
+msgid "Total"
+msgstr "الإجمالي"
+
+#. module: real_estate_eg
+#: model:ir.model.fields,field_description:real_estate_eg.field_real_estate_contract__amount_outstanding
+msgid "Total Outstanding"
+msgstr "إجمالي المتبقي"
+
+#. module: real_estate_eg
+#: model:ir.model.fields,field_description:real_estate_eg.field_real_estate_contract__amount_paid
+msgid "Total Paid"
+msgstr "إجمالي المدفوع"
+
+#. module: real_estate_eg
+#: model_terms:ir.ui.view,arch_db:real_estate_eg.report_contract_document
+msgid "Total of the price"
+msgstr "Total of the price"
+
+#. module: real_estate_eg
+#: model:ir.model.fields.selection,name:real_estate_eg.selection__real_estate_unit__unit_type__twin_house
+msgid "Twin House"
+msgstr "توين هاوس"
+
+#. module: real_estate_eg
+#. odoo-python
+#: code:addons/real_estate_eg/models/res_partner.py:0
+msgid "Two contacts cannot share one identity number."
+msgstr "لا يمكن أن تشترك جهتا اتصال في رقم هوية واحد."
+
+#. module: real_estate_eg
+#. odoo-python
+#: code:addons/real_estate_eg/models/real_estate_contract.py:0
+msgid "Two contracts cannot share one unit."
+msgstr "لا يمكن أن يكون للوحدة الواحدة عقدان."
+
+#. module: real_estate_eg
+#: model:ir.model.fields,field_description:real_estate_eg.field_real_estate_unit__unit_type model_terms:ir.ui.view,arch_db:real_estate_eg.real_estate_unit_view_search
+msgid "Type"
+msgstr "النوع"
+
+#. module: real_estate_eg
+#: model:ir.model.fields,help:real_estate_eg.field_real_estate_contract__activity_exception_decoration model:ir.model.fields,help:real_estate_eg.field_real_estate_reservation__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "نوع النشاط الاستثنائي في السجل."
+
+#. module: real_estate_eg
+#: model_terms:ir.ui.view,arch_db:real_estate_eg.real_estate_reservation_view_search
+msgid "Unassigned"
+msgstr "غير مُسندة"
+
+#. module: real_estate_eg
+#: model:ir.model.fields,field_description:real_estate_eg.field_real_estate_installment__late_fee_unbilled
+msgid "Unbilled Late Fee (unrounded)"
+msgstr "غرامة التأخير غير المفوترة (بدون تقريب)"
+
+#. module: real_estate_eg
+#: model:ir.model.fields,field_description:real_estate_eg.field_real_estate_contract__late_fee_unbilled
+msgid "Unbilled Late Fees"
+msgstr "غرامات التأخير غير المفوترة"
+
+#. module: real_estate_eg
+#: model:ir.model.fields,field_description:real_estate_eg.field_real_estate_contract__unit_id model:ir.model.fields,field_description:real_estate_eg.field_real_estate_installment__unit_id model:ir.model.fields,field_description:real_estate_eg.field_real_estate_reservation__unit_id model_terms:ir.ui.view,arch_db:real_estate_eg.report_contract_document
+msgid "Unit"
+msgstr "الوحدة"
+
+#. module: real_estate_eg
+#. odoo-python
+#: code:addons/real_estate_eg/models/real_estate_contract.py:0 code:addons/real_estate_eg/models/real_estate_reservation.py:0
+msgid "Unit %(unit)s already has contract %(reference)s."
+msgstr "الوحدة %(unit)s لها بالفعل العقد %(reference)s."
+
+#. module: real_estate_eg
+#. odoo-python
+#: code:addons/real_estate_eg/models/real_estate_reservation.py:0
+msgid "Unit %(unit)s is already held by reservation %(reference)s."
+msgstr "الوحدة %(unit)s محجوزة بالفعل بالحجز %(reference)s."
+
+#. module: real_estate_eg
+#. odoo-python
+#: code:addons/real_estate_eg/models/real_estate_contract.py:0
+msgid "Unit %(unit)s is held by reservation %(reference)s. Create the contract from that reservation."
+msgstr "الوحدة %(unit)s محجوزة بالحجز %(reference)s. أنشئ العقد من هذا الحجز."
+
+#. module: real_estate_eg
+#. odoo-python
+#: code:addons/real_estate_eg/models/real_estate_reservation.py:0
+msgid "Unit %(unit)s is not available."
+msgstr "الوحدة %(unit)s غير متاحة."
+
+#. module: real_estate_eg
+#: model:ir.model.fields,field_description:real_estate_eg.field_real_estate_project__unit_count
+msgid "Unit Count"
+msgstr "عدد الوحدات"
+
+#. module: real_estate_eg
+#: model:ir.model,name:real_estate_eg.model_real_estate_reservation
+msgid "Unit Reservation"
+msgstr "حجز وحدة"
+
+#. module: real_estate_eg
+#: model_terms:ir.ui.view,arch_db:real_estate_eg.real_estate_unit_import_view_form
+msgid ""
+"Unit types: apartment, duplex, chalet, twin_house, office, retail.\n"
+"                        Numbers without thousands separators."
+msgstr "أنواع الوحدات: apartment, duplex, chalet, twin_house, office, retail. اكتب الأرقام بدون فواصل الآلاف."
+
+#. module: real_estate_eg
+#: model:ir.actions.act_window,name:real_estate_eg.real_estate_unit_action model:ir.model.fields,field_description:real_estate_eg.field_real_estate_project__unit_ids model:ir.ui.menu,name:real_estate_eg.real_estate_unit_menu model_terms:ir.ui.view,arch_db:real_estate_eg.real_estate_project_view_form model_terms:ir.ui.view,arch_db:real_estate_eg.real_estate_project_view_list
+msgid "Units"
+msgstr "الوحدات"
+
+#. module: real_estate_eg
+#. odoo-python
+#: code:addons/real_estate_eg/wizard/real_estate_unit_import.py:0
+msgid "Units imported"
+msgstr "تم استيراد الوحدات"
+
+#. module: real_estate_eg
+#. odoo-python
+#: code:addons/real_estate_eg/wizard/real_estate_unit_import.py:0
+msgid "Upload a .csv or .xlsx file."
+msgstr "ارفع ملف .csv أو .xlsx."
+
+#. module: real_estate_eg
+#: model:ir.model.fields,field_description:real_estate_eg.field_real_estate_reservation__user_is_manager
+msgid "User Is Manager"
+msgstr "المستخدم مدير"
+
+#. module: real_estate_eg
+#: model:ir.model.fields,field_description:real_estate_eg.field_real_estate_cheque__website_message_ids model:ir.model.fields,field_description:real_estate_eg.field_real_estate_contract__website_message_ids model:ir.model.fields,field_description:real_estate_eg.field_real_estate_reservation__website_message_ids
+msgid "Website Messages"
+msgstr "رسائل الموقع الإلكتروني"
+
+#. module: real_estate_eg
+#: model:ir.model.fields,help:real_estate_eg.field_real_estate_cheque__website_message_ids model:ir.model.fields,help:real_estate_eg.field_real_estate_contract__website_message_ids model:ir.model.fields,help:real_estate_eg.field_real_estate_reservation__website_message_ids
+msgid "Website communication history"
+msgstr "سجل التواصل عبر الموقع الإلكتروني"
+
+#. module: real_estate_eg
+#: model_terms:ir.ui.view,arch_db:real_estate_eg.real_estate_contract_cancel_view_form
+msgid "Why is this contract cancelled?"
+msgstr "ما سبب إلغاء هذا العقد؟"
+
+#. module: real_estate_eg
+#. odoo-python
+#: code:addons/real_estate_eg/models/real_estate_reservation.py:0
+msgid "You cannot change this reservation."
+msgstr "لا يمكنك تعديل هذا الحجز."
+
+#. module: real_estate_eg
+#. odoo-python
+#: code:addons/real_estate_eg/wizard/real_estate_unit_import.py:0
+msgid "bedrooms cannot be negative"
+msgstr "لا يمكن أن تكون قيمة bedrooms سالبة"
+
+#. module: real_estate_eg
+#. odoo-python
+#: code:addons/real_estate_eg/wizard/real_estate_unit_import.py:0
+msgid "code %(code)s is already on row %(row)s"
+msgstr "قيمة code %(code)s موجودة بالفعل في الصف %(row)s"
+
+#. module: real_estate_eg
+#. odoo-python
+#: code:addons/real_estate_eg/wizard/real_estate_unit_import.py:0
+msgid "code is empty"
+msgstr "العمود code فارغ"
+
+#. module: real_estate_eg
+#: model_terms:ir.ui.view,arch_db:real_estate_eg.real_estate_cheque_view_form
+msgid "e.g. 100001"
+msgstr "مثال: 100001"
+
+#. module: real_estate_eg
+#: model_terms:ir.ui.view,arch_db:real_estate_eg.real_estate_project_view_form
+msgid "e.g. HNC"
+msgstr "مثال: HNC"
+
+#. module: real_estate_eg
+#: model_terms:ir.ui.view,arch_db:real_estate_eg.real_estate_unit_view_form
+msgid "e.g. HNC-B07-0302"
+msgstr "مثال: HNC-B07-0302"
+
+#. module: real_estate_eg
+#: model:ir.model.fields,help:real_estate_eg.field_real_estate_unit__code
+msgid "e.g. HNC-B07-0302: project, building, floor, unit."
+msgstr "مثال: HNC-B07-0302: المشروع، المبنى، الطابق، الوحدة."
+
+#. module: real_estate_eg
+#: model_terms:ir.ui.view,arch_db:real_estate_eg.real_estate_project_view_form
+msgid "e.g. Horizon New Cairo"
+msgstr "مثال: هورايزن القاهرة الجديدة"
+
+#. module: real_estate_eg
+#: model_terms:ir.ui.view,arch_db:real_estate_eg.real_estate_plan_template_view_form
+msgid "e.g. NH-STD-8Q"
+msgstr "مثال: NH-STD-8Q"
+
+#. module: real_estate_eg
+#: model_terms:ir.ui.view,arch_db:real_estate_eg.real_estate_plan_template_view_form
+msgid "e.g. Standard 8 years"
+msgstr "مثال: القياسية 8 سنوات"
+
+#. module: real_estate_eg
+#: model:ir.model.fields,help:real_estate_eg.field_real_estate_installment__number
+msgid "k for installment k; 0 for the other lines."
+msgstr "k للقسط رقم k، و0 لباقي البنود."
+
+#. module: real_estate_eg
+#: model_terms:ir.ui.view,arch_db:real_estate_eg.report_contract_document
+msgid "m²"
+msgstr "m²"
+
+#. module: real_estate_eg
+#: model_terms:ir.ui.view,arch_db:real_estate_eg.report_contract_document
+msgid ""
+"m²\n"
+"                            <br/>\n"
+"                            <strong>Floor:</strong>"
+msgstr ""
+"m²\n"
+"                            <br/>\n"
+"                            <strong>Floor:</strong>"
+
+#. module: real_estate_eg
+#: model_terms:ir.ui.view,arch_db:real_estate_eg.report_contract_document
+msgid "none (cash)"
+msgstr "none (cash)"
+
+#. module: real_estate_eg
+#. odoo-python
+#: code:addons/real_estate_eg/wizard/real_estate_unit_import.py:0
+msgid "project_code is empty"
+msgstr "العمود project_code فارغ"
+
+#. module: real_estate_eg
+#. odoo-python
+#: code:addons/real_estate_eg/wizard/real_estate_unit_import.py:0
+msgid "unit_type %(value)s is not one of %(allowed)s"
+msgstr "قيمة unit_type (%(value)s) ليست من القيم المسموحة: %(allowed)s"
+
+#. module: real_estate_eg
+#. odoo-python
+#: code:addons/real_estate_eg/wizard/real_estate_unit_import.py:0
+msgid "unknown project %(code)s"
+msgstr "مشروع غير معروف: %(code)s"
+
+#. module: real_estate_eg
+#: model_terms:ir.ui.view,arch_db:real_estate_eg.report_contract_document
+msgid "إجمالي ثمن الوحدة"
+msgstr "إجمالي ثمن الوحدة"
+
+#. module: real_estate_eg
+#: model_terms:ir.ui.view,arch_db:real_estate_eg.report_contract_document
+msgid "الأطراف"
+msgstr "الأطراف"
+
+#. module: real_estate_eg
+#: model_terms:ir.ui.view,arch_db:real_estate_eg.report_contract_document
+msgid "البيان"
+msgstr "البيان"
+
+#. module: real_estate_eg
+#: model_terms:ir.ui.view,arch_db:real_estate_eg.report_contract_document
+msgid "السعر ونظام السداد"
+msgstr "السعر ونظام السداد"
+
+#. module: real_estate_eg
+#: model_terms:ir.ui.view,arch_db:real_estate_eg.report_contract_document
+msgid "الوحدة"
+msgstr "الوحدة"
+
+#. module: real_estate_eg
+#: model_terms:ir.ui.view,arch_db:real_estate_eg.report_contract_document
+msgid "بدون أقساط (كاش)"
+msgstr "بدون أقساط (كاش)"
+
+#. module: real_estate_eg
+#: model_terms:ir.ui.view,arch_db:real_estate_eg.report_contract_document
+msgid "جدول السداد"
+msgstr "جدول السداد"
+
+#. module: real_estate_eg
+#: model_terms:ir.ui.view,arch_db:real_estate_eg.report_contract_document
+msgid "عقد بيع ابتدائي"
+msgstr "عقد بيع ابتدائي"
+
+#. module: real_estate_eg
+#: model_terms:ir.ui.view,arch_db:real_estate_eg.report_contract_document
+msgid "لم يتم إنشاء جدول السداد بعد."
+msgstr "لم يتم إنشاء جدول السداد بعد."
+
+#. module: real_estate_eg
+#: model_terms:ir.ui.view,arch_db:real_estate_eg.report_contract_document
+msgid "مسودة: غير صالحة للتوقيع"
+msgstr "مسودة: غير صالحة للتوقيع"

@@ -32,31 +32,31 @@ msgstr "%s يوم"
 #. odoo-javascript
 #: code:addons/real_estate_eg_portal/static/src/js/workflow.js:0
 msgid "%s of %s lines paid"
-msgstr "تم سداد %s من %s بند"
+msgstr "تم سداد %s من %s"
 
 #. module: real_estate_eg_portal
 #. odoo-javascript
 #: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
 msgid "(not part of the price), due before delivery."
-msgstr "(غير داخلة في السعر)، وتُستحق قبل التسليم."
+msgstr "(وهي ليست ضمن سعر الوحدة)، وتُسدَّد قبل التسليم."
 
 #. module: real_estate_eg_portal
 #. odoo-javascript
 #: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
 msgid "), due before delivery."
-msgstr ")، وتُستحق قبل التسليم."
+msgstr ")، وتُسدَّد قبل التسليم."
 
 #. module: real_estate_eg_portal
 #. odoo-javascript
 #: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
 msgid ", deposit included"
-msgstr "، شاملة الوديعة"
+msgstr "، شاملًا وديعة الصيانة"
 
 #. module: real_estate_eg_portal
 #. odoo-javascript
 #: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
 msgid ", last one"
-msgstr "، وآخر قسط"
+msgstr "، والقسط الأخير"
 
 #. module: real_estate_eg_portal
 #. odoo-javascript
@@ -64,13 +64,13 @@ msgstr "، وآخر قسط"
 msgid ""
 ". A line is \"To pay\" until its\n"
 "                invoice is paid in full."
-msgstr ". يظل البند «للدفع» إلى أن تُسدَّد فاتورته بالكامل."
+msgstr ". يظل البند «غير مدفوع» حتى تُسدَّد فاتورته بالكامل."
 
 #. module: real_estate_eg_portal
 #. odoo-javascript
 #: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
 msgid ". They will call you to agree the terms. Nothing to pay yet."
-msgstr ". سيتصل بك لتتفقا على الشروط. لا يوجد ما تدفعه الآن."
+msgstr ". سيتصل بك قريبًا للاتفاق على التفاصيل، ولا يوجد أي مبلغ مطلوب منك حاليًا."
 
 #. module: real_estate_eg_portal
 #. odoo-javascript
@@ -94,7 +94,7 @@ msgstr "14 رقمًا"
 #. odoo-javascript
 #: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
 msgid "14 digits, as on your card. Your agent checks it before the contract."
-msgstr "14 رقمًا كما في بطاقتك. يراجعه مندوبك قبل إعداد العقد."
+msgstr "14 رقمًا كما هو مكتوب في بطاقتك. سيراجعه مندوبك قبل إعداد العقد."
 
 #. module: real_estate_eg_portal
 #: model_terms:ir.ui.view,arch_db:real_estate_eg_portal.portal_user_dropdown_real_estate
@@ -110,7 +110,7 @@ msgstr "<i class=\"fa fa-pencil me-1\"/> تعديل"
 #. odoo-python
 #: code:addons/real_estate_eg_portal/controllers/main.py:0
 msgid "A foreign customer needs a passport number."
-msgstr "يلزم رقم جواز السفر للعميل الأجنبي."
+msgstr "للعملاء الأجانب، يلزم إدخال رقم جواز السفر."
 
 #. module: real_estate_eg_portal
 #. odoo-python
@@ -124,7 +124,7 @@ msgstr "الصورة تتبع مشروعًا واحدًا أو وحدة واحد
 msgid ""
 "A request, not a booking: the project's sales agent\n"
 "                                calls you. When the agent confirms, the unit is held for you for a few days while you pay the reservation amount."
-msgstr "هذا طلب وليس حجزًا: يتصل بك مندوب مبيعات المشروع. وعندما يؤكد المندوب، تُحجز الوحدة لك لعدة أيام إلى أن تدفع مبلغ الحجز."
+msgstr "هذا طلب وليس حجزًا نهائيًا: سيتصل بك مندوب مبيعات المشروع، وعندما يؤكد طلبك تُحجز لك الوحدة لبضعة أيام حتى تدفع مبلغ الحجز."
 
 #. module: real_estate_eg_portal
 #. odoo-javascript
@@ -173,7 +173,7 @@ msgstr "اتصال المندوب"
 #. odoo-javascript
 #: code:addons/real_estate_eg_portal/static/src/js/common.js:0 code:addons/real_estate_eg_portal/static/src/js/workflow.js:0
 msgid "Agent confirmed"
-msgstr "تأكيد المندوب"
+msgstr "أكّد المندوب"
 
 #. module: real_estate_eg_portal
 #: model:ir.model.fields,field_description:real_estate_eg_portal.field_real_estate_installment__aging_bucket
@@ -208,13 +208,13 @@ msgstr "المبلغ"
 #. odoo-javascript
 #: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
 msgid "Amounts in"
-msgstr "المبالغ بعملة"
+msgstr "جميع المبالغ بعملة"
 
 #. module: real_estate_eg_portal
 #. odoo-python
 #: code:addons/real_estate_eg_portal/controllers/main.py:0
 msgid "An Egyptian customer needs a valid 14-digit national ID."
-msgstr "يلزم رقم قومي صحيح من 14 رقمًا للعميل المصري."
+msgstr "للعملاء المصريين، يلزم إدخال رقم قومي صحيح من 14 رقمًا."
 
 #. module: real_estate_eg_portal
 #. odoo-javascript
@@ -299,7 +299,7 @@ msgstr "سبب الإلغاء"
 #. odoo-javascript
 #: code:addons/real_estate_eg_portal/static/src/js/common.js:0 code:addons/real_estate_eg_portal/static/src/js/workflow.js:0
 msgid "Cancelled"
-msgstr "ملغي"
+msgstr "ملغى"
 
 #. module: real_estate_eg_portal
 #: model:ir.model.fields,field_description:real_estate_eg_portal.field_real_estate_image__name
@@ -338,7 +338,7 @@ msgstr "مؤكد"
 #. odoo-javascript
 #: code:addons/real_estate_eg_portal/static/src/js/workflow.js:0
 msgid "Confirmed · paying"
-msgstr "مؤكد · قيد السداد"
+msgstr "مؤكد · جارٍ السداد"
 
 #. module: real_estate_eg_portal
 #. odoo-javascript
@@ -421,12 +421,12 @@ msgstr "الدفعة المقدمة ("
 #. odoo-javascript
 #: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
 msgid "Down payment from"
-msgstr "الدفعة المقدمة تبدأ من"
+msgstr "دفعة مقدمة تبدأ من"
 
 #. module: real_estate_eg_portal
 #: model_terms:ir.ui.view,arch_db:real_estate_eg_portal.portal_my_home_real_estate
 msgid "Download or pay"
-msgstr "تحميل أو سداد"
+msgstr "حمّل فواتيرك أو ادفعها"
 
 #. module: real_estate_eg_portal
 #. odoo-javascript
@@ -455,7 +455,7 @@ msgstr "البريد الإلكتروني"
 #. odoo-javascript
 #: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
 msgid "Every installment and the maintenance deposit are paid. Thank you."
-msgstr "تم سداد كل الأقساط ووديعة الصيانة. شكرًا لك."
+msgstr "تم سداد جميع الأقساط ووديعة الصيانة بالكامل. شكرًا لك."
 
 #. module: real_estate_eg_portal
 #. odoo-javascript
@@ -467,7 +467,7 @@ msgstr "موعد التسليم المتوقع"
 #. odoo-javascript
 #: code:addons/real_estate_eg_portal/static/src/js/common.js:0 code:addons/real_estate_eg_portal/static/src/js/workflow.js:0
 msgid "Expired"
-msgstr "منتهي"
+msgstr "انتهت المهلة"
 
 #. module: real_estate_eg_portal
 #. odoo-javascript
@@ -479,7 +479,7 @@ msgstr "تصفية البنود"
 #. odoo-javascript
 #: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
 msgid "Find your next unit"
-msgstr "اعثر على وحدتك القادمة"
+msgstr "ابحث عن وحدتك الجديدة"
 
 #. module: real_estate_eg_portal
 #. odoo-javascript
@@ -514,7 +514,7 @@ msgstr "تابع طلبي"
 #. odoo-javascript
 #: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
 msgid "Follow your payments and installments on the contract page."
-msgstr "تابع مدفوعاتك وأقساطك من صفحة العقد."
+msgstr "يمكنك متابعة مدفوعاتك وأقساطك من صفحة العقد."
 
 #. module: real_estate_eg_portal
 #. odoo-javascript
@@ -532,7 +532,7 @@ msgstr "تم السداد بالكامل"
 #. odoo-python
 #: code:addons/real_estate_eg_portal/controllers/main.py:0
 msgid "Give the nationality with the identity number."
-msgstr "أدخل الجنسية مع رقم الهوية."
+msgstr "يُرجى تحديد الجنسية مع رقم الهوية."
 
 #. module: real_estate_eg_portal
 #. odoo-javascript
@@ -549,12 +549,12 @@ msgstr "توجيه HTTP"
 #. odoo-javascript
 #: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
 msgid "Held until"
-msgstr "محجوزة حتى"
+msgstr "محجوزة لك حتى"
 
 #. module: real_estate_eg_portal
 #: model_terms:ir.ui.view,arch_db:real_estate_eg_portal.portal_layout_real_estate_welcome
 msgid "Here is where your unit, payments and requests stand today."
-msgstr "هذه حالة وحدتك ومدفوعاتك وطلباتك اليوم."
+msgstr "إليك آخر المستجدات عن وحدتك ومدفوعاتك وطلباتك."
 
 #. module: real_estate_eg_portal
 #. odoo-javascript
@@ -566,7 +566,7 @@ msgstr "الأعلى سعرًا"
 #. odoo-javascript
 #: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
 msgid "Hold started"
-msgstr "بدأت مهلة الحجز"
+msgstr "بدأت المهلة في"
 
 #. module: real_estate_eg_portal
 #: model_terms:ir.ui.view,arch_db:real_estate_eg_portal.real_estate_nav
@@ -619,7 +619,7 @@ msgstr "الأقساط"
 #. odoo-python
 #: code:addons/real_estate_eg_portal/models/ir_http.py:0
 msgid "Internal server error."
-msgstr "حدث خطأ داخلي في الخادم."
+msgstr "حدث خطأ غير متوقع في الخادم."
 
 #. module: real_estate_eg_portal
 #: model_terms:ir.ui.view,arch_db:real_estate_eg_portal.portal_my_home_real_estate
@@ -630,7 +630,7 @@ msgstr "الفواتير"
 #. odoo-javascript
 #: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
 msgid "Keep browsing"
-msgstr "واصل التصفح"
+msgstr "متابعة التصفح"
 
 #. module: real_estate_eg_portal
 #. odoo-javascript
@@ -668,19 +668,19 @@ msgstr "المتبقي"
 #. odoo-javascript
 #: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
 msgid "Left to pay"
-msgstr "المتبقي للدفع"
+msgstr "المتبقي للسداد"
 
 #. module: real_estate_eg_portal
 #. odoo-javascript
 #: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
 msgid "Left to pay includes the maintenance deposit ("
-msgstr "المتبقي للدفع يشمل وديعة الصيانة ("
+msgstr "يشمل المبلغ المتبقي وديعة الصيانة ("
 
 #. module: real_estate_eg_portal
 #. odoo-javascript
 #: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
 msgid "Left to pay includes the maintenance deposit,"
-msgstr "المتبقي للدفع يشمل وديعة الصيانة،"
+msgstr "يشمل المبلغ المتبقي وديعة الصيانة،"
 
 #. module: real_estate_eg_portal
 #. odoo-javascript
@@ -729,7 +729,7 @@ msgstr "وديعة الصيانة ("
 #. odoo-python
 #: code:addons/real_estate_eg_portal/models/ir_http.py:0
 msgid "Missing or invalid CSRF token: reload the page and try again."
-msgstr "رمز CSRF مفقود أو غير صالح: أعد تحميل الصفحة وحاول مرة أخرى."
+msgstr "رمز CSRF مفقود أو غير صالح: يُرجى إعادة تحميل الصفحة والمحاولة مرة أخرى."
 
 #. module: real_estate_eg_portal
 #: model_terms:ir.ui.view,arch_db:real_estate_eg_portal.portal_breadcrumbs_real_estate
@@ -807,7 +807,7 @@ msgstr "الدفعة القادمة"
 #. odoo-javascript
 #: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
 msgid "No available unit matches these filters."
-msgstr "لا توجد وحدة متاحة تطابق هذه الاختيارات."
+msgstr "لا توجد وحدات متاحة تطابق اختياراتك."
 
 #. module: real_estate_eg_portal
 #. odoo-javascript
@@ -819,13 +819,13 @@ msgstr "لا توجد أقساط لعرضها."
 #. odoo-javascript
 #: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
 msgid "No overdue amount"
-msgstr "لا توجد مبالغ متأخرة"
+msgstr "لا توجد أي متأخرات"
 
 #. module: real_estate_eg_portal
 #. odoo-javascript
 #: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
 msgid "No reservation yet."
-msgstr "لا يوجد حجز حتى الآن."
+msgstr "لا توجد لديك حجوزات حتى الآن."
 
 #. module: real_estate_eg_portal
 #. odoo-javascript
@@ -854,7 +854,7 @@ msgstr "ملاحظة لمندوبك"
 #. odoo-javascript
 #: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
 msgid "Nothing to pay yet. To cancel your request, call your agent."
-msgstr "لا يوجد ما تدفعه الآن. لإلغاء طلبك، اتصل بمندوبك."
+msgstr "لا يوجد أي مبلغ مطلوب منك حاليًا. ولإلغاء طلبك، تواصل مع مندوبك."
 
 #. module: real_estate_eg_portal
 #: model:ir.model.fields,field_description:real_estate_eg_portal.field_real_estate_plan_template__project_ids
@@ -871,7 +871,7 @@ msgstr "محجوزة مؤقتًا"
 #. odoo-javascript
 #: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
 msgid "Open"
-msgstr "مفتوح"
+msgstr "مفتوحة"
 
 #. module: real_estate_eg_portal
 #. odoo-javascript
@@ -883,7 +883,7 @@ msgstr "الطلبات المفتوحة"
 #. odoo-javascript
 #: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
 msgid "Open the contract"
-msgstr "افتح العقد"
+msgstr "عرض العقد"
 
 #. module: real_estate_eg_portal
 #. odoo-javascript
@@ -955,7 +955,7 @@ msgstr "الدفع والحجز"
 msgid ""
 "Pay at the sales office or by bank transfer. Your agent\n"
 "                                sends the invoice before the due date."
-msgstr "ادفع في مكتب المبيعات أو بالتحويل البنكي. يرسل لك مندوبك الفاتورة قبل موعد الاستحقاق."
+msgstr "يمكنك الدفع في مكتب المبيعات أو بتحويل بنكي، وسيرسل لك مندوبك الفاتورة قبل موعد الاستحقاق."
 
 #. module: real_estate_eg_portal
 #. odoo-javascript
@@ -1110,7 +1110,7 @@ msgstr "اطلب الحجز"
 #. odoo-javascript
 #: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
 msgid "Request sent"
-msgstr "تم إرسال الطلب"
+msgstr "تم إرسال طلبك"
 
 #. module: real_estate_eg_portal
 #. odoo-javascript
@@ -1167,7 +1167,7 @@ msgstr "المبلغ المحتجز"
 #. odoo-javascript
 #: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
 msgid "See all"
-msgstr "عرض كل"
+msgstr "عرض الكل:"
 
 #. module: real_estate_eg_portal
 #. odoo-python
@@ -1196,13 +1196,13 @@ msgstr "الترتيب"
 #. odoo-javascript
 #: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
 msgid "Show all"
-msgstr "عرض كل"
+msgstr "عرض الكل:"
 
 #. module: real_estate_eg_portal
 #. odoo-javascript
 #: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
 msgid "Showing"
-msgstr "عرض"
+msgstr "نعرض لك"
 
 #. module: real_estate_eg_portal
 #: model:ir.model.fields,help:real_estate_eg_portal.field_real_estate_project__portal_description
@@ -1237,7 +1237,7 @@ msgstr "ملخص"
 #. odoo-javascript
 #: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
 msgid "The amount is part of your down payment."
-msgstr "هذا المبلغ جزء من دفعتك المقدمة."
+msgstr "هذا المبلغ يُحتسب ضمن دفعتك المقدمة."
 
 #. module: real_estate_eg_portal
 #. odoo-python
@@ -1263,7 +1263,7 @@ msgid ""
 "The plans this project is sold with, worked out on this unit's\n"
 "                                price for a contract signed today. The agent agrees the final\n"
 "                                plan with you."
-msgstr "خطط السداد المتاحة لهذا المشروع، محسوبة على سعر هذه الوحدة لعقد يُوقَّع اليوم. ويتفق معك المندوب على الخطة النهائية."
+msgstr "خطط السداد المتاحة في هذا المشروع، محسوبة على سعر هذه الوحدة إذا وُقِّع العقد اليوم. وسيتفق معك المندوب على الخطة النهائية."
 
 #. module: real_estate_eg_portal
 #. odoo-javascript
@@ -1271,13 +1271,13 @@ msgstr "خطط السداد المتاحة لهذا المشروع، محسوب�
 msgid ""
 "The reservation amount was not confirmed in time. You can send\n"
 "                                a new request for an available unit."
-msgstr "لم يتم تأكيد مبلغ الحجز في الوقت المحدد. يمكنك إرسال طلب جديد لوحدة متاحة."
+msgstr "لم يُؤكَّد استلام مبلغ الحجز في الموعد المحدد. يمكنك إرسال طلب جديد لأي وحدة متاحة."
 
 #. module: real_estate_eg_portal
 #. odoo-javascript
 #: code:addons/real_estate_eg_portal/static/src/js/api_service.js:0
 msgid "The server cannot be reached."
-msgstr "تعذّر الاتصال بالخادم."
+msgstr "تعذّر الاتصال بالخادم. تحقّق من اتصالك بالإنترنت وحاول مرة أخرى."
 
 #. module: real_estate_eg_portal
 #. odoo-javascript
@@ -1291,7 +1291,7 @@ msgstr "الوحدة"
 msgid ""
 "The unit is held for you until then. After that the hold\n"
 "                            ends and the unit is offered to others."
-msgstr "الوحدة محجوزة لك حتى ذلك الموعد. بعده تنتهي المهلة وتُعرض الوحدة على غيرك."
+msgstr "الوحدة محجوزة لك حتى هذا الموعد، وبعده تنتهي المهلة وتُتاح الوحدة لعملاء آخرين."
 
 #. module: real_estate_eg_portal
 #. odoo-javascript
@@ -1301,7 +1301,7 @@ msgid ""
 "                                bank transfer; the sales manager then confirms your\n"
 "                                reservation. If it is not paid in time, the hold ends and\n"
 "                                the unit is offered to others."
-msgstr "الوحدة محجوزة لك مؤقتًا. ادفع في مكتب المبيعات أو بالتحويل البنكي، ثم يؤكد مدير المبيعات حجزك. وإذا لم يتم الدفع في الوقت المحدد، تنتهي المهلة وتُعرض الوحدة على غيرك."
+msgstr "الوحدة محجوزة لك مؤقتًا. يمكنك الدفع في مكتب المبيعات أو بتحويل بنكي، وبعدها يؤكد مدير المبيعات حجزك. وإذا لم يتم الدفع في الموعد، تنتهي المهلة وتُتاح الوحدة لعملاء آخرين."
 
 #. module: real_estate_eg_portal
 #. odoo-python
@@ -1319,19 +1319,19 @@ msgstr "تم إلغاء هذا العقد"
 #. odoo-javascript
 #: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
 msgid "This request is closed"
-msgstr "هذا الطلب مغلق"
+msgstr "تم إغلاق هذا الطلب"
 
 #. module: real_estate_eg_portal
 #. odoo-javascript
 #: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
 msgid "This unit is no longer offered."
-msgstr "هذه الوحدة لم تعد معروضة."
+msgstr "هذه الوحدة لم تعد متاحة للبيع."
 
 #. module: real_estate_eg_portal
 #. odoo-javascript
 #: code:addons/real_estate_eg_portal/static/src/js/common.js:0 code:addons/real_estate_eg_portal/static/src/js/my_records.js:0 code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
 msgid "To pay"
-msgstr "للدفع"
+msgstr "غير مدفوع"
 
 #. module: real_estate_eg_portal
 #. odoo-javascript
@@ -1359,13 +1359,13 @@ msgstr "غرامات التأخير غير المفوترة"
 #. odoo-javascript
 #: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0 model:ir.model.fields,field_description:real_estate_eg_portal.field_real_estate_image__unit_id
 msgid "Unit"
-msgstr "وحدة"
+msgstr "الوحدة"
 
 #. module: real_estate_eg_portal
 #. odoo-python
 #: code:addons/real_estate_eg_portal/controllers/main.py:0
 msgid "Unit %(unit)s is not available."
-msgstr "الوحدة %(unit)s غير متاحة."
+msgstr "الوحدة %(unit)s غير متاحة حاليًا."
 
 #. module: real_estate_eg_portal
 #: model:ir.model,name:real_estate_eg_portal.model_real_estate_reservation
@@ -1399,31 +1399,31 @@ msgstr "عرض صفحة الوحدة"
 #. odoo-javascript
 #: code:addons/real_estate_eg_portal/static/src/js/home_summary.js:0
 msgid "Waiting for agent"
-msgstr "في انتظار المندوب"
+msgstr "بانتظار المندوب"
 
 #. module: real_estate_eg_portal
 #. odoo-javascript
 #: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
 msgid "Waiting for the next invoice"
-msgstr "في انتظار الفاتورة القادمة"
+msgstr "بانتظار الفاتورة القادمة"
 
 #. module: real_estate_eg_portal
 #. odoo-javascript
 #: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
 msgid "Waiting for the sales manager"
-msgstr "في انتظار مدير المبيعات"
+msgstr "بانتظار موافقة مدير المبيعات"
 
 #. module: real_estate_eg_portal
 #. odoo-javascript
 #: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
 msgid "Waiting for your agent."
-msgstr "في انتظار مندوبك."
+msgstr "بانتظار مندوبك."
 
 #. module: real_estate_eg_portal
 #. odoo-javascript
 #: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
 msgid "Waiting for your sales agent"
-msgstr "في انتظار مندوب المبيعات"
+msgstr "بانتظار اتصال مندوب المبيعات"
 
 #. module: real_estate_eg_portal
 #. odoo-javascript
@@ -1432,7 +1432,7 @@ msgid ""
 "We received the reservation amount. Your agent prepares the\n"
 "                                contract and its payment schedule; you sign it at the sales\n"
 "                                office."
-msgstr "استلمنا مبلغ الحجز. يجهّز مندوبك العقد وجدول السداد، وتوقّعه في مكتب المبيعات."
+msgstr "استلمنا مبلغ الحجز، شكرًا لك. يعمل مندوبك الآن على تجهيز العقد وجدول السداد، ثم توقّع العقد في مكتب المبيعات."
 
 #. module: real_estate_eg_portal
 #. odoo-javascript
@@ -1440,7 +1440,7 @@ msgstr "استلمنا مبلغ الحجز. يجهّز مندوبك العقد �
 msgid ""
 "We received the reservation amount;\n"
 "                        your agent prepares the contract."
-msgstr "استلمنا مبلغ الحجز، ويجهّز مندوبك العقد."
+msgstr "استلمنا مبلغ الحجز، ويجهّز مندوبك العقد الآن."
 
 #. module: real_estate_eg_portal
 #: model_terms:ir.ui.view,arch_db:real_estate_eg_portal.portal_layout_real_estate_welcome
@@ -1456,7 +1456,7 @@ msgstr "ما دفعته"
 #. module: real_estate_eg_portal
 #: model_terms:ir.ui.view,arch_db:real_estate_eg_portal.portal_my_home_real_estate
 msgid "Where we send papers"
-msgstr "عنوان إرسال الأوراق"
+msgstr "العنوان الذي نرسل إليه أوراقك"
 
 #. module: real_estate_eg_portal
 #. odoo-python
@@ -1474,7 +1474,7 @@ msgstr "لديك بالفعل حجز مفتوح لهذه الوحدة."
 #. odoo-python
 #: code:addons/real_estate_eg_portal/models/ir_http.py:0
 msgid "You are not logged in or your session has expired: log in again."
-msgstr "لم تسجّل الدخول أو انتهت جلستك: سجّل الدخول مرة أخرى."
+msgstr "لم تسجّل دخولك أو انتهت جلستك: يُرجى تسجيل الدخول مرة أخرى."
 
 #. module: real_estate_eg_portal
 #. odoo-javascript
@@ -1486,7 +1486,7 @@ msgstr "يمكنك تصفّح الوحدات المتاحة وإرسال طلب 
 #. odoo-javascript
 #: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
 msgid "You have no contract yet."
-msgstr "ليس لديك عقد حتى الآن."
+msgstr "لا توجد لديك عقود حتى الآن."
 
 #. module: real_estate_eg_portal
 #. odoo-javascript
@@ -1498,19 +1498,19 @@ msgstr "تدفع"
 #. odoo-javascript
 #: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
 msgid "You received the unit on"
-msgstr "استلمت الوحدة بتاريخ"
+msgstr "استلمت الوحدة في"
 
 #. module: real_estate_eg_portal
 #. odoo-javascript
 #: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
 msgid "You requested this unit: view your request"
-msgstr "لقد طلبت هذه الوحدة: اعرض طلبك"
+msgstr "طلبت هذه الوحدة من قبل: اعرض طلبك"
 
 #. module: real_estate_eg_portal
 #. odoo-javascript
 #: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
 msgid "You send"
-msgstr "ترسل"
+msgstr "ترسل طلبك"
 
 #. module: real_estate_eg_portal
 #. odoo-javascript
@@ -1525,19 +1525,19 @@ msgid ""
 "Your agent prepared the contract and its payment schedule.\n"
 "                                Once the sales manager approves it, the contract is confirmed\n"
 "                                and the first invoices are issued."
-msgstr "جهّز مندوبك العقد وجدول السداد. وبمجرد موافقة مدير المبيعات عليه يصبح العقد مؤكدًا وتصدر الفواتير الأولى."
+msgstr "جهّز مندوبك العقد وجدول السداد. وبمجرد أن يعتمده مدير المبيعات، يصبح العقد مؤكدًا وتصدر أولى الفواتير."
 
 #. module: real_estate_eg_portal
 #. odoo-javascript
 #: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
 msgid "Your agent will contact you about any amount to be refunded."
-msgstr "سيتواصل معك مندوبك بشأن أي مبلغ مسترد."
+msgstr "سيتواصل معك مندوبك بخصوص أي مبلغ مستحق لك."
 
 #. module: real_estate_eg_portal
 #. odoo-javascript
 #: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
 msgid "Your contract is being prepared"
-msgstr "عقدك قيد التجهيز"
+msgstr "جارٍ تجهيز عقدك"
 
 #. module: real_estate_eg_portal
 #. odoo-javascript
@@ -1575,13 +1575,13 @@ msgstr "مندوب المبيعات"
 msgid ""
 "Your sales agent will\n"
 "                        call you to agree the terms. Nothing to pay yet."
-msgstr "سيتصل بك مندوب المبيعات لتتفقا على الشروط. لا يوجد ما تدفعه الآن."
+msgstr "سيتصل بك مندوب المبيعات قريبًا للاتفاق على التفاصيل، ولا يوجد أي مبلغ مطلوب منك حاليًا."
 
 #. module: real_estate_eg_portal
 #. odoo-javascript
 #: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
 msgid "Your units, what you have paid and what is left."
-msgstr "وحداتك وما دفعته وما تبقّى."
+msgstr "وحداتك، وما دفعته، وما تبقّى عليك."
 
 #. module: real_estate_eg_portal
 #. odoo-javascript
@@ -1593,7 +1593,7 @@ msgstr "بعد السداد"
 #. odoo-javascript
 #: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
 msgid "all on time"
-msgstr "كلها في موعدها"
+msgstr "كل المدفوعات في موعدها"
 
 #. module: real_estate_eg_portal
 #. odoo-javascript
@@ -1611,7 +1611,7 @@ msgstr "عند التوقيع"
 #. odoo-javascript
 #: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
 msgid "available"
-msgstr "متاحة"
+msgstr "وحدة متاحة"
 
 #. module: real_estate_eg_portal
 #. odoo-javascript
@@ -1629,13 +1629,13 @@ msgstr "قبل"
 #. odoo-javascript
 #: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
 msgid "by"
-msgstr "حتى"
+msgstr "في موعد أقصاه"
 
 #. module: real_estate_eg_portal
 #. odoo-javascript
 #: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
 msgid "deposit"
-msgstr "وديعة"
+msgstr "الوديعة"
 
 #. module: real_estate_eg_portal
 #. odoo-javascript
@@ -1676,7 +1676,7 @@ msgstr "كل سنة"
 #. odoo-javascript
 #: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
 msgid "first one"
-msgstr "أول قسط بعد"
+msgstr "يبدأ أول قسط بعد"
 
 #. module: real_estate_eg_portal
 #. odoo-javascript
@@ -1700,19 +1700,19 @@ msgstr "الأعلى سعرًا أولًا"
 #. odoo-javascript
 #: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
 msgid "in"
-msgstr "خلال"
+msgstr "بعد"
 
 #. module: real_estate_eg_portal
 #. odoo-javascript
 #: code:addons/real_estate_eg_portal/static/src/js/my_records.js:0
 msgid "in %s"
-msgstr "خلال %s"
+msgstr "بعد %s"
 
 #. module: real_estate_eg_portal
 #. odoo-javascript
 #: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
 msgid "in progress"
-msgstr "قيد التنفيذ"
+msgstr "جارٍ الآن"
 
 #. module: real_estate_eg_portal
 #. odoo-javascript
@@ -1730,19 +1730,19 @@ msgstr "قسط،"
 #. odoo-javascript
 #: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
 msgid "is overdue: please pay it at the sales office or by bank transfer."
-msgstr "متأخر السداد: يرجى سداده في مكتب المبيعات أو بالتحويل البنكي."
+msgstr "متأخر عن موعده، يُرجى سداده في مكتب المبيعات أو بتحويل بنكي."
 
 #. module: real_estate_eg_portal
 #. odoo-javascript
 #: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
 msgid "is with the sales agent of"
-msgstr "لدى مندوب المبيعات في"
+msgstr "وصل إلى مندوب المبيعات في"
 
 #. module: real_estate_eg_portal
 #. odoo-javascript
 #: code:addons/real_estate_eg_portal/static/src/js/workflow.js:0
 msgid "key handover"
-msgstr "تسليم المفتاح"
+msgstr "استلام المفاتيح"
 
 #. module: real_estate_eg_portal
 #. odoo-javascript
@@ -1754,7 +1754,7 @@ msgstr "الأكبر مساحة أولًا"
 #. odoo-javascript
 #: code:addons/real_estate_eg_portal/static/src/js/workflow.js:0
 msgid "last line %s"
-msgstr "آخر بند %s"
+msgstr "آخر دفعة %s"
 
 #. module: real_estate_eg_portal
 #. odoo-javascript
@@ -1802,7 +1802,7 @@ msgstr "يجب أن تكون الجنسية egyptian أو foreign."
 #. odoo-javascript
 #: code:addons/real_estate_eg_portal/static/src/js/workflow.js:0
 msgid "now · %s left"
-msgstr "الآن · متبقي %s"
+msgstr "الآن · يتبقى %s"
 
 #. module: real_estate_eg_portal
 #. odoo-javascript
@@ -1814,25 +1814,25 @@ msgstr "من"
 #. odoo-javascript
 #: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
 msgid "of 5 allowed"
-msgstr "من أصل 5 مسموح بها"
+msgstr "من 5 طلبات مسموح بها"
 
 #. module: real_estate_eg_portal
 #. odoo-javascript
 #: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
 msgid "open requests of 5 allowed, one per unit. To cancel a request, call your sales agent."
-msgstr "طلبات مفتوحة من أصل 5 مسموح بها، بواقع طلب واحد لكل وحدة. لإلغاء طلب، اتصل بمندوب المبيعات."
+msgstr "من أصل 5 طلبات مفتوحة مسموح بها، بحد أقصى طلب واحد لكل وحدة. لإلغاء أي طلب، تواصل مع مندوب المبيعات."
 
 #. module: real_estate_eg_portal
 #. odoo-javascript
 #: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
 msgid "optional, e.g. the best time to call"
-msgstr "اختياري، مثل أنسب وقت للاتصال"
+msgstr "اختياري، مثل أنسب وقت للاتصال بك"
 
 #. module: real_estate_eg_portal
 #. odoo-javascript
 #: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
 msgid "other"
-msgstr "طلب آخر"
+msgstr "من العملاء الآخرين"
 
 #. module: real_estate_eg_portal
 #. odoo-javascript
@@ -1850,7 +1850,7 @@ msgstr "مدفوع ("
 #. odoo-javascript
 #: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
 msgid "pay the reservation amount of"
-msgstr "ادفع مبلغ الحجز البالغ"
+msgstr "ادفع مبلغ الحجز"
 
 #. module: real_estate_eg_portal
 #. odoo-javascript
@@ -1862,31 +1862,31 @@ msgstr "السعر"
 #. odoo-javascript
 #: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
 msgid "request is"
-msgstr "في"
+msgstr "ينتظر"
 
 #. module: real_estate_eg_portal
 #. odoo-javascript
 #: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
 msgid "requests are"
-msgstr "في"
+msgstr "ينتظرون"
 
 #. module: real_estate_eg_portal
 #. odoo-javascript
 #: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
 msgid "reserve with"
-msgstr "احجز بـ"
+msgstr "مبلغ الحجز"
 
 #. module: real_estate_eg_portal
 #. odoo-javascript
 #: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
 msgid "this request. Nothing to pay now."
-msgstr "هذا الطلب. لا يوجد ما تدفعه الآن."
+msgstr "الآن، دون دفع أي مبلغ."
 
 #. module: real_estate_eg_portal
 #. odoo-javascript
 #: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
 msgid "to agree the terms, then holds the unit for you."
-msgstr "لتتفقا على الشروط، ثم يحجز لك الوحدة."
+msgstr "للاتفاق على التفاصيل، ثم يحجز لك الوحدة."
 
 #. module: real_estate_eg_portal
 #. odoo-javascript
@@ -1910,19 +1910,19 @@ msgstr "وحدة"
 #. odoo-javascript
 #: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
 msgid "units. Send a request and your sales agent calls you."
-msgstr "وحدة. أرسل طلبًا ويتصل بك مندوب المبيعات."
+msgstr "وحدة متاحة. أرسل طلبك وسيتواصل معك مندوب المبيعات."
 
 #. module: real_estate_eg_portal
 #. odoo-javascript
 #: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
 msgid "waiting for the agent"
-msgstr "انتظار المندوب"
+msgstr "اتصال المندوب"
 
 #. module: real_estate_eg_portal
 #. odoo-javascript
 #: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
 msgid "waiting for the agent. You can still ask: the first one the agent confirms holds the unit."
-msgstr "انتظار المندوب. يمكنك الطلب أيضًا: أول طلب يؤكده المندوب هو الذي يحجز الوحدة."
+msgstr "اتصال المندوب. ما زال بإمكانك تقديم طلب، وأول طلب يؤكده المندوب هو الذي يحجز الوحدة."
 
 #. module: real_estate_eg_portal
 #. odoo-javascript
@@ -1937,13 +1937,13 @@ msgid ""
 "will call\n"
 "                                you to agree the terms. Other customers may also have asked for\n"
 "                                this unit: the first one the agent confirms holds it."
-msgstr "سيتصل بك لتتفقا على الشروط. قد يكون عملاء آخرون قد طلبوا هذه الوحدة أيضًا: أول طلب يؤكده المندوب هو الذي يحجزها."
+msgstr "سيتصل بك قريبًا للاتفاق على التفاصيل. قد يكون عملاء آخرون طلبوا هذه الوحدة أيضًا، وأول طلب يؤكده المندوب هو الذي يحجزها."
 
 #. module: real_estate_eg_portal
 #. odoo-javascript
 #: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
 msgid "within the hold to reserve it."
-msgstr "خلال مهلة الحجز لتثبيت الحجز."
+msgstr "خلال مهلة الحجز لتثبيت حجزك."
 
 #. module: real_estate_eg_portal
 #. odoo-javascript
@@ -1955,7 +1955,7 @@ msgstr "· عقد"
 #. odoo-javascript
 #: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
 msgid "· delivery expected"
-msgstr "· التسليم المتوقع"
+msgstr "· موعد التسليم المتوقع"
 
 #. module: real_estate_eg_portal
 #. odoo-javascript
@@ -1967,19 +1967,19 @@ msgstr "· يستحق في"
 #. odoo-javascript
 #: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
 msgid "· ends"
-msgstr "· ينتهي في"
+msgstr "· تنتهي في"
 
 #. module: real_estate_eg_portal
 #. odoo-javascript
 #: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
 msgid "· held until"
-msgstr "· محجوزة حتى"
+msgstr "· محجوزة لك حتى"
 
 #. module: real_estate_eg_portal
 #. odoo-javascript
 #: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
 msgid "· requested"
-msgstr "· طُلب في"
+msgstr "· تاريخ الطلب"
 
 #. module: real_estate_eg_portal
 #. odoo-javascript
