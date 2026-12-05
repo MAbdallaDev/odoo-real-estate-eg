@@ -41,6 +41,17 @@ export function formatDate(value) {
   });
 }
 
+/** A date as month and year, e.g. "Nov 2033". */
+export function formatMonth(value) {
+  if (!value) {
+    return "";
+  }
+  return new Date(`${String(value).slice(0, 10)}T00:00:00`).toLocaleDateString(
+    locale(),
+    {year: "numeric", month: "short"}
+  );
+}
+
 /** BR-48: a reservation's state, its label and its badge colour. */
 export function reservationState(state) {
   const states = {

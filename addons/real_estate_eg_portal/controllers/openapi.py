@@ -527,6 +527,19 @@ def openapi_spec():
                             "schedule, invoiced or not.",
                         },
                         "unit_image_url": {"type": "string", "nullable": True},
+                        "lines_total": {
+                            "type": "integer",
+                            "description": "Schedule lines, cancelled ones left out "
+                            "(one contract only).",
+                        },
+                        "lines_paid": {"type": "integer"},
+                        "open_installments": {
+                            "type": "integer",
+                            "description": "Lines still to pay, the maintenance "
+                            "deposit apart.",
+                        },
+                        "has_open_deposit": {"type": "boolean"},
+                        "last_due_date": DATE_OR_NULL,
                         "maintenance_left": {
                             **MONEY,
                             "description": "The maintenance deposit still to "
