@@ -105,7 +105,7 @@
             >
                         <span class="o_re_eyebrow">My unit</span>
                         <span
-                t-attf-class="badge {{ contractState(state.contract.state).badge }}"
+                t-attf-class="badge o_re_state {{ contractState(state.contract.state).badge }}"
                 t-esc="contractState(state.contract.state).label"
               />
                     </div>
@@ -184,7 +184,7 @@
                             </div>
                         </div>
                         <span
-                t-attf-class="badge {{ requestState(reservation.state).badge }}"
+                t-attf-class="badge o_re_state {{ requestState(reservation.state).badge }}"
                 t-esc="requestState(reservation.state).label"
               />
                     </div>
