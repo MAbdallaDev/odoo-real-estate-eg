@@ -76,6 +76,14 @@ class IrHttp(models.AbstractModel):
         ):
             raise CsrfError()
         cls._auth_method_user()
+        # The page the customer looks at is in the language of its URL (the
+        # ``frontend_lang`` cookie): answer the API in that language too, not
+        # in the language saved on the user.
+        frontend_lang = request.env["ir.http"].get_nearest_lang(
+            httprequest.cookies.get("frontend_lang")
+        )
+        if frontend_lang:
+            request.update_context(lang=frontend_lang)
 
     @classmethod
     def _handle_error(cls, exception):

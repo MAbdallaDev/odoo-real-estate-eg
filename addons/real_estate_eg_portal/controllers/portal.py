@@ -12,6 +12,7 @@ from werkzeug.exceptions import NotFound
 
 from odoo.http import request, route
 
+from odoo.addons.http_routing.controllers.main import Routing
 from odoo.addons.portal.controllers.portal import CustomerPortal
 
 # BR-60: the counters of the cards on the portal home page (/my).
@@ -182,3 +183,16 @@ class RealEstatePortal(CustomerPortal):
             {"contractId": contract.id},
             re_contract=contract,
         )
+
+
+class RealEstateTranslations(Routing):
+    def get_website_translations(self, hash=None, lang=None, mods=None):
+        """The OWL pages ask for their translations without a language when
+        the page has none in its ``<html lang>``: give them the language the
+        customer chose (the ``frontend_lang`` cookie, set by the language
+        button), not the one saved on the user."""
+        if not lang:
+            lang = request.env["ir.http"].get_nearest_lang(
+                request.cookies.get("frontend_lang")
+            )
+        return super().get_website_translations(hash=hash, lang=lang, mods=mods)

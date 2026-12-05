@@ -60,6 +60,16 @@
     inherit_id="portal.frontend_layout"
     priority="40"
   >
+        <!-- The page says its language in <html lang>: Odoo asks for the
+             translations of the OWL pages with it, so without it every
+             language shares one (cached) translation file. -->
+        <xpath expr="//html" position="attributes">
+            <attribute
+        name="t-att-lang"
+        add="request.env.lang.replace('_', '-')"
+        separator=" "
+      />
+        </xpath>
         <xpath expr="//a[hasclass('navbar-brand')]/img" position="attributes">
             <attribute name="t-if">not res_company.uses_default_logo</attribute>
         </xpath>
