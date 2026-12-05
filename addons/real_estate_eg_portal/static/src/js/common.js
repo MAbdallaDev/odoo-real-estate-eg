@@ -117,5 +117,5 @@ export function initials(name) {
 /** US-19: the title of a page and its one line of help. */
 export class PageTitle extends Component {
   static template = "real_estate_eg_portal.PageTitle";
-  static props = {slots: Object};
+  static props = {slots: Object, class: {type: String, optional: true}};
 }

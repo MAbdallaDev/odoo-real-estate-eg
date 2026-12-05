@@ -37,7 +37,7 @@
 
     <!-- US-19: the page title and its one line of help. -->
     <t t-name="real_estate_eg_portal.PageTitle">
-        <div class="mb-3">
+        <div t-attf-class="mb-3 {{ props.class or '' }}">
             <h1 class="h3 mb-1"><t t-slot="title" /></h1>
             <p class="text-muted mb-0"><t t-slot="default" /></p>
         </div>
@@ -240,13 +240,12 @@
 
     <!-- AC-16.2 / US-19: the available units. -->
     <t t-name="real_estate_eg_portal.UnitList">
-        <PageTitle>
+        <PageTitle class="'o_re_units_title'">
             <t t-set-slot="title">Available units</t>
             <t
         t-esc="state.meta.total"
       /> units. Send a request and your sales agent calls you.
         </PageTitle>
-        <RequestSent t-if="state.sent" reservation="state.sent" />
 
         <div class="d-flex flex-wrap gap-2 mb-3" role="group" aria-label="Project">
             <button
@@ -319,7 +318,54 @@
           />
                 </select>
             </div>
+            <div class="col-sm-6 col-md-3">
+                <label
+          class="form-label small text-muted fw-semibold mb-1"
+          for="re_price_max"
+        >Price up to</label>
+                <select
+          id="re_price_max"
+          class="form-select"
+          t-model="state.filters.price_max"
+          t-on-change="onFilter"
+        >
+                    <option value="">Any price</option>
+                    <option
+            t-foreach="priceSteps"
+            t-as="step"
+            t-key="step.value"
+            t-att-value="step.value"
+            t-esc="step.label"
+          />
+                </select>
+            </div>
+            <div class="col-sm-6 col-md-3 ms-md-auto">
+                <label
+          class="form-label small text-muted fw-semibold mb-1"
+          for="re_sort"
+        >Sort by</label>
+                <select
+          id="re_sort"
+          class="form-select"
+          t-model="state.filters.sort"
+          t-on-change="onFilter"
+        >
+                    <option
+            t-foreach="sortChoices"
+            t-as="choice"
+            t-key="choice[0]"
+            t-att-value="choice[0]"
+            t-esc="choice[1]"
+          />
+                </select>
+            </div>
         </div>
+
+        <p t-if="state.units.length" class="o_re_shown small text-muted mb-2">
+            Showing <t t-esc="state.units.length" /> units<t
+        t-if="state.meta.total > state.units.length"
+      > of <t t-esc="state.meta.total" /></t> · <t t-esc="sortSummary" />
+        </p>
 
         <div
       t-if="state.loading and !state.units.length"
@@ -421,29 +467,10 @@
         <ReserveForm
       t-if="state.selected"
       unit="state.selected"
+      typeLabel="unitTypeLabel(state.selected.unit_type)"
       onSent.bind="onSent"
       onClose.bind="close"
     />
-    </t>
-
-    <!-- AC-16.2 / BR-57: after a request is sent. -->
-    <t t-name="real_estate_eg_portal.RequestSent">
-        <div class="alert alert-success d-flex gap-3 align-items-start" role="status">
-            <i class="fa fa-check-circle fa-2x" />
-            <div>
-                <strong>Request <t t-esc="props.reservation.reference" /> sent.</strong>
-                <div>
-                    The sales agent of <t t-esc="props.reservation.project.name" /> will
-                    call you to agree the terms. When the agent confirms, the unit is held for you for a few days while you pay the reservation amount.
-                </div>
-                <a
-          class="btn btn-sm btn-success mt-2"
-          href="/my/real-estate/reservations"
-        >
-                    See my reservations
-                </a>
-            </div>
-        </div>
     </t>
 
     <!-- US-17 / BR-63 / US-19: one unit's page. -->
@@ -451,7 +478,6 @@
         <t t-call="real_estate_eg_portal.Loading" />
         <t t-set="unit" t-value="state.unit" />
         <t t-if="unit">
-            <RequestSent t-if="state.sent" reservation="state.sent" />
             <div
         class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-3"
       >
@@ -462,20 +488,31 @@
                 t-esc="unit.project.location"
               /></t>
                     </div>
-                    <h1 class="h3 mb-0"><t t-esc="unitTypeLabel" /> <t
+                    <h1 class="h3 mb-0 o_re_unit_title"><t t-esc="unitTypeLabel" /> <t
               t-esc="unit.code"
             /></h1>
                 </div>
                 <span
-          t-attf-class="badge fs-6 {{ unitState.badge }}"
+          t-attf-class="badge o_re_state {{ unitState.badge }}"
           t-esc="unitState.label"
         />
             </div>
             <div class="row g-4">
                 <div class="col-lg-8">
                     <div t-if="unit.images.length" class="o_re_gallery">
-                        <div class="o_re_gallery_grid">
-                            <figure class="o_re_gallery_hero mb-0">
+                        <t t-set="onPlan" t-value="state.photo >= unit.images.length" />
+                        <figure class="o_re_gallery_hero mb-0">
+                            <t t-if="onPlan">
+                                <img
+                  class="o_re_gallery_main o_re_gallery_plan"
+                  t-att-src="unit.floor_plan_url"
+                  t-attf-alt="Floor plan of {{ unit.code }}"
+                />
+                                <figcaption
+                  class="o_re_gallery_count"
+                >Floor plan</figcaption>
+                            </t>
+                            <t t-else="">
                                 <img
                   class="o_re_gallery_main"
                   t-att-src="unit.images[state.photo].url"
@@ -489,43 +526,40 @@
                       t-esc="unit.images[state.photo].caption"
                     /></t>
                                 </figcaption>
-                            </figure>
-                            <div
-                t-if="unit.images.length > 1 or unit.floor_plan_url"
-                class="o_re_gallery_thumbs"
+                            </t>
+                        </figure>
+                        <div
+              t-if="unit.images.length > 1 or unit.floor_plan_url"
+              class="o_re_gallery_thumbs"
+            >
+                            <button
+                t-foreach="unit.images"
+                t-as="image"
+                t-key="image.id"
+                type="button"
+                t-attf-class="btn p-0 {{ image_index === state.photo ? 'active' : '' }}"
+                t-att-aria-label="image.caption or ('Photo ' + (image_index + 1))"
+                t-att-aria-pressed="image_index === state.photo ? 'true' : 'false'"
+                t-on-click="() => this.showPhoto(image_index)"
               >
-                                <button
-                  t-foreach="unit.images.slice(0, 4)"
-                  t-as="image"
-                  t-key="image.id"
-                  type="button"
-                  t-attf-class="btn p-0 {{ image_index === state.photo ? 'active' : '' }}"
-                  t-att-aria-label="image.caption or ('Photo ' + (image_index + 1))"
-                  t-att-aria-pressed="image_index === state.photo ? 'true' : 'false'"
-                  t-on-click="() => this.showPhoto(image_index)"
-                >
-                                    <img
-                    t-att-src="image.thumbnail_url"
-                    alt=""
-                    loading="lazy"
-                  />
-                                </button>
-                                <a
-                  t-if="unit.floor_plan_url"
-                  class="o_re_plan_tile"
-                  t-att-href="unit.floor_plan_url"
-                  target="_blank"
-                >
-                                    <i
-                    class="fa fa-th-large fa-lg"
-                    aria-hidden="true"
-                  />
-                                    Floor plan
-                                </a>
-                            </div>
+                                <img
+                  t-att-src="image.thumbnail_url"
+                  alt=""
+                  loading="lazy"
+                />
+                            </button>
+                            <button
+                t-if="unit.floor_plan_url"
+                type="button"
+                t-attf-class="btn o_re_plan_tile {{ onPlan ? 'active' : '' }}"
+                t-att-aria-pressed="onPlan ? 'true' : 'false'"
+                t-on-click="() => this.showPhoto(unit.images.length)"
+              >
+                                <i class="fa fa-th-large fa-lg" aria-hidden="true" />
+                                Floor plan
+                            </button>
                         </div>
                     </div>
-
                     <div class="o_re_card o_re_facts mt-4">
                         <div><span>Type</span><b t-esc="unitTypeLabel" /></div>
                         <div><span>Area</span><b><t t-esc="unit.area" /> m²</b></div>
@@ -551,7 +585,7 @@
                         </div>
                     </div>
 
-                    <t t-if="unit.floor_plan_url">
+                    <t t-if="unit.floor_plan_url and !unit.images.length">
                         <h2 class="h5 mt-4">Floor plan</h2>
                         <a t-att-href="unit.floor_plan_url" target="_blank">
                             <img
@@ -599,6 +633,7 @@
                                     <b
                     t-esc="formatMoney(plan.down_payment, unit.currency)"
                   />
+                                    <span>when you sign</span>
                                 </div>
                                 <div t-if="plan.installment_count">
                                     <span>
@@ -610,23 +645,15 @@
                                     <b
                     t-esc="formatMoney(plan.installment_amount, unit.currency)"
                   />
-                                    <span
-                    t-if="plan.last_installment_amount !== plan.installment_amount"
-                  >
-                                        last one
-                                        <t
-                      t-esc="formatMoney(plan.last_installment_amount, unit.currency)"
-                    />
-                                    </span>
-                                </div>
-                                <div t-if="plan.installment_count">
-                                    <span>First installment</span>
-                                    <b>
-                                        <t
+                                    <span>
+                                        first one <t
                       t-esc="plan.first_installment_months"
-                    /> months
-                                        after signing
-                                    </b>
+                    /> months after signing<t
+                      t-if="plan.last_installment_amount !== plan.installment_amount"
+                    >, last one <t
+                        t-esc="formatMoney(plan.last_installment_amount, unit.currency)"
+                      /></t>
+                                    </span>
                                 </div>
                                 <div t-if="plan.maintenance">
                                     <span>
@@ -659,13 +686,10 @@
                                 <span><i
                     class="o_re_bar_maintenance"
                   />Maintenance</span>
+                                <span class="ms-auto text-body">Total <strong
+                    t-esc="formatMoney(plan.total, unit.currency)"
+                  />, deposit included</span>
                             </div>
-                            <p class="small text-muted mt-3 mb-0">
-                                Total <t
-                  t-esc="formatMoney(plan.total, unit.currency)"
-                />,
-                                the maintenance deposit included.
-                            </p>
                         </div>
                     </t>
 
@@ -737,7 +761,7 @@
                   aria-hidden="true"
                 />You requested this unit: view your request</a>
                         </t>
-                        <t t-elif="unit.state === 'available' and !state.sent">
+                        <t t-elif="unit.state === 'available'">
                             <button
                 class="btn btn-primary w-100 mt-3"
                 t-on-click="() => this.openRequest()"
@@ -765,13 +789,14 @@
             <ReserveForm
         t-if="state.requesting"
         unit="unit"
+        typeLabel="unitTypeLabel"
         onSent.bind="onSent"
         onClose.bind="closeRequest"
       />
         </t>
     </t>
 
-    <!-- AC-16.2 / US-19: the request dialog. -->
+    <!-- AC-16.2 / US-19: the request dialog, and its thanks once sent. -->
     <t t-name="real_estate_eg_portal.ReserveForm">
         <div
       class="modal d-block o_re_modal"
@@ -782,141 +807,212 @@
       t-ref="dialog"
     >
             <div class="modal-dialog modal-dialog-centered">
-                <form class="modal-content o_re_dialog" t-on-submit.prevent="send">
-                    <div class="modal-header">
-                        <h2
-              id="re_reserve_title"
-              class="modal-title h5"
-            >Request a reservation</h2>
-                        <button
-              type="button"
-              class="btn-close"
-              aria-label="Close"
-              t-on-click="props.onClose"
-            />
-                    </div>
-                    <div class="modal-body">
-                        <div class="o_re_summary rounded p-3 mb-3">
-                            <div class="fw-bold">
-                                <t t-esc="props.unit.code" /> · <t
-                  t-esc="props.unit.project.name"
-                />
-                            </div>
-                            <div class="small text-muted">
-                                <t t-if="props.unit.bedrooms > 0"><t
-                    t-esc="props.unit.bedrooms"
-                  /> bedrooms · </t>
-                                <t t-esc="props.unit.area" /> m²
-                            </div>
-                            <div
-                class="fw-bold"
-                t-esc="formatMoney(props.unit.list_price, props.unit.currency)"
-              />
-                        </div>
-                        <p class="small text-muted">
-                            This is a request, not a booking. The project's sales agent
-                            calls you to agree the terms. When the agent confirms, the unit is held for you for a few days while you pay the reservation amount.
+                <div class="modal-content o_re_dialog">
+                    <div t-if="state.sent" class="o_re_sent">
+                        <span class="o_re_sent_icon"><i
+                class="fa fa-check fa-2x"
+                aria-hidden="true"
+              /></span>
+                        <h2 id="re_reserve_title" class="h4 mb-0">Request sent</h2>
+                        <p class="mb-0">
+                            Your request for <strong
+                t-esc="props.unit.code"
+              /> is with the sales agent of <t
+                t-esc="state.sent.project.name"
+              />. They will call you to agree the terms. Nothing to pay yet.
                         </p>
-                        <div
-              t-if="state.error"
-              class="alert alert-danger py-2"
-              role="alert"
-            >
-                            <t t-esc="state.error" />
+                        <div class="small text-muted">
+                            Reference <t t-esc="state.sent.reference" />
                         </div>
-                        <div class="mb-3">
-                            <div class="form-label fw-semibold">Nationality</div>
-                            <div class="d-flex gap-2">
-                                <input
-                  id="re_nat_eg"
-                  class="btn-check"
-                  type="radio"
-                  value="egyptian"
-                  t-model="state.nationality"
+                        <div class="d-flex flex-wrap justify-content-center gap-2 mt-2">
+                            <a
+                class="btn btn-outline-secondary"
+                href="/my/real-estate/units"
+              >Keep browsing</a>
+                            <a
+                class="btn btn-primary"
+                t-attf-href="/my/real-estate/reservations/{{ state.sent.id }}"
+              >Follow my request</a>
+                        </div>
+                    </div>
+                    <form
+            t-else=""
+            class="d-flex flex-column"
+            t-on-submit.prevent="send"
+          >
+                        <div class="modal-header">
+                            <h2
+                id="re_reserve_title"
+                class="modal-title h4"
+              >Request a reservation</h2>
+                            <button
+                type="button"
+                class="btn-close"
+                aria-label="Close"
+                t-on-click="props.onClose"
+              />
+                        </div>
+                        <div class="modal-body">
+                            <div
+                class="o_re_summary d-flex align-items-center gap-3 rounded p-3 mb-3"
+              >
+                                <img
+                  t-if="props.unit.image_url"
+                  class="o_re_summary_photo"
+                  t-att-src="props.unit.image_url"
+                  alt=""
                 />
+                                <span t-else="" class="o_re_summary_photo" />
+                                <div class="flex-fill" style="min-width: 0">
+                                    <div class="fw-bold">
+                                        <t t-esc="props.typeLabel" /> <t
+                      t-esc="props.unit.code"
+                    />
+                                    </div>
+                                    <div class="small text-muted">
+                                        <t t-esc="props.unit.project.name" />
+                                        <t t-if="props.unit.bedrooms > 0"> · <t
+                        t-esc="props.unit.bedrooms"
+                      /> bed</t>
+                                        · <t t-esc="props.unit.area" /> m² · <t
+                      t-if="props.unit.floor === 0"
+                    >ground floor</t><t t-else="">floor <t
+                        t-esc="props.unit.floor"
+                      /></t>
+                                    </div>
+                                </div>
+                                <div class="text-end">
+                                    <div
+                    class="fw-bold"
+                    t-esc="formatMoney(props.unit.list_price, props.unit.currency)"
+                  />
+                                    <div class="small text-muted">reserve with <t
+                      t-esc="formatMoney(props.unit.reservation_amount)"
+                    /></div>
+                                </div>
+                            </div>
+                            <ol class="o_re_request_steps small mb-3">
+                                <li>
+                                    <span
+                    class="o_re_request_step_no o_re_request_step_now"
+                  >1</span>
+                                    <span><strong
+                    >You send</strong> this request. Nothing to pay now.</span>
+                                </li>
+                                <li>
+                                    <span class="o_re_request_step_no">2</span>
+                                    <span><strong
+                    >Your agent calls</strong> to agree the terms, then holds the unit for you.</span>
+                                </li>
+                                <li>
+                                    <span class="o_re_request_step_no">3</span>
+                                    <span><strong>You pay</strong> <t
+                      t-esc="formatMoney(props.unit.reservation_amount, props.unit.currency)"
+                    /> within the hold to reserve it.</span>
+                                </li>
+                            </ol>
+                            <div
+                t-if="state.error"
+                class="alert alert-danger py-2"
+                role="alert"
+              >
+                                <t t-esc="state.error" />
+                            </div>
+                            <div class="mb-3">
+                                <div class="form-label fw-semibold">Nationality</div>
+                                <div class="d-flex gap-2">
+                                    <input
+                    id="re_nat_eg"
+                    class="btn-check"
+                    type="radio"
+                    value="egyptian"
+                    t-model="state.nationality"
+                  />
+                                    <label
+                    class="btn btn-outline-primary flex-fill"
+                    for="re_nat_eg"
+                  >Egyptian</label>
+                                    <input
+                    id="re_nat_foreign"
+                    class="btn-check"
+                    type="radio"
+                    value="foreign"
+                    t-model="state.nationality"
+                  />
+                                    <label
+                    class="btn btn-outline-primary flex-fill"
+                    for="re_nat_foreign"
+                  >Foreign</label>
+                                </div>
+                            </div>
+                            <div t-if="state.nationality === 'egyptian'" class="mb-3">
                                 <label
-                  class="btn btn-outline-primary flex-fill"
-                  for="re_nat_eg"
-                >Egyptian</label>
+                  class="form-label fw-semibold"
+                  for="re_national_id"
+                >National ID</label>
                                 <input
-                  id="re_nat_foreign"
-                  class="btn-check"
-                  type="radio"
-                  value="foreign"
-                  t-model="state.nationality"
+                  id="re_national_id"
+                  class="form-control"
+                  inputmode="numeric"
+                  maxlength="14"
+                  pattern="[0-9]{14}"
+                  title="14 digits"
+                  required="required"
+                  aria-describedby="re_national_id_help"
+                  t-model="state.nationalId"
                 />
+                                <div id="re_national_id_help" class="form-text">
+                                    14 digits, as on your card. Your agent checks it before the contract.
+                                </div>
+                            </div>
+                            <div t-else="" class="mb-3">
                                 <label
-                  class="btn btn-outline-primary flex-fill"
-                  for="re_nat_foreign"
-                >Foreign</label>
+                  class="form-label fw-semibold"
+                  for="re_passport"
+                >Passport number</label>
+                                <input
+                  id="re_passport"
+                  class="form-control"
+                  maxlength="32"
+                  required="required"
+                  t-model="state.passport"
+                />
+                            </div>
+                            <div class="mb-1">
+                                <label class="form-label fw-semibold" for="re_note">
+                                    Note for your agent <span
+                    class="small text-muted fw-normal"
+                  >optional, e.g. the best time to call</span>
+                                </label>
+                                <textarea
+                  id="re_note"
+                  class="form-control"
+                  rows="2"
+                  maxlength="2000"
+                  t-model="state.note"
+                />
                             </div>
                         </div>
-                        <div t-if="state.nationality === 'egyptian'" class="mb-3">
-                            <label class="form-label fw-semibold" for="re_national_id">
-                                National ID <span
-                  class="small text-muted fw-normal"
-                >(14 digits)</span>
-                            </label>
-                            <input
-                id="re_national_id"
-                class="form-control"
-                inputmode="numeric"
-                maxlength="14"
-                pattern="[0-9]{14}"
-                title="14 digits"
-                required="required"
-                t-model="state.nationalId"
-              />
+                        <div class="modal-footer">
+                            <button
+                type="button"
+                class="btn btn-link text-body fw-semibold text-decoration-none"
+                t-on-click="props.onClose"
+              >
+                                Cancel
+                            </button>
+                            <button
+                type="submit"
+                class="btn btn-primary"
+                t-att-disabled="state.sending"
+              >
+                                <t t-if="state.sending"><span
+                    class="spinner-border spinner-border-sm me-1"
+                  />Sending…</t><t t-else="">Send request</t>
+                            </button>
                         </div>
-                        <div t-else="" class="mb-3">
-                            <label
-                class="form-label fw-semibold"
-                for="re_passport"
-              >Passport number</label>
-                            <input
-                id="re_passport"
-                class="form-control"
-                maxlength="32"
-                required="required"
-                t-model="state.passport"
-              />
-                        </div>
-                        <div class="mb-1">
-                            <label class="form-label fw-semibold" for="re_note">
-                                Note <span
-                  class="small text-muted fw-normal"
-                >(optional)</span>
-                            </label>
-                            <textarea
-                id="re_note"
-                class="form-control"
-                rows="2"
-                maxlength="2000"
-                t-model="state.note"
-              />
-                        </div>
-                    </div>
-                    <div class="modal-footer">
-                        <button
-              type="button"
-              class="btn btn-light"
-              t-on-click="props.onClose"
-            >
-                            Cancel
-                        </button>
-                        <button
-              type="submit"
-              class="btn btn-primary"
-              t-att-disabled="state.sending"
-            >
-                            <t t-if="state.sending"><span
-                  class="spinner-border spinner-border-sm me-1"
-                />Sending…</t><t t-else=""><i
-                  class="fa fa-paper-plane me-1"
-                />Send request</t>
-                        </button>
-                    </div>
-                </form>
+                    </form>
+                </div>
             </div>
         </div>
         <div class="modal-backdrop show" />

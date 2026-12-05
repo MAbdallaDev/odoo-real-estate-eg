@@ -139,6 +139,7 @@ UNIT_PROPERTIES = {
     "price_per_sqm": MONEY,
     "currency": {"type": "string"},
     "state": {"type": "string"},
+    "reservation_amount": MONEY,
     "image_url": {"type": "string", "nullable": True},
     # The unit list and page only: the customer's own open request on the unit
     # (null if none) and how many other customers' requests wait for the agent.
@@ -171,6 +172,14 @@ def openapi_spec():
                             _query("project_id", {"type": "integer"}),
                             _query("bedrooms", {"type": "integer", "minimum": 0}),
                             _query("unit_type", {"type": "string"}),
+                            _query("price_max", {"type": "integer", "minimum": 1}),
+                            _query(
+                                "sort",
+                                {
+                                    "type": "string",
+                                    "enum": ["price_asc", "price_desc", "area_desc"],
+                                },
+                            ),
                         ],
                     ),
                 }

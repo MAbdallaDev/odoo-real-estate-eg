@@ -149,6 +149,34 @@ class TestPortalApi(HttpCase):
         ).json()
         self.assertEqual([u["code"] for u in filtered["data"]], ["HNC-API-0201"])
 
+    def test_ac_15_1_units_price_filter_and_sort(self):
+        """US-19: `price_max` and `sort` of the unit list; no `sort` keeps the
+        project and code order."""
+        self.unit_free.list_price = 3_000_000
+        self.unit_free.area = 300
+        self.unit_free_2.list_price = 9_000_000
+
+        def codes(**params):
+            params["project_id"] = self.project.id
+            response = self._call("units", self.key_a, params=params)
+            return [u["code"] for u in response.json()["data"]]
+
+        self.assertEqual(codes(sort="price_asc"), ["HNC-API-0201", "HNC-API-0202"])
+        self.assertEqual(codes(sort="price_desc"), ["HNC-API-0202", "HNC-API-0201"])
+        self.assertEqual(codes(sort="area_desc")[0], "HNC-API-0201")
+        self.assertEqual(codes(price_max=6_500_000), ["HNC-API-0201"])
+        self.assertEqual(codes(), ["HNC-API-0201", "HNC-API-0202"])
+        self._error(
+            self._call("units", self.key_a, params={"sort": "newest"}),
+            400,
+            "bad_request",
+        )
+        self._error(
+            self._call("units", self.key_a, params={"price_max": "cheap"}),
+            400,
+            "bad_request",
+        )
+
     def test_ac_15_1_unit_on_hold_is_hidden(self):
         """BR-50: a unit held for another customer is not offered."""
         reservation = self.env["real.estate.reservation"].create(
