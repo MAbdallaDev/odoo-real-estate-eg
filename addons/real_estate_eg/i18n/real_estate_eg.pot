@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 19:58+0000\n"
-"PO-Revision-Date: 2026-12-05 19:58+0000\n"
+"POT-Creation-Date: 2026-12-05 21:24+0000\n"
+"PO-Revision-Date: 2026-12-05 21:24+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -151,7 +151,14 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:real_estate_eg.report_contract_document
 msgid ""
 "<br/>\n"
-"                            <strong>الدور:</strong>"
+"                            <strong>الدفعة المقدمة:</strong>"
+msgstr ""
+
+#. module: real_estate_eg
+#: model_terms:ir.ui.view,arch_db:real_estate_eg.report_contract_document
+msgid ""
+"<br/>\n"
+"                            <strong>الطابق:</strong>"
 msgstr ""
 
 #. module: real_estate_eg
@@ -166,13 +173,6 @@ msgstr ""
 msgid ""
 "<br/>\n"
 "                            <strong>المشروع:</strong>"
-msgstr ""
-
-#. module: real_estate_eg
-#: model_terms:ir.ui.view,arch_db:real_estate_eg.report_contract_document
-msgid ""
-"<br/>\n"
-"                            <strong>المقدم:</strong>"
 msgstr ""
 
 #. module: real_estate_eg
@@ -282,6 +282,11 @@ msgstr ""
 
 #. module: real_estate_eg
 #: model_terms:ir.ui.view,arch_db:real_estate_eg.report_contract_document
+msgid "<strong>خطة السداد:</strong>"
+msgstr ""
+
+#. module: real_estate_eg
+#: model_terms:ir.ui.view,arch_db:real_estate_eg.report_contract_document
 msgid "<strong>رقم العقد:</strong>"
 msgstr ""
 
@@ -298,11 +303,6 @@ msgstr ""
 #. module: real_estate_eg
 #: model_terms:ir.ui.view,arch_db:real_estate_eg.report_contract_document
 msgid "<strong>مندوب المبيعات:</strong>"
-msgstr ""
-
-#. module: real_estate_eg
-#: model_terms:ir.ui.view,arch_db:real_estate_eg.report_contract_document
-msgid "<strong>نظام السداد:</strong>"
 msgstr ""
 
 #. module: real_estate_eg
@@ -1661,7 +1661,7 @@ msgstr ""
 
 #. module: real_estate_eg
 #: model_terms:ir.ui.view,arch_db:real_estate_eg.report_contract_line
-msgid "On delivery <span class=\"o_re_ar\" dir=\"rtl\">عند الاستلام</span>"
+msgid "On delivery <span class=\"o_re_ar\" dir=\"rtl\">عند التسليم</span>"
 msgstr ""
 
 #. module: real_estate_eg
@@ -2722,7 +2722,7 @@ msgstr ""
 
 #. module: real_estate_eg
 #: model_terms:ir.ui.view,arch_db:real_estate_eg.report_contract_document
-msgid "السعر ونظام السداد"
+msgid "السعر وخطة السداد"
 msgstr ""
 
 #. module: real_estate_eg

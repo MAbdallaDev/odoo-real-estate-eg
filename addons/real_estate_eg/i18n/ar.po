@@ -176,10 +176,10 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:real_estate_eg.report_contract_document
 msgid ""
 "<br/>\n"
-"                            <strong>الدور:</strong>"
+"                            <strong>الطابق:</strong>"
 msgstr ""
 "<br/>\n"
-"                            <strong>الدور:</strong>"
+"                            <strong>الطابق:</strong>"
 
 #. module: real_estate_eg
 #: model_terms:ir.ui.view,arch_db:real_estate_eg.report_contract_document
@@ -203,10 +203,10 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:real_estate_eg.report_contract_document
 msgid ""
 "<br/>\n"
-"                            <strong>المقدم:</strong>"
+"                            <strong>الدفعة المقدمة:</strong>"
 msgstr ""
 "<br/>\n"
-"                            <strong>المقدم:</strong>"
+"                            <strong>الدفعة المقدمة:</strong>"
 
 #. module: real_estate_eg
 #: model_terms:ir.ui.view,arch_db:real_estate_eg.report_contract_document
@@ -355,8 +355,8 @@ msgstr "<strong>مندوب المبيعات:</strong>"
 
 #. module: real_estate_eg
 #: model_terms:ir.ui.view,arch_db:real_estate_eg.report_contract_document
-msgid "<strong>نظام السداد:</strong>"
-msgstr "<strong>نظام السداد:</strong>"
+msgid "<strong>خطة السداد:</strong>"
+msgstr "<strong>خطة السداد:</strong>"
 
 #. module: real_estate_eg
 #. odoo-python
@@ -650,7 +650,7 @@ msgstr "مرتجع"
 #. module: real_estate_eg
 #: model:real.estate.plan.template,name:real_estate_eg.demo_plan_biz_5m
 msgid "Business 5 years"
-msgstr "خطة الأعمال 5 سنوات"
+msgstr "بيزنس 5 سنوات"
 
 #. module: real_estate_eg
 #: model_terms:ir.ui.view,arch_db:real_estate_eg.real_estate_contract_view_form
@@ -1517,8 +1517,8 @@ msgstr "محجوزة مؤقتًا"
 
 #. module: real_estate_eg
 #: model_terms:ir.ui.view,arch_db:real_estate_eg.report_contract_line
-msgid "On delivery <span class=\"o_re_ar\" dir=\"rtl\">عند الاستلام</span>"
-msgstr "عند الاستلام <span class=\"o_re_ar\" dir=\"rtl\">عند الاستلام</span>"
+msgid "On delivery <span class=\"o_re_ar\" dir=\"rtl\">عند التسليم</span>"
+msgstr "عند التسليم <span class=\"o_re_ar\" dir=\"rtl\">عند التسليم</span>"
 
 #. module: real_estate_eg
 #. odoo-python
@@ -2505,8 +2505,8 @@ msgstr "البيان"
 
 #. module: real_estate_eg
 #: model_terms:ir.ui.view,arch_db:real_estate_eg.report_contract_document
-msgid "السعر ونظام السداد"
-msgstr "السعر ونظام السداد"
+msgid "السعر وخطة السداد"
+msgstr "السعر وخطة السداد"
 
 #. module: real_estate_eg
 #: model_terms:ir.ui.view,arch_db:real_estate_eg.report_contract_document

@@ -26,7 +26,7 @@ msgstr "يجب أن يكون %(name)s نصًا لا يزيد عن %(limit)s حر
 #. odoo-javascript
 #: code:addons/real_estate_eg_portal/static/src/js/workflow.js:0
 msgid "%s days"
-msgstr "%s يوم"
+msgstr "%s يومًا"
 
 #. module: real_estate_eg_portal
 #. odoo-javascript
@@ -173,7 +173,7 @@ msgstr "اتصال المندوب"
 #. odoo-javascript
 #: code:addons/real_estate_eg_portal/static/src/js/common.js:0 code:addons/real_estate_eg_portal/static/src/js/workflow.js:0
 msgid "Agent confirmed"
-msgstr "أكّد المندوب"
+msgstr "أكّده المندوب"
 
 #. module: real_estate_eg_portal
 #: model:ir.model.fields,field_description:real_estate_eg_portal.field_real_estate_installment__aging_bucket
@@ -321,7 +321,7 @@ msgstr "إغلاق"
 #. odoo-javascript
 #: code:addons/real_estate_eg_portal/static/src/js/common.js:0 code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
 msgid "Closed"
-msgstr "مغلق"
+msgstr "الطلبات المغلقة"
 
 #. module: real_estate_eg_portal
 #: model:ir.model.fields,field_description:real_estate_eg_portal.field_real_estate_contract__closed_on model:ir.model.fields,field_description:real_estate_eg_portal.field_real_estate_reservation__closed_on
@@ -730,7 +730,7 @@ msgstr "غرفة النوم الرئيسية"
 #. odoo-javascript
 #: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
 msgid "Maintenance"
-msgstr "الصيانة"
+msgstr "وديعة الصيانة"
 
 #. module: real_estate_eg_portal
 #. odoo-javascript
@@ -810,7 +810,7 @@ msgstr "الجنسية (البوابة)"
 #. odoo-javascript
 #: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
 msgid "Next"
-msgstr "التالي"
+msgstr "القادم"
 
 #. module: real_estate_eg_portal
 #. odoo-javascript
@@ -886,7 +886,7 @@ msgstr "محجوزة مؤقتًا"
 #. odoo-javascript
 #: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
 msgid "Open"
-msgstr "مفتوحة"
+msgstr "الطلبات المفتوحة"
 
 #. module: real_estate_eg_portal
 #. odoo-javascript
@@ -1753,7 +1753,7 @@ msgstr "جارٍ الآن"
 #. odoo-javascript
 #: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
 msgid "installments"
-msgstr "قسط"
+msgstr "قسطًا"
 
 #. module: real_estate_eg_portal
 #. odoo-javascript
@@ -1765,7 +1765,7 @@ msgstr "قسط،"
 #. odoo-javascript
 #: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
 msgid "is overdue: please pay it at the sales office or by bank transfer."
-msgstr "متأخر عن موعده، يُرجى سداده في مكتب المبيعات أو بتحويل بنكي."
+msgstr "هو مبلغ متأخر، يُرجى سداده في مكتب المبيعات أو بتحويل بنكي."
 
 #. module: real_estate_eg_portal
 #. odoo-javascript
