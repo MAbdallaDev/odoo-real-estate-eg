@@ -422,6 +422,14 @@ class PortalApi(http.Controller):
             "amount_outstanding": contract.amount_outstanding,
             # Everything still to pay on the schedule, invoiced or not.
             "amount_left": sum(map(self._left_to_pay, contract.installment_ids)),
+            # US-19: the unit's cover photo and the maintenance deposit that
+            # is part of "left to pay".
+            "unit_image_url": self._image_url(contract.unit_id._portal_images()[:1]),
+            "maintenance_left": sum(
+                self._left_to_pay(line)
+                for line in contract.installment_ids
+                if line.line_type == "maintenance"
+            ),
             "currency": contract.currency_id.name,
         }
 

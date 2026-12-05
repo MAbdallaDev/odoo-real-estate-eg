@@ -1464,83 +1464,99 @@
       t-foreach="state.records"
       t-as="contract"
       t-key="contract.id"
-      class="o_re_card o_re_tile d-block mb-3"
+      class="o_re_card o_re_tile d-block mb-3 p-0 overflow-hidden"
       t-attf-href="/my/real-estate/contracts/{{ contract.id }}"
     >
+            <div class="d-flex flex-wrap">
+            <img
+          t-if="contract.unit_image_url"
+          class="o_re_unit_cover o_re_contract_cover"
+          t-att-src="contract.unit_image_url"
+          t-att-alt="contract.unit.name"
+          loading="lazy"
+        />
+            <div class="o_re_contract_body p-3 p-md-4">
             <div
-        class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-3"
-      >
+            class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-3"
+          >
                 <div>
                     <div class="o_re_res_title text-body">
                         Unit <t t-esc="contract.unit.name" /> · <t
-              t-esc="contract.project.name"
-            />
+                  t-esc="contract.project.name"
+                />
                     </div>
                     <div class="small text-muted">
                         Contract <t t-esc="contract.reference" />
                         <t t-if="contract.date"> · signed <t
-                t-esc="formatDate(contract.date)"
-              /></t>
+                    t-esc="formatDate(contract.date)"
+                  /></t>
                     </div>
                 </div>
                 <span
-          t-attf-class="badge o_re_state {{ contractState(contract.state).badge }}"
-          t-esc="contractState(contract.state).label"
-        />
+              t-attf-class="badge o_re_state {{ contractState(contract.state).badge }}"
+              t-esc="contractState(contract.state).label"
+            />
             </div>
             <div class="progress o_re_progress">
                 <div
-          class="progress-bar bg-success"
-          role="progressbar"
-          t-attf-style="width: {{ paidPercent(contract) }}%"
-          t-att-aria-valuenow="paidPercent(contract)"
-          aria-valuemin="0"
-          aria-valuemax="100"
-        />
+              class="progress-bar bg-success"
+              role="progressbar"
+              t-attf-style="width: {{ paidPercent(contract) }}%"
+              t-att-aria-valuenow="paidPercent(contract)"
+              aria-valuemin="0"
+              aria-valuemax="100"
+            />
             </div>
             <div
-        class="d-flex flex-wrap justify-content-between small text-muted mt-1 gap-2"
-      >
+            class="d-flex flex-wrap justify-content-between small text-muted mt-1 gap-2"
+          >
                 <span><strong class="text-body"><t
-              t-esc="formatMoney(contract.amount_paid, contract.currency)"
-            /></strong> paid (<t t-esc="paidPercent(contract)" />%)</span>
+                  t-esc="formatMoney(contract.amount_paid, contract.currency)"
+                /></strong> paid (<t t-esc="paidPercent(contract)" />%)</span>
                 <span>price <t
-            t-esc="formatMoney(contract.price, contract.currency)"
-          /></span>
+                t-esc="formatMoney(contract.price, contract.currency)"
+              /></span>
             </div>
             <div class="row g-3 border-top mt-3 pt-3">
                 <div class="col-6 col-md-4">
                     <div class="small text-muted">Left to pay</div>
                     <div
-            class="o_re_contract_value"
-            t-esc="formatMoney(contract.amount_left, contract.currency)"
-          />
+                class="o_re_contract_value"
+                t-esc="formatMoney(contract.amount_left, contract.currency)"
+              />
                 </div>
                 <div class="col-6 col-md-4">
                     <div class="small text-muted">Next payment</div>
                     <t t-if="contract.next_installment">
                         <div
-              class="o_re_contract_value"
-              t-esc="formatMoney(contract.next_installment.amount, contract.currency)"
-            />
+                  class="o_re_contract_value"
+                  t-esc="formatMoney(contract.next_installment.amount, contract.currency)"
+                />
                         <div
-              class="small text-muted"
-              t-esc="formatDate(contract.next_installment.date_due)"
-            />
+                  class="small text-muted"
+                  t-esc="formatDate(contract.next_installment.date_due)"
+                />
                     </t>
                     <div t-else="" class="o_re_contract_value">—</div>
                 </div>
                 <div class="col-6 col-md-4">
                     <div class="small text-muted">Overdue</div>
                     <div
-            t-if="contract.overdue_amount"
-            class="o_re_contract_value text-danger"
-            t-esc="formatMoney(contract.overdue_amount, contract.currency)"
-          />
+                t-if="contract.overdue_amount"
+                class="o_re_contract_value text-danger"
+                t-esc="formatMoney(contract.overdue_amount, contract.currency)"
+              />
                     <div t-else="" class="o_re_contract_value o_re_paid_text">None</div>
                 </div>
             </div>
+            </div>
+            </div>
         </a>
+        <p t-if="maintenanceNote" class="small text-muted">
+            Left to pay includes the maintenance deposit (<t
+        t-esc="maintenanceNote"
+      />), due before delivery.
+        </p>
         <Pager meta="state.meta" onChange.bind="onPage" />
     </t>
 

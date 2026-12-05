@@ -113,6 +113,17 @@ const SCHEDULE_PREVIEW = 8;
 
 /** AC-16.2: my contracts, with what is paid and what is left. */
 export class ContractList extends ApiList {
+  /** The maintenance deposit still to pay, shown once under the cards. */
+  get maintenanceNote() {
+    const withDeposit = this.state.records.filter((c) => c.maintenance_left > 0);
+    if (!withDeposit.length) {
+      return "";
+    }
+    return withDeposit
+      .map((c) => formatMoney(c.maintenance_left, c.currency))
+      .join(", ");
+  }
+
   static template = "real_estate_eg_portal.ContractList";
   static components = {Pager};
   path = "contracts";
