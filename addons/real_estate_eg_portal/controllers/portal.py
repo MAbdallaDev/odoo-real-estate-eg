@@ -186,6 +186,7 @@ class RealEstatePortal(CustomerPortal):
 
 
 class RealEstateTranslations(Routing):
+    @route()  # keeps the route of Odoo's own method
     def get_website_translations(self, hash=None, lang=None, mods=None):
         """The OWL pages ask for their translations without a language when
         the page has none in its ``<html lang>``: give them the language the
