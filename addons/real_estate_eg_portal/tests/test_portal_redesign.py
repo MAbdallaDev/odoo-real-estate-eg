@@ -58,10 +58,19 @@ class TestPortalRedesign(HttpCase):
         page = self._open("/my").text
         self.assertIn('<owl-component name="real_estate_eg_portal.HomeSummary"', page)
         self.assertIn("/my/real-estate/units", page)  # the cards stay
+        self.assertIn("Welcome back,", page)  # the design's home title
+        # The menu is on /my too, with Home as the current page.
+        self.assertIn("o_re_header_nav", page)  # ... in the header
+        self.assertIn('class="o_re_nav"', page)
+        self.assertIn("Account", page)  # the title over the invoice / address tiles
+        home = re.search(r'<a [^>]*href="/my"[^>]*>', page)
+        self.assertIn('aria-current="page"', home.group(0))
 
         self._login(self.agent)
         page = self._open("/my").text
         self.assertNotIn("real_estate_eg_portal.HomeSummary", page)
+        self.assertNotIn("Welcome back,", page)
+        self.assertNotIn("o_re_header_nav", page)
 
     def test_ac_19_2_pages_have_the_menu_with_the_current_page(self):
         """Every page carries the Home / Units / Reservations / Contracts menu
@@ -190,3 +199,16 @@ class TestPortalRedesign(HttpCase):
         self.assertEqual(marks(other), (reservation.id, 0))
         # Another customer: no request of their own, one waiting.
         self.assertEqual(marks(self.customer), (None, 1))
+
+    def test_ac_19_8_my_account_shows_details_then_the_form(self):
+        """A customer's /my/account shows their details with an Edit button;
+        the form opens only with ?edit=1. The user menu has My account."""
+        self._login(self.customer)
+        page = self._open("/my/account").text
+        self.assertIn("/my/account?edit=1", page)
+        self.assertNotIn('name="address_form"', page)
+        self.assertIn('href="/my/account"', page)  # My account in the user menu
+        self.assertNotIn('href="/my/home" role="menuitem"', page)
+
+        page = self._open("/my/account?edit=1&redirect=/my/account").text
+        self.assertIn('name="address_form"', page)

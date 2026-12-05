@@ -181,7 +181,16 @@ class TestWorkflowPages(HttpCase):
         self.assertEqual(data["overdue_amount"], 0)
         # BR-15: the down payment, due on the contract date, comes first.
         self.assertEqual(data["next_installment"]["date_due"], "2026-01-10")
+        self.assertEqual(
+            data["project"]["location"], self.contract.project_id.location or None
+        )
         self.assertEqual(data["next_installment"]["amount"], 600_000)
+        self.assertEqual(
+            data["next_installment"]["installments_count"],
+            self.env["real.estate.installment"].search_count(
+                [("contract_id", "=", self.contract.id)]
+            ),
+        )
 
         # Confirmed (written directly: the invoicing of a real confirmation
         # is not what is tested here).

@@ -63,11 +63,12 @@
     <!-- US-19: the summary on top of /my (next payment, unit, requests),
          read from the contracts and reservations endpoints. -->
     <t t-name="real_estate_eg_portal.HomeSummary">
+        <t t-if="!state.loading">
         <section
-      t-if="!state.loading and (state.contract or state.open.length)"
-      class="row g-3 mt-2 mb-2"
-      aria-label="Summary"
-    >
+        t-if="!state.loading and (state.contract or state.open.length)"
+        class="row g-3 mt-2 mb-2"
+        aria-label="Summary"
+      >
             <div t-if="state.next" class="col-lg-4">
                 <div class="o_re_card o_re_hero h-100">
                     <div class="d-flex justify-content-between align-items-center mb-2">
@@ -78,71 +79,72 @@
                         </span>
                     </div>
                     <div
-            class="o_re_big"
-            t-esc="formatMoney(state.next.amount, state.next.currency)"
-          />
+              class="o_re_big"
+              t-esc="formatMoney(state.next.amount, state.next.currency)"
+            />
                     <div class="small mt-2">
-                        <t t-esc="state.next.label" /> · due <strong
-              t-esc="formatDate(state.next.date_due)"
-            /><br />
+                        <t t-esc="state.next.label" />
+                        <t t-if="state.next.installments_count"> of <t
+                  t-esc="state.next.installments_count"
+                /></t> · due <strong t-esc="formatDate(state.next.date_due)" /><br />
                         Contract <t t-esc="state.next.reference" />
                     </div>
                     <a
-            class="btn btn-light btn-sm mt-3"
-            t-attf-href="/my/real-estate/contracts/{{ state.next.contract_id }}"
-          >View payment schedule</a>
+              class="btn btn-light fw-semibold text-primary mt-3 align-self-start"
+              t-attf-href="/my/real-estate/contracts/{{ state.next.contract_id }}"
+            >View payment schedule</a>
                 </div>
             </div>
             <div t-if="state.contract" class="col-md-6 col-lg-4">
                 <a
-          class="o_re_card o_re_tile h-100 d-flex flex-column gap-2"
-          t-attf-href="/my/real-estate/contracts/{{ state.contract.id }}"
-        >
-                    <div
-            class="d-flex justify-content-between align-items-center gap-2"
+            class="o_re_card o_re_tile h-100 d-flex flex-column gap-2"
+            t-attf-href="/my/real-estate/contracts/{{ state.contract.id }}"
           >
+                    <div
+              class="d-flex justify-content-between align-items-center gap-2"
+            >
                         <span class="o_re_eyebrow">My unit</span>
                         <span
-              t-attf-class="badge {{ contractState(state.contract.state).badge }}"
-              t-esc="contractState(state.contract.state).label"
-            />
+                t-attf-class="badge {{ contractState(state.contract.state).badge }}"
+                t-esc="contractState(state.contract.state).label"
+              />
                     </div>
                     <div>
                         <div class="h5 mb-0" t-esc="state.contract.unit.name" />
                         <div
-              class="small text-muted"
-              t-esc="state.contract.project.name"
-            />
+                class="small text-muted"
+                t-esc="state.contract.project.name + (state.contract.project.location ? ' · ' + state.contract.project.location : '')"
+              />
                     </div>
                     <div class="mt-auto">
                         <div class="progress o_re_progress">
                             <div
-                class="progress-bar bg-success"
-                role="progressbar"
-                t-attf-style="width: {{ paidPercent(state.contract) }}%"
-                t-att-aria-valuenow="paidPercent(state.contract)"
-                aria-valuemin="0"
-                aria-valuemax="100"
-              />
+                  class="progress-bar bg-success"
+                  role="progressbar"
+                  t-attf-style="width: {{ paidPercent(state.contract) }}%"
+                  t-att-aria-valuenow="paidPercent(state.contract)"
+                  aria-valuemin="0"
+                  aria-valuemax="100"
+                />
                         </div>
                         <div
-              class="d-flex justify-content-between small text-muted mt-1"
-            >
+                class="d-flex justify-content-between small text-muted mt-1"
+              >
                             <span><strong class="text-body"><t
-                    t-esc="formatMoney(state.contract.amount_paid, state.contract.currency)"
-                  /></strong> paid (<t t-esc="paidPercent(state.contract)" />%)</span>
+                      t-esc="formatMoney(state.contract.amount_paid, state.contract.currency)"
+                    /></strong> paid (<t t-esc="paidPercent(state.contract)" />%)</span>
                             <span>of <t
-                  t-esc="formatMoney(state.contract.price)"
-                /></span>
+                    t-esc="formatMoney(state.contract.price)"
+                  /></span>
                         </div>
                     </div>
                     <div
-            t-if="state.contract.overdue_amount"
-            class="small fw-semibold text-danger"
-          >
+              t-if="state.contract.overdue_amount"
+              class="small fw-semibold text-danger"
+            >
                         <t
-              t-esc="formatMoney(state.contract.overdue_amount, state.contract.currency)"
-            /> overdue
+                t-esc="formatMoney(state.contract.overdue_amount, state.contract.currency)"
+              /> overdue
                     </div>
                     <div t-else="" class="small fw-semibold text-success">
                         No overdue amount
@@ -151,9 +153,9 @@
             </div>
             <div t-if="state.open.length" class="col-md-6 col-lg-4">
                 <a
-          class="o_re_card o_re_tile h-100 d-flex flex-column gap-2"
-          href="/my/real-estate/reservations"
-        >
+            class="o_re_card o_re_tile h-100 d-flex flex-column gap-2"
+            href="/my/real-estate/reservations"
+          >
                     <div class="d-flex justify-content-between align-items-center">
                         <span class="o_re_eyebrow">Open requests</span>
                         <span class="small text-muted">
@@ -161,31 +163,79 @@
                         </span>
                     </div>
                     <div
-            t-foreach="state.open.slice(0, 2)"
-            t-as="reservation"
-            t-key="reservation.id"
-            class="o_re_row d-flex justify-content-between align-items-center gap-2"
-          >
+              t-foreach="state.open.slice(0, 2)"
+              t-as="reservation"
+              t-key="reservation.id"
+              class="o_re_row d-flex justify-content-between align-items-center gap-2"
+            >
                         <div class="min-w-0">
                             <div
-                class="fw-semibold small"
-                t-esc="reservation.unit.name"
-              />
+                  class="fw-semibold small"
+                  t-esc="reservation.unit.name"
+                />
                             <div class="small text-muted">
                                 <t t-esc="reservation.project.name" />
                                 <t t-if="reservation.hold_until"> · held until <t
-                    t-esc="formatDate(reservation.hold_until)"
-                  /></t>
+                      t-esc="formatDate(reservation.hold_until)"
+                    /></t>
+                                <t t-else=""> · sent <t
+                      t-esc="formatDate(reservation.requested_on)"
+                    /></t>
                             </div>
                         </div>
                         <span
-              t-attf-class="badge {{ reservationState(reservation.state).badge }}"
-              t-esc="reservationState(reservation.state).label"
-            />
+                t-attf-class="badge {{ requestState(reservation.state).badge }}"
+                t-esc="requestState(reservation.state).label"
+              />
                     </div>
                 </a>
             </div>
         </section>
+        <section
+        t-if="state.projects.length"
+        class="mt-4"
+        aria-labelledby="re_find_units"
+      >
+            <div
+          class="d-flex justify-content-between align-items-baseline flex-wrap gap-2 mb-3"
+        >
+                <h2 id="re_find_units" class="h4 mb-0">Find your next unit</h2>
+                <a href="/my/real-estate/units" class="fw-semibold small">See all <t
+              t-esc="totalUnits"
+            /> units</a>
+            </div>
+            <div class="row g-3">
+                <div
+            t-foreach="state.projects"
+            t-as="project"
+            t-key="project.id"
+            class="col-md-6 col-lg-4"
+          >
+                    <a
+              class="o_re_card o_re_tile o_re_project d-flex flex-column p-0 h-100"
+              href="/my/real-estate/units"
+            >
+                        <div class="o_re_project_cover">
+                            <img
+                  t-if="project.image_url"
+                  t-att-src="project.image_url"
+                  alt=""
+                  loading="lazy"
+                />
+                        </div>
+                        <div class="p-3">
+                            <div class="fw-bold" t-esc="project.name" />
+                            <div class="small text-muted">
+                                <t t-if="project.location"><t
+                      t-esc="project.location"
+                    /> · </t><t t-esc="project.available_units" /> available
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+        </t>
     </t>
 
     <!-- AC-16.2 / US-19: the available units. -->

@@ -190,6 +190,17 @@ class PortalApi(http.Controller):
     def _ref(record, field="name"):
         return {"id": record.id, "name": record[field]} if record else None
 
+    @staticmethod
+    def _project_ref(project):
+        """A project as a reference, with its place for the contract views."""
+        if not project:
+            return None
+        return {
+            "id": project.id,
+            "name": project.name,
+            "location": project.location or None,
+        }
+
     def _unit(self, unit):
         return {
             "id": unit.id,
@@ -365,6 +376,9 @@ class PortalApi(http.Controller):
                     "label": upcoming[0].name,
                     "date_due": upcoming[0].date_due,
                     "amount": to_pay(upcoming[0]),
+                    "installments_count": request.env[
+                        "real.estate.installment"
+                    ].search_count([("contract_id", "=", contract.id)]),
                 }
                 if upcoming
                 else None
@@ -393,7 +407,7 @@ class PortalApi(http.Controller):
             "state": contract.state,
             "date": contract.date or None,
             "unit": self._ref(contract.unit_id, "code"),
-            "project": self._ref(contract.project_id),
+            "project": self._project_ref(contract.project_id),
             "price": contract.price,
             "amount_paid": contract.amount_paid,
             # Invoiced and not paid yet (the staff figure): what is due now.
