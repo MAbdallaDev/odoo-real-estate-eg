@@ -284,6 +284,24 @@ Questions: [`design-notes/15-workflow-pages.md`](design-notes/15-workflow-pages.
 
 *Not answered yet.*
 
+### Story 17 — Customer portal redesign
+
+Questions: [`design-notes/17-portal-design.md`](design-notes/17-portal-design.md#explain-back-questions)
+
+*Not answered yet.*
+
+### Story 18 — Arabic and right to left
+
+Questions: [`design-notes/18-portal-arabic.md`](design-notes/18-portal-arabic.md#explain-back-questions)
+
+*Not answered yet.*
+
+### Story 19 — QA round fixes
+
+Questions: [`design-notes/19-qa-fixes.md`](design-notes/19-qa-fixes.md#explain-back-questions)
+
+*Not answered yet.*
+
 ## Mistakes caught
 
 | Date | Story | What was wrong | How it was caught | Fix |
@@ -331,3 +349,11 @@ Questions: [`design-notes/15-workflow-pages.md`](design-notes/15-workflow-pages.
 | 2026-11-29 | 15 | `aria-current="null"` was written on every step: OWL removes an attribute for `false`, not for `null`, so screen readers announced every step as current. | Independent review of the branch | `false` instead of `null`; the harness checks only the current step has it |
 | 2026-11-29 | 15 | After a red stop the tracker still listed later steps and dropped one (Requested ✓, Rejected ✗, Reserved, Contract); a cancelled contract could show "Delivered ✓" from a typed date. | Second independent review of the branch | The tracker ends at the stop; a cancelled contract reaches at most Confirmed |
 | 2026-11-29 | 16 | Demo holds were confirmed with the 3-day default, so a demo database kept for a few days would show them expired. | Independent review of the branch | Demo holds last a month; the expired one ended yesterday |
+| 2026-12-06 | 11 | A payment of another customer, or one already used by another open reservation, could be linked to a reservation; BR-52 was checked only when the manager reserved, so the second reservation showed the money as received. | Hand test of the release candidate (QA round) | A constraint on the reservation checks both when the payment is linked |
+| 2026-12-06 | 12 | PUT, DELETE and PATCH on the API answered Werkzeug's HTML 405 page, against BR-58 (every error is JSON). The tests only called the methods the API has. | QA round | `ir.http._match` turns the 405 of an API path into a JSON route; a test calls the three methods |
+| 2026-12-06 | 17 | The paid percent counted the maintenance deposit: a contract read 4,617,000 paid on a 4,275,000 price. | QA round, reading the contract card against its schedule | New field `price_paid`, used for the percent and the paid figures |
+| 2026-12-06 | 02 | A project accepted a negative reservation amount and a unit a negative bedroom count; only the import wizard refused them. | QA round, typing odd values in the forms | Database `CHECK` constraints with Arabic messages |
+| 2026-12-06 | 11 | The message for a refused state change named the states in English for an Arabic user: it read a plain list, not the field's translated selection. | QA round in Arabic | `_description_selection` gives the translated labels |
+| 2026-12-05 | 18 | A customer who saved Arabic and switched the portal to English still read Arabic: the API answered in the saved language and the pages asked for their translations without a language. | Switching the portal language in the browser | The API and the translation request use the language chosen on the page (`frontend_lang`); the page says its `<html lang>` |
+| 2026-12-05 | 18 | `/my` crashed (500) in Arabic: the XPath of the account tiles matched Odoo's English words. | Opening `/my` after translating Odoo's view | The XPath matches each tile's link |
+| 2026-12-06 | 19 | The new negative-value tests printed the expected SQL error in the log, and CI failed on its ERROR check. The same lines had been seen in a local run and taken for expected. | CI on the pull request | `mute_logger("odoo.sql_db")` around the whole block, flush inside it. Rule: after a run, grep the log for ERROR before pushing. |

@@ -3,7 +3,7 @@
 [![CI](https://github.com/MAbdallaDev/odoo-real-estate-eg/actions/workflows/ci.yml/badge.svg)](https://github.com/MAbdallaDev/odoo-real-estate-eg/actions/workflows/ci.yml)
 [![Odoo 19.0](https://img.shields.io/badge/Odoo-19.0%20Community-714B67)](https://www.odoo.com/documentation/19.0/)
 [![License: LGPL-3](https://img.shields.io/badge/license-LGPL--3-blue)](LICENSE)
-[![Tests: 107](https://img.shields.io/badge/tests-107%20passing-brightgreen)](addons/real_estate_eg/tests/)
+[![Tests: 196](https://img.shields.io/badge/tests-196%20passing-brightgreen)](addons/real_estate_eg/tests/)
 [![Coverage: 97%](https://img.shields.io/badge/coverage-97%25-brightgreen)](#quality-gates)
 [![Odoo Apps](https://img.shields.io/badge/Odoo%20Apps-free%20download-714B67)](https://apps.odoo.com/apps/modules/19.0/real_estate_eg)
 
@@ -18,8 +18,9 @@ rebuilds it. This module does it once, on top of standard Odoo accounting.
 > **Status: v1.0.1** — all ten stories shipped, each through a reviewed pull request, and the
 > module is listed free on the
 > [Odoo Apps store](https://apps.odoo.com/apps/modules/19.0/real_estate_eg). **v1.1**
-> (reservations and the customer portal) is built on the `release/1.1` branch and waits for
-> its local test before release. See the [Roadmap](#roadmap) and the [changelog](CHANGELOG.md).
+> (reservations, the customer portal and Arabic) is built on the `release/1.1` branch and has
+> passed its QA round; it waits for the merge into `main`. See the [Roadmap](#roadmap) and the
+> [changelog](CHANGELOG.md).
 
 ![A 60-second click-through of the demo data](docs/images/demo.gif)
 
@@ -67,6 +68,13 @@ and the bilingual PDF. Built from real screenshots of `make demo`, one caption p
     request form, and a page per reservation and per contract showing where it stands;
   - **staff fields** for the portal: photos, floor plan, project description and the plans
     each project is sold with.
+- **A designed customer experience**: a home summary with the next payment, the customer's unit and
+  open requests; cards with pale state pills; workflow steps; a unit list you can filter by top
+  price and sort; a contract page with its schedule progress and a maintenance deposit note.
+- **Arabic and right to left**, for staff and customers: both addons are fully translated,
+  names a developer types (project, location, plan, photo caption) are translatable, the portal
+  has a language button in its header, and the API and pages answer in the language the
+  customer chose.
 - Customers see only their own records, through Odoo access rights and record rules; staff
   notes and collections figures stay internal. `real_estate_eg` works without the portal addon.
 
@@ -219,13 +227,15 @@ dashboard; until then the store keeps showing the previous release.
 
 ## Quality gates
 
-- **Tests** — 107 tests, all run as real agent, manager, collections or accountant users,
-  never as admin, and never relying on demo data. `make test` fails if a test fails, if the
-  log contains any `WARNING`, `ERROR` or `CRITICAL` line, or if no test of this module ran
-  at all ([`scripts/check_odoo_log.sh`](scripts/check_odoo_log.sh)).
-- **Coverage** — 97 % of the module's 990 statements (`make coverage`; tests, the demo
-  loader and the manifest are not counted).
-- **Traceability** — every user story `US-01`…`US-13` has at least one test naming it; a
+- **Tests** — 196 tests (143 in `real_estate_eg`, 53 in `real_estate_eg_portal`), all run as real
+  agent, manager, collections, accountant or portal users, never as admin, and never relying on
+  demo data. `make test` fails if a test fails, if the log contains any `WARNING`, `ERROR` or
+  `CRITICAL` line, or if no test of this module ran at all
+  ([`scripts/check_odoo_log.sh`](scripts/check_odoo_log.sh)).
+- **Coverage** — 97 % of `real_estate_eg`'s 1,245 statements, measured on v1.1 with all 196 tests
+  (`make coverage`; the tests, the demo loader and the manifest are not counted). The portal addon
+  is not measured: `.coveragerc` covers `real_estate_eg` only.
+- **Traceability** — every user story `US-01`…`US-19` has at least one test naming it; a
   pre-commit hook ([`scripts/check_us_tests.sh`](scripts/check_us_tests.sh)) fails otherwise.
 - **Lint** — the OCA pre-commit stack, pinned to the versions OCA uses for Odoo 19: `ruff`,
   `pylint-odoo` (OCA's mandatory checks), `oca-checks-odoo-module`,
@@ -261,14 +271,16 @@ checks that proved them.
 | 13 | [Portal pages in OWL](docs/design-notes/13-portal-owl.md) | One API for both clients: a key, or the browser session with a CSRF header |
 | 14 | [Unit photos, plans offered and unit page](docs/design-notes/14-unit-details.md) | Images served under the customer's rights; plans worked out by the schedule generator |
 | 15 | [Reservation page and workflows](docs/design-notes/15-workflow-pages.md) | One tracker for reservations and contracts; step dates stamped on state change |
-| 17 | [Customer portal redesign](docs/design-notes/17-portal-design.md) | Same components, new markup; one add-only API change for the contract cards |
+| 17 | [Customer portal redesign](docs/design-notes/17-portal-design.md) | Same components, new markup; add-only API fields for the cards, matched to the design page by page |
+| 18 | [Arabic and right to left](docs/design-notes/18-portal-arabic.md) | Translation files, translatable names, the language the customer chose, `rtlcss` |
+| 19 | [QA round fixes](docs/design-notes/19-qa-fixes.md) | What the release test found and how each bug was fixed |
 
 ## Possible next
 
 Deliberately left out of v1; each is described, with what it would touch, in
 [Chapter 7](docs/business-requirements.md#7-beyond-v1) of the business requirements.
 
-- **Revenue recognition at delivery** — planned for v1.1. v1 books every installment to
+- **Revenue recognition at delivery** — planned for a later release. v1 books every installment to
   customer advances and records no revenue (BR-43); moving advances to revenue at delivery
   needs an agreed accounting treatment.
 - **ETA e-invoicing** through Odoo's `l10n_eg_edi_eta` (OAuth2 client-credentials token,
@@ -280,7 +292,7 @@ Deliberately left out of v1; each is described, with what it would touch, in
 - **Late-fee waiver**, **broker commissions**, **discounts and plan-based pricing**,
   **resale / assignment**, **developer-delay rights**.
 - **Online payment** (Fawry, Paymob, InstaPay), **multi-currency**, a contract link without
-  login, login by mobile number + OTP, the portal in Arabic.
+  login, login by mobile number + OTP.
 - (Reservations, the customer portal and its REST API are in v1.1.)
 
 ## Roadmap
@@ -302,7 +314,10 @@ Deliberately left out of v1; each is described, with what it would touch, in
 | 13 | v1.1: portal pages in OWL, session + CSRF auth | done (`release/1.1`) |
 | 14 | v1.1: unit photos, plans offered, unit page | done (`release/1.1`) |
 | 15 | v1.1: reservation page and workflows | done (`release/1.1`) |
-| 16 | v1.1: portal demo data, release notes; local test and release 1.1.0 | in progress |
+| 16 | v1.1: portal demo data, release notes; local test and release 1.1.0 | QA passed; merge into `main` next |
+| 17 | v1.1: customer portal redesign, matched to the design | done (`release/1.1`) |
+| 18 | v1.1: Arabic and right to left | done (`release/1.1`) |
+| 19 | v1.1: QA round fixes | done (`release/1.1`) |
 
 ## How this is built
 

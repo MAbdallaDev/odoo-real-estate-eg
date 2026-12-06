@@ -26,6 +26,25 @@ numbering: `19.0.x.y.z` in the manifest, tagged `vx.y.z` in git.
     figures stay internal;
   - demo data: two portal customers with reservations in every state, photos and plans.
 - CI: a second job installs both addons with their demo data (`make demo-ci`).
+- **v1.1 — a new look for the customer pages** (US-19, BR-66–BR-67, Story 17), matched page by
+  page to the design: the company name and the Home / Units / Reservations / Contracts menu in
+  the header; a home summary (next payment, my unit, open requests, projects, account tiles) and
+  a read-only My account page; pale state pills; workflow steps with a note under the current
+  one; contract cards with the unit photo and a maintenance deposit note; a contract page with
+  its schedule progress; a unit list with a top-price filter and a sort.
+  Only add-only API fields: `next_installment`, `overdue_amount`, `installments_count`,
+  `unit_image_url`, `maintenance_left`, `lines_total`, `lines_paid`, `open_installments`,
+  `has_open_deposit`, `last_due_date`, `price_paid` (contracts), `my_request_id`,
+  `other_requests` (units) and the `price_max` and `sort` parameters of `GET /units`.
+- **v1.1 — Arabic and right to left** (BR-68, BR-69, Story 18): Arabic translations of
+  `real_estate_eg` and of `real_estate_eg_portal` (no term left untranslated, wording from
+  `docs/translation-glossary.md`); project name and location, payment plan name and photo
+  caption are translatable fields; the schedule's line names and the English column of the
+  contract PDF follow the reader's language; a language button in the portal header; the API
+  and the pages follow the language chosen on the page; `rtlcss` is installed by `make setup`
+  and found by every `make` target, so Arabic pages are right to left.
+- Demo data: a second photo for Capital Business Park and Palm Shores Sahel, project
+  descriptions as XML records (so they are translated), customer names without "Fictional".
 
 - Odoo Apps listing: the module icon (`static/description/icon.png`, 100×100 like Odoo's own
   apps, with its SVG source), the store page (`static/description/index.html`) with real
@@ -36,6 +55,22 @@ numbering: `19.0.x.y.z` in the manifest, tagged `vx.y.z` in git.
 
 ### Fixed
 
+- **QA round on release 1.1** (Story 19):
+  - PUT, DELETE and PATCH on an API path answered an HTML 405 page; they now answer the JSON
+    error `method_not_allowed` (BR-58).
+  - The portal counted the maintenance deposit in "paid", so a contract could read 4,617,000
+    paid on a 4,275,000 price. The pages now use `price_paid`, which leaves the deposit out.
+  - A payment of another customer, or one already used by another open reservation, could be
+    linked to a reservation (it was refused only when the manager reserved). It is now refused
+    when it is linked (BR-52).
+  - A negative project reservation amount and a negative number of bedrooms were accepted by
+    the forms (the import wizard refused them). Both are refused now.
+  - The error for a refused cheque or reservation state change named the states in English for
+    an Arabic user. It reads the translated state names.
+  - Upgrading a database that already holds a negative reservation amount or bedroom count
+    fails until those values are set to 0 (the new checks are database constraints).
+- A translation route override without `@route()` logged a warning; the footer language button
+  is hidden with `t-if`, not replaced (the OCA check refuses `position="replace"`).
 - The Odoo Apps page showed `â` in place of 16 arrows, dashes and quotes: the store reads
   `static/description/index.html` without UTF-8. They are now HTML entities (`&rarr;`,
   `&mdash;`, `&ldquo;`, `&rdquo;`), so the file is plain ASCII.

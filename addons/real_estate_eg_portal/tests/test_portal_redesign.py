@@ -123,7 +123,7 @@ class TestPortalRedesign(HttpCase):
         )
         self.assertEqual(detail["price_paid"], detail["amount_paid"] - deposit_paid)
 
-    def test_ac_19_5_wrong_method_is_json(self):
+    def test_ac_15_8_wrong_method_is_json(self):
         """BR-58: PUT or DELETE on an API path is a JSON 405, not HTML."""
         self._login(self.customer)
         for method in ("PUT", "DELETE", "PATCH"):
