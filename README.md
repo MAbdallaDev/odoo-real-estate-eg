@@ -210,9 +210,9 @@ Before the first contract is confirmed:
 
 Work lands on `main` through pull requests. The Odoo Apps store reads the `19.0` branch,
 and it finds a module only in its own folder at the **root** of the repository, while here
-the module lives in `addons/real_estate_eg/`. So `19.0` is not a copy of `main`: it is
-generated, holding only `real_estate_eg/` (byte for byte the same as on `main`), `LICENSE`
-and a README pointing back here. Never commit to it by hand.
+the modules live in `addons/`. So `19.0` is not a copy of `main`: it is generated, holding
+only `real_estate_eg/` and `real_estate_eg_portal/` (byte for byte the same as on `main`),
+`LICENSE` and a README pointing back here. Never commit to it by hand.
 
 After a release is merged and tagged:
 
