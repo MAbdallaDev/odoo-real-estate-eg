@@ -181,7 +181,7 @@ specific enough to write a test against.
 > **Superseded mapping:** the "Covers" column above was drafted before the business document. The
 > authoritative user-story → build-story map is `business-requirements.md` §1.4 (US-01…US-13).
 
-## v1.1 — Stories 11–16: reservations and the customer portal
+## v1.1 — Stories 11–19: reservations and the customer portal
 
 Added 2026-11-28. Goal: customers take part. A customer requests a unit; staff approve and take the
 reservation amount; the reservation becomes a contract and the v1 cycle runs unchanged. Then a
@@ -197,7 +197,10 @@ tested the whole of v1.1 locally. Stories merge into `release/1.1`. No v1 test i
 | 13 | **Portal pages (OWL)** | US-16 | OWL pages under `/my/real-estate/` on the same API (browser session + CSRF header): available units, request form, my reservations, my contracts and schedule | A customer requests a unit and follows their schedule in the browser |
 | 14 | **Unit photos and page** | US-17 | Project and unit photos, floor plan, project description, plans offered per project; a page per unit with the plans worked out on its price | Images and plans only as the customer may see them; the numbers match a real contract schedule |
 | 15 | **Reservation page and workflows** | US-18 | A page per reservation; the workflow tracker on reservation and contract pages; step dates | Each record shows the steps it reached and what comes next |
-| 16 | **Release 1.1.0** | — | Portal demo data, a demo-install CI job, README and CHANGELOG (done); then the maintainer's local test, the Arabic translation (glossary ready), merge `release/1.1` → `main`, rebuild `19.0` | Upgrading a v1.0.1 database to 1.1.0 keeps every contract and unit as it was |
+| 16 | **Release 1.1.0** | — | Portal demo data, a demo-install CI job, README and CHANGELOG (done); then merge `release/1.1` → `main` and rebuild `19.0` | Upgrading a v1.0.1 database to 1.1.0 keeps every contract and unit as it was |
+| 17 | **Portal redesign** | US-19 | A new look for every customer page, matched to the design page by page; add-only API fields | The Story 12–15 tests pass unchanged; the look is checked in a browser |
+| 18 | **Arabic and right to left** | BR-68, BR-69 | `ar.po` for both addons, translatable names, a language button, the language the customer chose, `rtlcss` in `make setup` | No untranslated term; Arabic pages read right to left |
+| 19 | **QA round fixes** | BR-52, BR-58, BR-67 | Five bugs found by testing the release candidate by hand, each fixed with a test | A fresh run of both suites and a hand retest on a copy of the QA database |
 
 ---
 

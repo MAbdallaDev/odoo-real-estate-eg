@@ -48,10 +48,38 @@ removed (AC-19.3). The cost is one search per contract on a page of at most 20.
 - **Bedrooms filter is "N or more".** The select shows 1+ ... 5+ and `GET /units?bedrooms=N` now
   returns units with N or more bedrooms (it was an exact match). Add-only for API clients that
   asked for an exact count and got more units than before: they can read `bedrooms` per unit.
-- **Not built:** the mockup's "price up to" and "sort by" filters (the API has neither), photos
-  on contract and reservation cards (the list API has no unit image), and the maintenance deposit
-  note on the contract page (the API gives no deposit amount). Each would be an add-only field;
-  left for the maintainer to ask for.
+- **Built later, once the maintainer asked:** the mockup's "price up to" and "sort by" (the
+  parameters `price_max` and `sort` of `GET /units`), the unit photo on contract cards
+  (`unit_image_url`) and the maintenance deposit note (`maintenance_left`). Each is an add-only
+  field or parameter; without them the API answers as before.
+
+## Matching the design, page by page
+
+After the first redesign the maintainer compared each page with the design and asked for the
+differences one page at a time (2026-12-05). The components and routes did not change:
+
+- **Header and home.** The company name replaces Odoo's placeholder logo; the menu sits in the
+  header on every portal page; the customer's name shows in a pill with their avatar. `/my` says
+  "Welcome back, <first name>", uses the full width, and shows summary cards ("Installment N of M"
+  from `installments_count`, "project · place" on My unit, open requests named by their next
+  step), the projects with their cover, and Odoo's account cards as three tiles. My account is a
+  read page with an Edit button (Odoo's form opens with `?edit=1`).
+- **Units.** Top-price filter and price sort, "Showing N units", 48 units per page, 150 px photos.
+- **Reservations.** Pale state pills (rejected and expired have their own colours), grey and amber
+  next-step boxes, round step markers with a note under the current step ("now · 28 days left"),
+  and "Days left" only while a hold runs.
+- **Contracts.** Unit photo and maintenance deposit note on the list; on the page a paid bar, a
+  bigger next payment with the days left, one schedule card (To pay / Paid / All, overdue lines
+  marked red) and progress notes taken from `lines_total`, `lines_paid`, `open_installments`,
+  `has_open_deposit` and `last_due_date`.
+- **One page colour** from the header down, and pale pills for the state of a unit on the home.
+
+## "Paid" is paid against the price
+
+The QA round found a contract card reading 4,617,000 paid on a 4,275,000 price: `amount_paid`
+includes the maintenance deposit, which is not part of the price. The percent and the "paid"
+figures now read `price_paid` (an add-only field: `amount_paid` minus what was paid on the
+deposit lines). See note 19.
 
 ## Testing
 

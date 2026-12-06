@@ -3,8 +3,8 @@
 | | |
 |---|---|
 | Module | `real_estate_eg` (Odoo 19 Community) |
-| Status | **v1.0.1 released (US-01–US-13). v1.1 specified and built on `release/1.1` (US-14–US-18), waiting for its local test.** |
-| Date | 2026-11-21 (v1); 2026-11-29 (v1.1) |
+| Status | **v1.0.1 released (US-01–US-13). v1.1 specified, built and QA-tested on `release/1.1` (US-14–US-19; Arabic and the QA fixes are rules BR-68, BR-69 and amendments below). Merge into `main` and the Odoo Apps rebuild come next.** |
+| Date | 2026-11-21 (v1); 2026-11-29 (v1.1); 2026-12-06 (v1.1, QA round) |
 | Scope change | 2026-11-25: US-13 (post-dated cheques, Story 09) moved from stretch into v1. Cheque *accounting* stays beyond v1 (Chapter 7). |
 | Scope change | 2026-11-28: **v1.1** adds reservations (US-14, BR-47–BR-54, Story 11), moved out of Chapter 7, as the base for the customer portal. |
 | Scope change | 2026-11-28: **v1.1** adds the customer portal REST API (US-15, BR-55–BR-58, Story 12) in a separate addon, `real_estate_eg_portal`. The portal screens follow in Story 13. |
@@ -12,6 +12,8 @@
 | Scope change | 2026-11-28: **v1.1** adds photos, floor plans, project descriptions, the plans each project is sold with and a unit page to the portal (US-17, BR-61–BR-63, Story 14), in the same addon. |
 | Scope change | 2026-11-29: **v1.1** adds a page per reservation and the workflow of reservations and contracts on the portal (US-18, BR-64–BR-65, Story 15). The release becomes Story 16. |
 | Scope change | 2026-12-02: **v1.1** gives the customer pages a new look (US-19, BR-66–BR-67, Story 17): home summary, cards, steps on request cards, no 0 bedrooms. Presentation only. |
+| Scope change | 2026-12-05: **v1.1** matches each customer page to the design (home, units, reservations, contracts) with a few add-only API fields (US-19, BR-66–BR-67), and adds **Arabic and right-to-left** to the staff screens and the portal (BR-68–BR-69). |
+| Scope change | 2026-12-06: **v1.1** QA round: a payment is checked when it is linked (BR-52); a wrong method on the API answers JSON (BR-58); "paid" on the portal leaves out the maintenance deposit (BR-67); a negative reservation amount or bedroom count is refused (BR-02, BR-52). |
 | Company in this document | **Nile Heights Developments** (نايل هايتس للتطوير العقاري) — invented. Every name, number and person here is fictional. |
 
 **How to read this document.** Chapter 1 is the build contract: what v1 does, as user stories and
@@ -61,7 +63,7 @@ customer advances; v1 records no sales revenue.
 | ID | Rule |
 |---|---|
 | BR-01 | A unit belongs to exactly one project. A unit's code is unique within its company. |
-| BR-02 | A unit has a type, area (m²), floor and **list price** (EGP). Price per m² is shown, computed from list price ÷ area. |
+| BR-02 | A unit has a type, area (m²), floor and **list price** (EGP). Price per m² is shown, computed from list price ÷ area. A unit's number of bedrooms cannot be negative. |
 | BR-03 | A unit's status — **available, reserved, sold, delivered** — is derived from its contract and is never typed by hand: no live contract → available; draft contract → reserved; confirmed → sold; delivered or closed → delivered. |
 | BR-04 | A unit can have **at most one contract that is not cancelled**. Creating a second one fails, whoever tries and in whatever order (the double-sale case). It is enforced in the database, so it holds even when two users save at the same moment. |
 
@@ -161,7 +163,7 @@ customer advances; v1 records no sales revenue.
 | BR-49 | A request can be made only for an **available** unit. Several requests may wait on one unit, but a unit has **at most one held reservation** (agent confirmed or reserved) at a time, enforced in the database. Waiting requests stay open while the unit is held or has a draft contract, so the agent can confirm one if the hold ends or the draft is cancelled; once the unit's contract is **confirmed** (the unit is sold), the requests still waiting on it are **rejected automatically**, with an internal note naming the contract *(v1.1 fix, 2026-11-29)*. A unit with a contract that is not cancelled cannot be held. |
 | BR-50 | Unit status (BR-03) in v1.1: a contract that is not cancelled decides it exactly as in v1. Without one, a unit with an agent-confirmed reservation is **on hold**, with a reserved one is **reserved**, otherwise **available**. An on-hold unit is offered to no other customer. |
 | BR-51 | Each project has **one sales agent**. A request goes to that agent, who gets an activity. A project with no agent leaves the request unassigned, for the sales managers. An agent sees only the reservations assigned to them. The agent (or a manager) confirms the request after agreeing terms with the customer. |
-| BR-52 | The **reservation amount** (جدية الحجز) defaults to the project's fixed amount and can be changed until the reservation is reserved. A manager moves it to **reserved** only once a posted **customer payment** from the same customer, of at least that amount, is linked to it by an accountant. One payment secures one reservation. The payment is an ordinary Odoo payment left as the customer's credit; the accountant later reconciles it with the down-payment invoice, so the down payment is paid in two parts. **The schedule is not changed** (BR-14–BR-20 hold as they are). |
+| BR-52 | The **reservation amount** (جدية الحجز) defaults to the project's fixed amount and can be changed until the reservation is reserved. A manager moves it to **reserved** only once a posted **customer payment** from the same customer, of at least that amount, is linked to it by an accountant. One payment secures one reservation. The payment is an ordinary Odoo payment left as the customer's credit; the accountant later reconciles it with the down-payment invoice, so the down payment is paid in two parts. **The schedule is not changed** (BR-14–BR-20 hold as they are). The link is checked **when it is made**, not only when the manager reserves: a payment of another customer, or one already used by another open (not rejected or expired) reservation, is refused at once. A project's reservation amount cannot be negative. |
 | BR-53 | A held reservation **expires** after a company-set number of days (**default 3**), counted from the agent's confirmation and counted again from the manager's. A manager can change the expiry date. The nightly job expires held reservations whose expiry date has passed, and the unit becomes available again. |
 | BR-54 | From a **reserved** reservation, its agent or a manager creates the **contract**: a draft for the reservation's customer, unit and agent, after which the reservation is **converted** and the v1 contract cycle runs unchanged. While a unit is held, the only contract allowed on it is the one its reservation creates, so a held reservation never sits beside a contract. |
 
@@ -174,7 +176,7 @@ Built in a separate addon, `real_estate_eg_portal`, so `real_estate_eg` works wi
 | BR-55 | A **customer** uses the portal as an Odoo **portal user** linked to their contact. The API authenticates them with an Odoo **API key** sent as `Authorization: Bearer <key>`; the only other way in is the portal pages' browser session (BR-59). The API is for customers only: a staff user's key is refused. |
 | BR-56 | A customer sees **only their own** data, and only reads it: reservations and contracts whose customer is their contact or its company, the schedule lines of those contracts, and units that are **available** or that they have an open reservation or a contract on. A unit held for another customer is hidden (BR-50). Staff-only fields (the agent's notes on a reservation, the contract's at-risk flag, late fees, days past due and aging, and a cancelled contract's reason, retention and refund amounts) stay hidden, and a customer cannot post on the staff chatter of their records. A customer's own reservations always name their unit, even once the unit is held or sold for someone else (the unit itself stays hidden); a unit they had a contract on stays visible to them, also once the contract is cancelled. This is enforced by Odoo access rights and record rules for portal users, never by code running as superuser. |
 | BR-57 | A customer **requests a reservation** of an available unit through the API. The request is theirs (their contact's company, if any, is the customer) and follows BR-47–BR-51 unchanged: state requested, assigned to the project's agent with an activity, the unit stays available. They may add a note and their nationality with a valid national ID (BR-06) or a passport number; these are kept **on the request** for the agent to check against the card and copy to the contact, and the portal never edits contacts. A customer has at most **one open reservation per unit** and at most **5 open reservations** (requested, agent confirmed or reserved). Creating the request is the only step done as superuser, because customers have no create right on reservations. |
-| BR-58 | The API is JSON under `/api/v1/`. Lists are paginated (`page`, `limit` up to 100, default 20; the answer gives the total). A value that is not set is `null`. Every error is `{"error": {"code", "message"}}` with its HTTP code: 400 bad parameter or body, 401 no or invalid key, 403 not a customer, 404 not found, 409 conflict (unit not available, duplicate, too many open requests), 422 invalid value, 500 server error, never a traceback. A record the customer may not read is **not found**, so the answer does not reveal that it exists. An OpenAPI 3 description is served at `/api/v1/openapi.json`. |
+| BR-58 | The API is JSON under `/api/v1/`. Lists are paginated (`page`, `limit` up to 100, default 20; the answer gives the total). A value that is not set is `null`. Every error is `{"error": {"code", "message"}}` with its HTTP code: 400 bad parameter or body, 401 no or invalid key, 403 not a customer, 404 not found, 405 method not allowed, 409 conflict (unit not available, duplicate, too many open requests), 422 invalid value, 500 server error, never a traceback. A record the customer may not read is **not found**, so the answer does not reveal that it exists. An OpenAPI 3 description is served at `/api/v1/openapi.json`. A path of the API called with a method it does not have (PUT, DELETE, PATCH) answers **405** with `"code": "method_not_allowed"` in the same JSON shape, not an HTML page. |
 | BR-59 | The portal pages call the **same API** with the customer's **browser session** instead of a key. A request with an `Authorization` header is checked as in BR-55, exactly as before. Without one, the logged-in user's session is used; a request that **changes data** (POST) must also carry the page's **CSRF token** in the `X-CSRF-Token` header, else it is refused with **403** (`csrf_failed`) and nothing changes. No session and no key is **401**; a staff session is **403**, as a staff key. No API key is ever stored in the browser. |
 | BR-60 | The customer's pages are Odoo **portal pages** under `/my/real-estate/`, linked from cards on the portal home page (`/my`): **available units** (filters, request form), **my reservations**, **my contracts** and **one contract** with its installment schedule. Each page is one OWL component that reads and writes only through the API, so the pages show exactly what the API allows (BR-56–BR-58). The reservation and contract cards show the customer's count and stay hidden at 0, as Odoo's own cards. A visitor who is not logged in is sent to the login page; a staff user is sent back to `/my`; another customer's contract is **not found**. |
 | BR-61 | Staff (sales managers) add **photos** to a project and to a unit, in order (the first is the cover), and a **floor plan** image to a unit. A unit without photos shows its project's. A customer sees a unit's photos and floor plan only when they may see the unit (BR-56), and a project's photos always; anything else is **not found**. The API serves the images itself (`/api/v1/images/<id>`, `/api/v1/units/<id>/floor-plan`), with the same authentication as the rest of the API, and lists the projects that have an available unit with their cover and number of available units, for the portal's banners. |
@@ -182,8 +184,10 @@ Built in a separate addon, `real_estate_eg_portal`, so `real_estate_eg` works wi
 | BR-63 | Each unit has a **portal page** (`/my/real-estate/units/<id>`): photos, facts (type, area, bedrooms, floor, price per m², expected delivery), floor plan, the plans of BR-62, the project (location, delivery, description written by staff, cover) and the reservation amount, with the request form of BR-57 while the unit is available. The unit list shows each unit's cover photo and links to this page. A unit the customer may not see is **not found**. |
 | BR-64 | The portal shows where a customer's reservation or contract stands as a **workflow**: reservation **Requested → Agent confirmed → Reserved → Contract**, contract **Draft → Confirmed → Delivered → Closed**. Steps reached are marked with their date; the current step is highlighted and moves (unless the viewer asks for reduced motion); a rejected or expired reservation, or a cancelled contract, ends with a red step after the last step reached, and no step after it. The dates come from the record: the reservation's request, agent confirmation, reservation and closing (stamped by the system when the state changes; reservations made before this version have no step dates) and the contract's creation, confirmation, delivery and closing. |
 | BR-65 | Each reservation has a **portal page** (`/my/real-estate/reservations/<id>`, linked from My Reservations): the workflow, what happens next in its state, the unit (its details only while the customer may still see it, BR-50), the request and hold dates, the reservation amount, the agent's name, and the identity sent with the request with most of the number hidden (e.g. `29901•••••••17`); never the agent's notes (BR-56). The contract page adds the workflow and what comes next: waiting for the manager, the next line to pay with its amount and due date and what is overdue, the delivery, fully paid, or cancelled. The API's reservation and contract details give the same data. Another customer's reservation is **not found**. |
-| BR-66 | The customer pages share one look: a menu (Home, Units, Reservations, Contracts) with the current page marked; a summary on `/my` with the **next payment** (the earliest next installment of the customer's live contracts), the customer's unit with what is paid, and the open requests (of the 5 allowed); the unit list with project chips and cards; reservations as cards (open first, closed after) with their steps; contracts as cards; a contract page with what is paid, left and overdue, the next payment and a schedule filtered by All / To pay / Paid / Overdue. Presentation only: the data, rules and texts of BR-55 to BR-65 do not change. |
-| BR-67 | A unit's bedrooms are shown only when it has some (offices and shops have none). The contract list gives each contract's next installment and overdue amount, as the contract's own endpoint does (add-only). |
+| BR-66 | The customer pages share one look: a menu (Home, Units, Reservations, Contracts) with the current page marked; a summary on `/my` with the **next payment** (the earliest next installment of the customer's live contracts), the customer's unit with what is paid, and the open requests (of the 5 allowed); the unit list with project chips and cards; reservations as cards (open first, closed after) with their steps; contracts as cards; a contract page with what is paid, left and overdue, the next payment and a schedule filtered by All / To pay / Paid / Overdue. Presentation only: the data, rules and texts of BR-55 to BR-65 do not change. The unit list can be filtered by a top price and sorted by price; contract cards show the unit's photo and a note on the maintenance deposit; reservation and contract pages show the workflow steps with a note under the current one, and a contract's schedule progress ("5 of 34 lines paid"). |
+| BR-67 | A unit's bedrooms are shown only when it has some (offices and shops have none). The contract list gives each contract's next installment and overdue amount, as the contract's own endpoint does (add-only). **"Paid" means paid against the price:** the portal shows the new field `price_paid` (everything paid except the maintenance deposit, which is not part of the price), so the paid percent never passes 100. `amount_paid` stays as it was (add-only). |
+| BR-68 | The customer pages and the API speak the customer's language. A page has one language at a time: the one picked with the **language button** (in the portal header, and Odoo's footer button; shown while more than one language is active), otherwise the user's saved language. The API's messages, the pages' own texts and their translations follow that language, not the saved one, so a customer who saved Arabic and switched to English reads English. Arabic pages read right to left. |
+| BR-69 | Arabic is complete for staff and customers: no term of `real_estate_eg` or `real_estate_eg_portal` is left untranslated, and the wording follows the glossary (`docs/translation-glossary.md`). What a developer types is translatable: a project's name and location, a payment plan's name and a photo caption, so a customer reads the Arabic name. The line names of a schedule (Down Payment, Maintenance Deposit) and the English column of the contract PDF follow the reader's language too; the PDF keeps its fixed Arabic column. Right-to-left styling comes from `rtlcss`, which `make setup` installs. |
 
 ### 1.3 User stories
 
@@ -392,7 +396,7 @@ Rules: BR-47–BR-54
 - **AC-14.3** An agent cannot see or act on a reservation assigned to another agent; a request on a
   project with no agent is unassigned and handled by a manager.
 - **AC-14.4** The manager cannot reserve without a linked posted payment from the same customer of
-  at least the reservation amount, not already used by another reservation; with it, the reservation becomes **reserved**, the unit
+  at least the reservation amount, not already used by another reservation (both checks also run when the accountant links the payment, so a wrong payment never stays linked); with it, the reservation becomes **reserved**, the unit
   **reserved**, and the expiry date moves to today + the hold days. Only an accountant links the
   payment, and an agent cannot reserve.
 - **AC-14.5** **Create contract** on a reserved reservation makes a draft contract for its customer,
@@ -424,6 +428,8 @@ Rules: BR-55–BR-58
 - **AC-15.5** Errors, including an unknown `/api/v1/` path, are JSON with the right HTTP code.
 - **AC-15.6** `/api/v1/openapi.json` describes every endpoint of the API.
 - **AC-15.7** Staff rights and the v1 and US-14 behaviour are unchanged (their suites pass unchanged).
+- **AC-15.8** PUT, DELETE and PATCH on an API path answer 405 with the JSON error `method_not_allowed`
+  (BR-58), not an HTML page.
 
 #### US-16 — Use the portal in my browser *(v1.1)*
 *As a **customer**, I want pages in the developer's portal where I see the available units, send a
@@ -444,6 +450,9 @@ Rules: BR-59, BR-60
   reservations and contracts; staff see no card and get 0.
 - **AC-16.4** Staff rights and the v1, US-14 and US-15 behaviour are unchanged (their suites pass
   unchanged).
+- **AC-16.5** The API answers in the language the customer chose on the page, the translations the
+  pages ask for are those of that language, and the page says its language in `<html lang>`
+  (BR-68). *(manual: the pages in Arabic, right to left, in a browser.)*
 
 #### US-17 — See a unit before I ask for it *(v1.1)*
 *As a **customer**, I want to see photos, the floor plan, the project and what each payment plan
@@ -486,10 +495,13 @@ Rules: BR-66, BR-67
 - **AC-19.1** `/my` mounts the summary for customers, not for staff; the cards stay.
 - **AC-19.2** Every portal page of this addon has the menu and marks its own entry (`aria-current`).
 - **AC-19.3** The contract list gives `next_installment` and `overdue_amount`, equal to the
-  contract's own endpoint; the existing fields stay.
+  contract's own endpoint; the existing fields stay. `price_paid` is `amount_paid` without what was
+  paid on the maintenance deposit.
 - **AC-19.4** The new components and styles are in the frontend bundles; the unit card hides 0
   bedrooms. *(manual: the look, in a browser, as `mona` and `youssef`.)*
 - **AC-19.5** The US-15 to US-18 suites pass unchanged.
+- **AC-19.6** The unit list takes `price_max` and `sort`; without `sort` the order is by project and
+  code. *(tested as AC-15.1.)*
 
 ### 1.4 Story → build story map
 
@@ -513,7 +525,7 @@ Rules: BR-66, BR-67
 | US-16 Customer portal pages *(v1.1)* | Story 13 |
 | US-17 Unit photos, plans and page *(v1.1)* | Story 14 |
 | US-18 Reservation page and workflows *(v1.1)* | Story 15 |
-| US-19 A clearer look for my pages *(v1.1)* | Story 17 |
+| US-19 A clearer look for my pages *(v1.1)* | Story 17 (the look), Story 18 (Arabic, BR-68–BR-69), Story 19 (QA fixes) |
 
 ---
 

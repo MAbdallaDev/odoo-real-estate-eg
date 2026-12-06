@@ -96,6 +96,15 @@ Lists take `page` (1–10,000) and `limit` (1–100, default 20) and answer `{"d
 publicly (it holds no data); a test compares its paths with the routing map, so a new endpoint
 without documentation fails CI.
 
+## A wrong method is JSON too
+
+Werkzeug raises `MethodNotAllowed` while Odoo matches the URL, before any controller runs, so a
+controller cannot answer it and the client got an HTML page (QA, Story 19). `ir.http._match` in
+the addon catches it for paths under `/api/v1/` and matches a catch-all route that answers any
+method with `405` and the JSON error `method_not_allowed`. Other paths keep Odoo's behaviour.
+The catch-all is not an endpoint, so it is left out of the OpenAPI file (the test that compares
+the file with the routing map skips it).
+
 ## Explain-back questions
 
 Answer in your own words in [`../learning-log.md`](../learning-log.md#story-12--customer-portal-rest-api).
