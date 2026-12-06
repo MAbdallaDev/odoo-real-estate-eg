@@ -6,6 +6,11 @@ numbering: `19.0.x.y.z` in the manifest, tagged `vx.y.z` in git.
 
 ## [Unreleased]
 
+### Changed
+
+- `make release-apps` now builds the `19.0` Odoo Apps branch with both modules,
+  `real_estate_eg` and `real_estate_eg_portal`, each in its own folder at the root.
+
 ## [1.1.0] - 2026-12-06
 
 ### Added
