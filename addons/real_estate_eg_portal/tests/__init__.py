@@ -6,3 +6,4 @@ from . import test_workflow_pages
 from . import test_installment_status
 from . import test_portal_redesign
 from . import test_portal_language
+from . import test_portal_account_menu

@@ -50,6 +50,25 @@
             <t t-set="title">Login &amp; security</t>
             <t t-set="text">Password, API keys</t>
         </xpath>
+        <!-- A customer finds their addresses and password in the user menu (see
+             below), not on the home: the two cards are for staff only. The
+             cards are found by their link, as above. -->
+        <xpath
+      expr="//t[@t-call='portal.portal_docs_entry'][t[@t-set='url'][@t-value=&quot;'/my/addresses'&quot;]]"
+      position="attributes"
+    >
+            <attribute
+        name="t-if"
+      >not request.env.user.has_group('base.group_portal')</attribute>
+        </xpath>
+        <xpath
+      expr="//t[@t-call='portal.portal_docs_entry'][t[@t-set='url'][@t-value=&quot;'/my/security'&quot;]]"
+      position="attributes"
+    >
+            <attribute
+        name="t-if"
+      >not request.env.user.has_group('base.group_portal')</attribute>
+        </xpath>
     </template>
 
     <!-- The header of the portal, for customers: the company name where Odoo
@@ -174,8 +193,8 @@
         </xpath>
     </template>
 
-    <!-- The user menu of a customer: "My account" (their details page) and
-         Logout. Odoo's own "My Account" (to /my/home) is the header's Home. -->
+    <!-- The user menu of a customer: "My account" (their details page), their
+         addresses, their password and Logout. Odoo's own "My Account" (to /my/home) is the header's Home. -->
     <template
     id="portal_user_dropdown_real_estate"
     name="Real Estate user menu"
@@ -197,6 +216,24 @@
                 <i
           class="fa fa-fw fa-id-card-o me-1 small text-primary-emphasis"
         /> My account
+            </a>
+            <a
+        groups="base.group_portal"
+        href="/my/addresses"
+        role="menuitem"
+        class="dropdown-item ps-3"
+      >
+                <i
+          class="fa fa-fw fa-map-marker me-1 small text-primary-emphasis"
+        /> My addresses
+            </a>
+            <a
+        groups="base.group_portal"
+        href="/my/security"
+        role="menuitem"
+        class="dropdown-item ps-3"
+      >
+                <i class="fa fa-fw fa-lock me-1 small text-primary-emphasis" /> Password
             </a>
         </xpath>
     </template>
