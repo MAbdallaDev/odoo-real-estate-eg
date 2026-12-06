@@ -15,12 +15,11 @@ quarterly or monthly installments, a maintenance deposit at delivery, and late f
 anything overdue. Odoo has no concept of any of this, so every implementation partner
 rebuilds it. This module does it once, on top of standard Odoo accounting.
 
-> **Status: v1.0.1** — all ten stories shipped, each through a reviewed pull request, and the
-> module is listed free on the
-> [Odoo Apps store](https://apps.odoo.com/apps/modules/19.0/real_estate_eg). **v1.1**
-> (reservations, the customer portal and Arabic) is built on the `release/1.1` branch and has
-> passed its QA round; it waits for the merge into `main`. See the [Roadmap](#roadmap) and the
-> [changelog](CHANGELOG.md).
+> **Status: v1.1.0** — reservations, the customer portal and Arabic / right to left are released
+> on top of v1.0. Every story shipped through a reviewed pull request, and `real_estate_eg` is
+> listed free on the
+> [Odoo Apps store](https://apps.odoo.com/apps/modules/19.0/real_estate_eg). See the
+> [Roadmap](#roadmap) and the [changelog](CHANGELOG.md).
 
 ![A 60-second click-through of the demo data](docs/images/demo.gif)
 
@@ -309,15 +308,15 @@ Deliberately left out of v1; each is described, with what it would touch, in
 | 08 | Bilingual Arabic / English contract PDF | done |
 | 09 | Post-dated cheques | done |
 | 10 | Ship v1.0.0: unit import, demo data | done |
-| 11 | v1.1: reservations | done (`release/1.1`) |
-| 12 | v1.1: customer portal REST API (`real_estate_eg_portal`) | done (`release/1.1`) |
-| 13 | v1.1: portal pages in OWL, session + CSRF auth | done (`release/1.1`) |
-| 14 | v1.1: unit photos, plans offered, unit page | done (`release/1.1`) |
-| 15 | v1.1: reservation page and workflows | done (`release/1.1`) |
-| 16 | v1.1: portal demo data, release notes; local test and release 1.1.0 | QA passed; merge into `main` next |
-| 17 | v1.1: customer portal redesign, matched to the design | done (`release/1.1`) |
-| 18 | v1.1: Arabic and right to left | done (`release/1.1`) |
-| 19 | v1.1: QA round fixes | done (`release/1.1`) |
+| 11 | v1.1: reservations | done (v1.1.0) |
+| 12 | v1.1: customer portal REST API (`real_estate_eg_portal`) | done (v1.1.0) |
+| 13 | v1.1: portal pages in OWL, session + CSRF auth | done (v1.1.0) |
+| 14 | v1.1: unit photos, plans offered, unit page | done (v1.1.0) |
+| 15 | v1.1: reservation page and workflows | done (v1.1.0) |
+| 16 | v1.1: portal demo data, release notes; local test and release 1.1.0 | done (v1.1.0) |
+| 17 | v1.1: customer portal redesign, matched to the design | done (v1.1.0) |
+| 18 | v1.1: Arabic and right to left | done (v1.1.0) |
+| 19 | v1.1: QA round fixes | done (v1.1.0) |
 
 ## How this is built
 
