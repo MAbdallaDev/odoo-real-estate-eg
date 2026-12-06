@@ -19,7 +19,8 @@ rebuilds it. This module does it once, on top of standard Odoo accounting.
 > module is listed free on the
 > [Odoo Apps store](https://apps.odoo.com/apps/modules/19.0/real_estate_eg). **v1.1**
 > (reservations, the customer portal and Arabic) is built on the `release/1.1` branch and has
-> passed its QA round; it waits for the merge into `main`. See the [Roadmap](#roadmap) and the [changelog](CHANGELOG.md).
+> passed its QA round; it waits for the merge into `main`. See the [Roadmap](#roadmap) and the
+> [changelog](CHANGELOG.md).
 
 ![A 60-second click-through of the demo data](docs/images/demo.gif)
 
@@ -226,13 +227,15 @@ dashboard; until then the store keeps showing the previous release.
 
 ## Quality gates
 
-- **Tests** — 196 tests (143 in `real_estate_eg`, 53 in `real_estate_eg_portal`), all run as real agent, manager, collections or accountant users,
-  never as admin, and never relying on demo data. `make test` fails if a test fails, if the
-  log contains any `WARNING`, `ERROR` or `CRITICAL` line, or if no test of this module ran
-  at all ([`scripts/check_odoo_log.sh`](scripts/check_odoo_log.sh)).
-- **Coverage** — measured at v1.0.1 (re-run `make coverage` for v1.1): 97 % of the module's 990 statements (`make coverage`; tests, the demo
-  loader and the manifest are not counted).
-- **Traceability** — every user story `US-01`…`US-13` has at least one test naming it; a
+- **Tests** — 196 tests (143 in `real_estate_eg`, 53 in `real_estate_eg_portal`), all run as real
+  agent, manager, collections, accountant or portal users, never as admin, and never relying on
+  demo data. `make test` fails if a test fails, if the log contains any `WARNING`, `ERROR` or
+  `CRITICAL` line, or if no test of this module ran at all
+  ([`scripts/check_odoo_log.sh`](scripts/check_odoo_log.sh)).
+- **Coverage** — 97 % of `real_estate_eg`'s 1,245 statements, measured on v1.1 with all 196 tests
+  (`make coverage`; the tests, the demo loader and the manifest are not counted). The portal addon
+  is not measured: `.coveragerc` covers `real_estate_eg` only.
+- **Traceability** — every user story `US-01`…`US-19` has at least one test naming it; a
   pre-commit hook ([`scripts/check_us_tests.sh`](scripts/check_us_tests.sh)) fails otherwise.
 - **Lint** — the OCA pre-commit stack, pinned to the versions OCA uses for Odoo 19: `ruff`,
   `pylint-odoo` (OCA's mandatory checks), `oca-checks-odoo-module`,

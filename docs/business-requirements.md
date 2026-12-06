@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Module | `real_estate_eg` (Odoo 19 Community) |
-| Status | **v1.0.1 released (US-01–US-13). v1.1 specified, built and QA-tested on `release/1.1` (US-14–US-19; Arabic and the QA fixes are rules BR-68, BR-69 and amendments below). Merge into `main` and the Odoo Apps rebuild come next.** |
+| Status | **v1.0.1 released (US-01–US-13). v1.1 (US-14–US-19) is built and QA-tested on `release/1.1`; its merge into `main` and the Odoo Apps rebuild come next.** |
 | Date | 2026-11-21 (v1); 2026-11-29 (v1.1); 2026-12-06 (v1.1, QA round) |
 | Scope change | 2026-11-25: US-13 (post-dated cheques, Story 09) moved from stretch into v1. Cheque *accounting* stays beyond v1 (Chapter 7). |
 | Scope change | 2026-11-28: **v1.1** adds reservations (US-14, BR-47–BR-54, Story 11), moved out of Chapter 7, as the base for the customer portal. |
@@ -501,7 +501,7 @@ Rules: BR-66, BR-67
   bedrooms. *(manual: the look, in a browser, as `mona` and `youssef`.)*
 - **AC-19.5** The US-15 to US-18 suites pass unchanged.
 - **AC-19.6** The unit list takes `price_max` and `sort`; without `sort` the order is by project and
-  code. *(tested as AC-15.1.)*
+  code. *(covered by the AC-15.1 test.)*
 
 ### 1.4 Story → build story map
 
