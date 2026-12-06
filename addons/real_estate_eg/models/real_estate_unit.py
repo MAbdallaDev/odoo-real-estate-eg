@@ -72,6 +72,9 @@ class RealEstateUnit(models.Model):
         "A unit code must be unique within its company.",
     )
     _area_positive = models.Constraint("CHECK (area > 0)", "The area must be positive.")
+    _bedrooms_not_negative = models.Constraint(
+        "CHECK (bedrooms >= 0)", "The number of bedrooms cannot be negative."
+    )
     _list_price_not_negative = models.Constraint(
         "CHECK (list_price >= 0)", "The list price cannot be negative."
     )

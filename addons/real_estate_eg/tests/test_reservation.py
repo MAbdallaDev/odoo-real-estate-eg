@@ -150,9 +150,9 @@ class TestReservation(RealEstateCommon):
         self._link_payment(reservation, amount=50_000)
         with self.assertRaisesRegex(UserError, "less than the reservation amount"):
             as_manager.action_reserve()
-        self._link_payment(reservation, partner=self.customer_foreign)
-        with self.assertRaisesRegex(UserError, "from this customer"):
-            as_manager.action_reserve()
+        # The payment of another customer is refused when it is linked.
+        with self.assertRaisesRegex(ValidationError, "from this customer"):
+            self._link_payment(reservation, partner=self.customer_foreign)
         self._link_payment(reservation)
         self.assertEqual(reservation.with_user(self.manager).amount_received, 100_000)
         with freeze_time("2027-03-02 12:00"):
@@ -245,9 +245,10 @@ class TestReservation(RealEstateCommon):
     def test_ac_14_4_one_payment_one_reservation(self):
         first = self._reserved()
         second = self._held(self._request(unit=self.unit_2br))
-        second.with_user(self.accountant).payment_id = first.sudo().payment_id
-        with self.assertRaisesRegex(UserError, "already used by reservation"):
-            second.with_user(self.manager).action_reserve()
+        # Refused when the accountant links it, not only when the manager
+        # reserves (QA: the second reservation showed the money as received).
+        with self.assertRaisesRegex(ValidationError, "already used by reservation"):
+            second.with_user(self.accountant).payment_id = first.sudo().payment_id
 
     def test_ac_14_3_agent_cannot_choose_the_agent(self):
         """BR-51: the project decides who handles a request. Agent B naming

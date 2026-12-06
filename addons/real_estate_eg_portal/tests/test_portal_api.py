@@ -420,7 +420,9 @@ class TestPortalApi(HttpCase):
         routes = {
             rule.rule
             for rule in self.env["ir.http"].routing_map().iter_rules()
-            if rule.rule.startswith("/api/v1/") and rule.rule != "/api/v1/openapi.json"
+            if rule.rule.startswith("/api/v1/")
+            # the JSON 405 catch-all is not an endpoint of the API
+            and rule.rule not in ("/api/v1/openapi.json", "/api/v1/method-not-allowed")
         }
         documented = {
             "/api/v1" + path.replace("{", "<int:").replace("}", ">")

@@ -2342,6 +2342,12 @@ msgid "The price %(price)s is too small for plan %(plan)s."
 msgstr ""
 
 #. module: real_estate_eg
+#: model:ir.model.constraint,message:real_estate_eg.constraint_real_estate_unit_bedrooms_not_negative
+msgid "The number of bedrooms cannot be negative."
+msgstr ""
+
+#. module: real_estate_eg
+#: model:ir.model.constraint,message:real_estate_eg.constraint_real_estate_project_reservation_amount_not_negative
 #: model:ir.model.constraint,message:real_estate_eg.constraint_real_estate_reservation_amount_not_negative
 msgid "The reservation amount cannot be negative."
 msgstr ""

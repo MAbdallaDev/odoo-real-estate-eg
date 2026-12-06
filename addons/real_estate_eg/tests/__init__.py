@@ -19,3 +19,4 @@ from . import test_cheques
 from . import test_unit_import
 from . import test_reservation
 from . import test_reservation_waiting
+from . import test_qa_fixes

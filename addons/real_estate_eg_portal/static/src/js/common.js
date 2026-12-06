@@ -111,7 +111,7 @@ export class Pager extends Component {
 /** US-19: how much of a contract's price is paid, in whole percent. */
 export function paidPercent(contract) {
   return contract.price
-    ? Math.min(100, Math.round((100 * contract.amount_paid) / contract.price))
+    ? Math.min(100, Math.round((100 * contract.price_paid) / contract.price))
     : 0;
 }
 

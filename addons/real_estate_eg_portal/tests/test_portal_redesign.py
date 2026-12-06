@@ -96,7 +96,13 @@ class TestPortalRedesign(HttpCase):
         self.assertEqual(response.status_code, 200, response.text)
         (item,) = response.json()["data"]
         self.assertEqual(item["id"], self.contract.id)
-        for key in ("price", "amount_paid", "amount_left", "amount_outstanding"):
+        for key in (
+            "price",
+            "amount_paid",
+            "price_paid",
+            "amount_left",
+            "amount_outstanding",
+        ):
             self.assertIn(key, item)
         self.assertIn("next_installment", item)
         self.assertEqual(item["overdue_amount"], 0)
@@ -104,6 +110,29 @@ class TestPortalRedesign(HttpCase):
         detail = self._open(f"/api/v1/contracts/{self.contract.id}").json()
         self.assertEqual(item["next_installment"], detail["next_installment"])
         self.assertEqual(item["overdue_amount"], detail["overdue_amount"])
+
+    def test_ac_19_3_price_paid_leaves_out_the_maintenance_deposit(self):
+        """The percent of the price paid never counts the deposit, which is
+        not part of the price (QA: 4,617,000 paid of a 4,275,000 price)."""
+        self._login(self.customer)
+        detail = self._open(f"/api/v1/contracts/{self.contract.id}").json()
+        deposit_paid = sum(
+            self.contract.sudo()
+            .installment_ids.filtered(lambda line: line.line_type == "maintenance")
+            .mapped("amount_paid")
+        )
+        self.assertEqual(detail["price_paid"], detail["amount_paid"] - deposit_paid)
+
+    def test_ac_19_5_wrong_method_is_json(self):
+        """BR-58: PUT or DELETE on an API path is a JSON 405, not HTML."""
+        self._login(self.customer)
+        for method in ("PUT", "DELETE", "PATCH"):
+            with self.subTest(method=method):
+                response = self.opener.request(
+                    method, self.base_url() + "/api/v1/contracts/1"
+                )
+                self.assertEqual(response.status_code, 405)
+                self.assertEqual(response.json()["error"]["code"], "method_not_allowed")
 
     def test_ac_19_4_new_components_are_in_the_bundles(self):
         """The summary, the step bar and the new styles are in the frontend

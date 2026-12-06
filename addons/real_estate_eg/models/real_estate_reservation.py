@@ -1,7 +1,7 @@
 from datetime import timedelta
 
 from odoo import api, fields, models
-from odoo.exceptions import AccessError, UserError
+from odoo.exceptions import AccessError, UserError, ValidationError
 
 # BR-48: a reservation's states, in order.
 RESERVATION_STATE = [
@@ -140,6 +140,41 @@ class RealEstateReservation(models.Model):
         "CHECK (amount >= 0)", "The reservation amount cannot be negative."
     )
 
+    @api.constrains("payment_id", "partner_id")
+    def _check_payment_link(self):
+        """BR-52, checked when the payment is linked (not only when the
+        manager reserves): it is the customer's own, and it secures one
+        open reservation only."""
+        for reservation in self.sudo():
+            payment = reservation.payment_id
+            if not payment:
+                continue
+            if (
+                payment.partner_id.commercial_partner_id
+                != reservation.partner_id.commercial_partner_id
+            ):
+                raise ValidationError(
+                    self.env._(
+                        "The linked payment must be a posted payment "
+                        "from this customer."
+                    )
+                )
+            other = self.search(
+                [
+                    ("payment_id", "=", payment.id),
+                    ("id", "!=", reservation.id),
+                    ("state", "not in", ("rejected", "expired")),
+                ],
+                limit=1,
+            )
+            if other:
+                raise ValidationError(
+                    self.env._(
+                        "This payment is already used by reservation %(reference)s.",
+                        reference=other.name,
+                    )
+                )
+
     @api.depends("unit_id")
     def _compute_user_id(self):
         for reservation in self:
@@ -208,6 +243,7 @@ class RealEstateReservation(models.Model):
         # BR-48: checked here, not only by hiding buttons, so the rule holds for
         # every caller: RPC, imports, code, and the superuser too.
         if "state" in vals:
+            labels = dict(self._fields["state"]._description_selection(self.env))
             for reservation in self:
                 new = vals["state"]
                 if new != reservation.state and new not in TRANSITIONS.get(
@@ -216,8 +252,8 @@ class RealEstateReservation(models.Model):
                     raise UserError(
                         self.env._(
                             "A reservation cannot go from %(old)s to %(new)s.",
-                            old=dict(RESERVATION_STATE)[reservation.state],
-                            new=dict(RESERVATION_STATE).get(new, new),
+                            old=labels[reservation.state],
+                            new=labels.get(new, new),
                         )
                     )
         if vals.get("unit_id"):
