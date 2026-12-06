@@ -62,15 +62,15 @@ def load(env):
     expired.write({"date_expiry": today - timedelta(days=1)})
     Reservation._cron_expire(today)
 
-    # Mona: a request waiting for the agent's call.
+    # Mostafa: a request waiting for the agent's call.
     request(mona, "hnc_b08_1202", "Prefers a call after 5 pm.")
-    # Mona: a request the agent confirmed; the unit is on hold for her.
+    # Mostafa: a request the agent confirmed; the unit is on hold for her.
     on_hold = request(mona, "pss_b06_0001")
     on_hold.with_user(karim).action_agent_confirm()
     on_hold.write(month_hold)
 
-    # Mona and Youssef ask for the same chalet; the agent confirms
-    # Youssef and rejects Mona; Youssef pays the reservation amount.
+    # Mostafa and Youssef ask for the same chalet; the agent confirms
+    # Youssef and rejects Mostafa; Youssef pays the reservation amount.
     lost = request(mona, "pss_b01_0202")
     won = request(youssef, "pss_b01_0202")
     won.with_user(karim).action_agent_confirm()
