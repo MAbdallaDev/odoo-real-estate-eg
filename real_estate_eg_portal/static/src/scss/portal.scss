@@ -1,0 +1,1257 @@
+// US-16 / US-17: small touches on top of the portal's Bootstrap styles.
+.o_re_portal {
+  .o_re_unit_card {
+    overflow: hidden;
+    transition:
+      box-shadow 0.15s,
+      transform 0.15s;
+
+    &:hover {
+      box-shadow: 0 0.5rem 1.25rem rgba(0, 0, 0, 0.1);
+      transform: translateY(-2px);
+    }
+  }
+
+  .o_re_unit_photo {
+    position: relative;
+    display: block;
+    aspect-ratio: 16 / 10;
+    max-width: 100%;
+    background: $gray-200;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+  }
+
+  .o_re_no_photo {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    color: $gray-400;
+  }
+
+  .o_re_price_tag {
+    position: absolute;
+    left: 0.6rem;
+    bottom: 0.6rem;
+    padding: 0.2rem 0.55rem;
+    border-radius: 0.35rem;
+    background: rgba(255, 255, 255, 0.95);
+    color: $gray-900;
+    font-weight: 700;
+  }
+
+  .o_re_banner {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    aspect-ratio: 21 / 8;
+    max-width: 100%;
+    border-radius: 0.6rem;
+    background: $gray-700;
+    color: $white;
+
+    img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 30%, rgba(0, 0, 0, 0.65));
+    }
+  }
+
+  .o_re_banner_text {
+    position: absolute;
+    z-index: 1;
+    left: 1rem;
+    right: 1rem;
+    bottom: 0.8rem;
+    color: $white;
+
+    strong {
+      display: block;
+      font-size: 1.15rem;
+    }
+
+    span {
+      font-size: 0.85rem;
+    }
+  }
+
+  .o_re_gallery_main {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+  }
+
+  .o_re_gallery_thumbs {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+
+    button {
+      border: 2px solid transparent;
+      border-radius: 0.4rem;
+      overflow: hidden;
+      opacity: 0.75;
+
+      &.active {
+        border-color: $primary;
+        opacity: 1;
+      }
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+  }
+
+  .o_re_facts,
+  .o_re_plan_grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 0.5rem 0.75rem;
+
+    span {
+      display: block;
+      font-size: 0.8rem;
+      color: $text-muted;
+    }
+
+    b {
+      font-variant-numeric: tabular-nums;
+    }
+  }
+
+  .o_re_facts > div {
+    padding: 0.55rem 0.75rem;
+    border: 1px solid $border-color;
+    border-radius: 0.5rem;
+  }
+
+  // The plan's three figures, each on a tinted tile: label, figure, note.
+  .o_re_plan_grid {
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 0.75rem;
+
+    > div {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+      padding: 0.875rem;
+      border-radius: 0.625rem;
+      background: #f7f6f8;
+    }
+
+    b {
+      font-size: 1.125rem;
+    }
+  }
+
+  .o_re_plan_bar {
+    display: flex;
+    gap: 2px;
+    height: 12px;
+    margin: 0.9rem 0 0.4rem;
+    overflow: hidden;
+    border-radius: 1rem;
+
+    i {
+      display: block;
+    }
+  }
+
+  .o_re_plan_legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem 1rem;
+
+    i {
+      display: inline-block;
+      width: 0.7rem;
+      height: 0.7rem;
+      margin-right: 0.3rem;
+      border-radius: 0.2rem;
+      vertical-align: -1px;
+    }
+  }
+
+  .o_re_bar_down {
+    background: $primary;
+  }
+
+  .o_re_bar_installments {
+    background: #b79bb0;
+  }
+
+  .o_re_bar_maintenance {
+    background: #d9c9d4;
+  }
+
+  .o_re_project_cover {
+    flex: none;
+    width: 220px;
+    max-width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+
+  .o_re_project_text {
+    flex: 1 1 240px;
+    min-width: 0;
+  }
+
+  .o_re_buy_box {
+    position: sticky;
+    top: 1rem;
+  }
+
+  .o_re_modal {
+    overflow-y: auto;
+
+    .modal-dialog {
+      max-width: 560px;
+    }
+  }
+
+  // The request dialog (US-19): rounded, a tinted footer, big close target.
+  .o_re_dialog {
+    overflow: hidden;
+    border: 0;
+    border-radius: 1rem;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+
+    .modal-header {
+      padding: 1.25rem 1.5rem;
+      border-bottom: 1px solid #eeeaf0;
+    }
+
+    .modal-body {
+      padding: 1.25rem 1.5rem;
+    }
+
+    .modal-footer {
+      padding: 1rem 1.5rem;
+      border-top: 1px solid #eeeaf0;
+      background: #faf9fb;
+    }
+
+    .btn-close {
+      width: 2.75rem;
+      height: 2.75rem;
+      margin: -0.5rem -0.75rem -0.5rem auto;
+      padding: 0;
+      background-size: 1rem;
+    }
+
+    // Egyptian / Foreign: the chosen one is tinted with a heavier border.
+    .btn-check + .btn-outline-primary {
+      min-height: 2.75rem;
+      border-color: #d9d3dd;
+      background: $white;
+      color: #3d3a40;
+    }
+
+    .btn-check:checked + .btn-outline-primary {
+      border: 2px solid $primary;
+      background: #f3eef2;
+      color: $primary;
+      font-weight: 600;
+    }
+  }
+
+  .o_re_summary_photo {
+    display: block;
+    flex: none;
+    width: 72px;
+    height: 56px;
+    border-radius: 0.5rem;
+    background: $gray-200;
+    object-fit: cover;
+  }
+
+  // The three steps of a request: a number over a short line, side by side.
+  .o_re_request_steps {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    @media (max-width: 575.98px) {
+      grid-template-columns: 1fr;
+
+      li {
+        flex-direction: row;
+        align-items: flex-start;
+        gap: 0.6rem;
+      }
+    }
+  }
+
+  .o_re_request_step_no {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 50%;
+    background: #eeeaf0;
+    color: #3d3a40;
+    font-weight: 700;
+
+    &.o_re_request_step_now {
+      background: $primary;
+      color: $white;
+    }
+  }
+
+  // "Request sent", inside the dialog.
+  .o_re_sent {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 2.25rem 1.75rem 1.75rem;
+    text-align: center;
+
+    p {
+      max-width: 26rem;
+      line-height: 1.6;
+    }
+  }
+
+  .o_re_sent .btn-outline-secondary {
+    border-color: #d9d3dd;
+    color: #3d3a40;
+    font-weight: 600;
+  }
+
+  .o_re_sent_icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 4rem;
+    height: 4rem;
+    border-radius: 50%;
+    background: #e3f4ea;
+    color: #1e7d4f;
+  }
+
+  // US-18 / BR-64: the workflow tracker. The current step pulses (a ring that
+  // grows and fades around a dot that breathes), except for viewers who ask
+  // for reduced motion.
+  .o_re_steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 0.75rem;
+    padding: 1.125rem 1.25rem;
+    list-style: none;
+  }
+
+  .o_re_step {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    color: $gray-900;
+
+    .o_re_step_label {
+      display: block;
+      font-size: 0.875rem;
+      font-weight: 600;
+    }
+
+    small {
+      display: block;
+      font-size: 0.75rem;
+      color: #5e5a63;
+    }
+  }
+
+  // The marker: a check once reached, its number while current or ahead.
+  .o_re_step_dot {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 1.875rem;
+    height: 1.875rem;
+    border: 2px solid #cfc9d3;
+    border-radius: 50%;
+    background: $white;
+    color: #5e5a63;
+    font-size: 0.8125rem;
+    font-weight: 700;
+
+    .fa {
+      font-size: 0.875rem;
+    }
+  }
+
+  .o_re_step_todo .o_re_step_label {
+    color: #5e5a63;
+  }
+
+  .o_re_step_done .o_re_step_dot {
+    border-color: #1e7d4f;
+    background: #1e7d4f;
+    color: $white;
+  }
+
+  .o_re_step_now {
+    .o_re_step_dot {
+      border-color: $primary;
+      background: $primary;
+      color: $white;
+      animation: o_re_pulse 2s infinite;
+    }
+
+    small,
+    .o_re_step_progress {
+      color: $primary;
+    }
+  }
+
+  .o_re_step_stop {
+    .o_re_step_dot {
+      border-color: $danger;
+      background: $danger;
+      color: $white;
+    }
+
+    .o_re_step_label {
+      color: $danger;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .o_re_step_now .o_re_step_dot {
+      animation: none;
+    }
+  }
+
+  .o_re_next {
+    padding: 0.875rem 1rem;
+    border-radius: 0.625rem;
+    background: #f7f6f8;
+
+    strong {
+      display: block;
+      margin-bottom: 0.2rem;
+    }
+  }
+}
+
+@keyframes o_re_pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(113, 75, 103, 0.45);
+  }
+
+  70%,
+  100% {
+    box-shadow: 0 0 0 10px rgba(113, 75, 103, 0);
+  }
+}
+
+// US-19 (the redesign): cards, chips, tiles and bars on top of Bootstrap.
+// Colours come from the theme ($primary, $success...), so a different
+// website colour re-skins the pages.
+.o_re_portal {
+  .o_re_card {
+    padding: 1.25rem;
+    border: 1px solid $border-color;
+    border-radius: 0.9rem;
+    background: $white;
+    color: $body-color;
+  }
+
+  .o_re_card.p-0 {
+    padding: 0;
+  }
+
+  .o_re_tile {
+    text-decoration: none;
+    transition:
+      box-shadow 0.15s,
+      border-color 0.15s;
+
+    &:hover {
+      border-color: rgba($primary, 0.4);
+      box-shadow: 0 0.35rem 1rem rgba(0, 0, 0, 0.08);
+    }
+  }
+
+  .o_re_eyebrow {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: $gray-600;
+  }
+
+  // The "next payment" hero on /my.
+  .o_re_hero {
+    border: 0;
+    background: $primary;
+    color: $white;
+
+    .o_re_eyebrow {
+      color: rgba($white, 0.9);
+    }
+  }
+
+  .o_re_hero_pill {
+    padding: 0.15rem 0.6rem;
+    border-radius: 1rem;
+    background: rgba($white, 0.18);
+    font-size: 0.75rem;
+  }
+
+  .o_re_big {
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1.1;
+  }
+
+  .o_re_row {
+    padding: 0.5rem 0.7rem;
+    border-radius: 0.6rem;
+    background: $gray-100;
+  }
+
+  .min-w-0 {
+    min-width: 0;
+  }
+
+  .o_re_progress {
+    height: 0.6rem;
+    border-radius: 1rem;
+    background: $gray-200;
+  }
+
+  .o_re_progress_lg {
+    height: 0.85rem;
+  }
+
+  // US-19: the contract pages use the green of "paid" for the bar and figures.
+  .o_re_tile .o_re_progress {
+    height: 0.625rem;
+  }
+
+  .o_re_tile .o_re_progress .progress-bar,
+  .o_re_progress_lg .progress-bar {
+    background: #1e7d4f !important;
+  }
+
+  .o_re_progress_lg {
+    height: 0.875rem;
+  }
+
+  .o_re_paid_text {
+    color: #1e7d4f;
+  }
+
+  // The contract card: the unit's photo on the left, the figures on the right.
+  .o_re_contract_cover {
+    flex: 1 1 220px;
+    min-height: 180px;
+  }
+
+  .o_re_contract_body {
+    flex: 3 1 420px;
+    min-width: 0;
+  }
+
+  .o_re_contract_value {
+    font-size: 1.0625rem;
+    font-weight: 700;
+  }
+
+  .o_re_contract_figure {
+    font-size: 1.25rem;
+    font-weight: 700;
+  }
+
+  .o_re_next_amount {
+    font-size: 1.875rem;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  .o_re_progress_warn .progress-bar {
+    background: $warning;
+  }
+
+  // Project chips and the little count inside.
+  .o_re_chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    border: 1px solid $border-color;
+    border-radius: 2rem;
+    background: $white;
+
+    &.active {
+      border-color: $primary;
+      background: $primary;
+      color: $white;
+      font-weight: 600;
+    }
+  }
+
+  .o_re_count {
+    padding: 0 0.5rem;
+    border-radius: 1rem;
+    background: rgba($gray-900, 0.08);
+    font-size: 0.75rem;
+  }
+
+  .active > .o_re_count {
+    background: rgba($white, 0.25);
+  }
+
+  .o_re_filters {
+    padding: 0.9rem 1rem;
+
+    .form-select {
+      padding: 0.625rem 0.75rem;
+      border-color: #d9d3dd;
+      border-radius: 0.5rem;
+    }
+  }
+
+  // US-19: the title and its help line of a page, as in the design.
+  .o_re_page_title {
+    h1 {
+      font-size: 1.75rem;
+      font-weight: 700;
+    }
+
+    p {
+      font-size: 0.9375rem;
+      color: #5e5a63;
+    }
+  }
+
+  // The unit card: its photo has the kind of unit on top.
+  .o_re_unit_card {
+    padding: 0;
+
+    .o_re_unit_photo {
+      aspect-ratio: auto;
+      height: 150px;
+    }
+
+    // Details is the quiet button next to the primary one.
+    .btn-outline-secondary {
+      border-color: #d9d3dd;
+      color: #3d3a40;
+      font-weight: 600;
+
+      &:hover,
+      &:focus-visible {
+        background: #f3f1f4;
+        color: #3d3a40;
+      }
+    }
+
+    .btn-primary {
+      font-weight: 600;
+    }
+  }
+
+  .o_re_kind {
+    position: absolute;
+    top: 0.6rem;
+    left: 0.6rem;
+    padding: 0.15rem 0.6rem;
+    border-radius: 1rem;
+    background: rgba($white, 0.92);
+    color: $gray-800;
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+
+  .o_re_meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.9rem;
+
+    i {
+      margin-right: 0.3rem;
+      color: $gray-600;
+    }
+  }
+
+  // Segmented control (plans, schedule filter).
+  .o_re_seg {
+    display: inline-flex;
+    gap: 0.25rem;
+    padding: 0.25rem;
+    border-radius: 0.6rem;
+    background: $gray-200;
+
+    .btn {
+      border: 0;
+      color: $gray-700;
+
+      &.active {
+        background: $white;
+        color: $gray-900;
+        font-weight: 600;
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+      }
+    }
+  }
+
+  // Unit page: one big photo, the other photos and the floor plan below it.
+  .o_re_gallery_hero {
+    position: relative;
+    margin: 0;
+    overflow: hidden;
+    border-radius: 0.9rem;
+
+    .o_re_gallery_main {
+      height: 400px;
+      aspect-ratio: auto;
+
+      @media (max-width: 575.98px) {
+        height: 16rem;
+      }
+    }
+  }
+
+  // The floor plan shown in the big place: the whole drawing, on white.
+  .o_re_gallery_hero .o_re_gallery_plan {
+    object-fit: contain;
+    background: $white;
+  }
+
+  .o_re_gallery_count {
+    position: absolute;
+    left: 0.7rem;
+    bottom: 0.7rem;
+    padding: 0.15rem 0.6rem;
+    border-radius: 1rem;
+    background: rgba($gray-900, 0.7);
+    color: $white;
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+
+  // The other photos and the floor plan: equal tiles under the big photo.
+  .o_re_gallery .o_re_gallery_thumbs {
+    grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
+    margin-top: 0.5rem;
+
+    button {
+      border-radius: 0.7rem;
+    }
+  }
+
+  // The unit's state: a pale pill, as in the design.
+  .o_re_state {
+    padding: 0.3rem 0.65rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+
+    &.text-bg-success {
+      background: #e3f4ea !important;
+      color: #17663f !important;
+    }
+
+    &.text-bg-warning {
+      background: #fff3d6 !important;
+      color: #7a5200 !important;
+    }
+
+    &.text-bg-info {
+      background: #e6f0fb !important;
+      color: #1d5fa8 !important;
+    }
+
+    &.text-bg-danger {
+      background: #fde7e5 !important;
+      color: #a4261d !important;
+    }
+
+    &.text-bg-secondary {
+      background: #eeeaf0 !important;
+      color: #3d3a40 !important;
+    }
+  }
+
+  .o_re_unit_title {
+    font-size: 1.75rem;
+    font-weight: 700;
+  }
+
+  .o_re_plan_tile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.3rem;
+    border: 1px solid $border-color;
+    border-radius: 0.7rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-decoration: none;
+    aspect-ratio: 4 / 3;
+    background: $white;
+    color: $primary;
+
+    &.active {
+      border: 2px solid $primary;
+    }
+  }
+
+  .o_re_summary {
+    background: $gray-100;
+  }
+
+  // Facts as a card: label over value.
+  .o_re_facts.o_re_card {
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 1rem;
+
+    > div {
+      padding: 0;
+      border: 0;
+    }
+  }
+
+  .o_re_facts_list > div {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.35rem 0;
+    font-size: 0.9rem;
+
+    span {
+      color: $gray-600;
+    }
+  }
+
+  .o_re_avatar {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    background: rgba($primary, 0.12);
+    color: $primary;
+    font-weight: 700;
+  }
+
+  .o_re_next_warn {
+    border: 1px solid #f2ddb0;
+    background: #fff7e6;
+  }
+
+  .o_re_next_big {
+    padding: 1.25rem;
+    border-radius: 0.875rem;
+
+    .o_re_next_eyebrow {
+      display: block;
+      margin-bottom: 0.4rem;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #7a4f00;
+    }
+
+    .o_re_next_title {
+      margin-bottom: 0.6rem;
+      font-size: 1.375rem;
+      font-weight: 700;
+    }
+
+    p {
+      font-size: 0.9375rem;
+      line-height: 1.6;
+      color: #3d3a40;
+    }
+
+    .o_re_progress {
+      height: 8px;
+      background: #f2ddb0;
+    }
+
+    .o_re_progress .progress-bar {
+      background: #b7791f;
+    }
+
+    // The hold line under the bar: "30 days left" stays on its line.
+    .d-flex strong {
+      display: inline;
+      margin: 0;
+    }
+  }
+
+  .o_re_res_card .o_re_next strong {
+    display: inline;
+  }
+
+  .o_re_res_title {
+    font-size: 1.1875rem;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .o_re_res_eyebrow {
+    font-size: 0.8125rem;
+    color: #5e5a63;
+  }
+
+  .o_re_res_price {
+    font-size: 1.125rem;
+    font-weight: 700;
+  }
+
+  // The unit's photo fills its part of the card; min-width 0 so a big
+  // picture does not push the text to the next line.
+  .o_re_unit_cover {
+    flex: 1 1 220px;
+    min-width: 0;
+    min-height: 160px;
+    max-width: 100%;
+    object-fit: cover;
+  }
+
+  .o_re_next_card {
+    border-color: #e2d6df;
+    background: #f3eef2;
+
+    .o_re_eyebrow {
+      color: $primary;
+    }
+  }
+
+  // The thin step bar of the reservation cards.
+  .o_re_stepbar {
+    display: grid;
+    grid-template-columns: repeat(var(--re-steps, 4), minmax(0, 1fr));
+    gap: 0.4rem;
+    margin: 0 0 1rem;
+    padding: 0;
+    list-style: none;
+    font-size: 0.78rem;
+
+    li {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      color: $gray-600;
+    }
+  }
+
+  .o_re_stepbar_line {
+    height: 6px;
+    border-radius: 1rem;
+    background: $gray-200;
+  }
+
+  .o_re_stepbar_done {
+    color: $gray-900;
+    font-weight: 600;
+
+    .o_re_stepbar_line {
+      background: $success;
+    }
+  }
+
+  .o_re_stepbar_now {
+    color: $primary;
+    font-weight: 700;
+
+    .o_re_stepbar_line {
+      background: $primary;
+    }
+  }
+
+  .o_re_stepbar_stop {
+    color: $danger;
+    font-weight: 600;
+
+    .o_re_stepbar_line {
+      background: $danger;
+    }
+  }
+
+  .o_re_row_link {
+    color: inherit;
+    text-decoration: none;
+
+    & + .o_re_row_link {
+      border-top: 1px solid $border-color;
+    }
+
+    &:hover {
+      background: $gray-100;
+    }
+  }
+
+  // The workflow card of a record: the steps sit inside a card.
+  .o_re_steps.o_re_card {
+    padding: 1.1rem 1rem 1rem;
+  }
+
+  .o_re_schedule {
+    th {
+      background: $gray-100;
+      color: $gray-700;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    td {
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .o_re_row_next > td {
+      background: rgba($primary, 0.06);
+    }
+  }
+
+  .o_re_schedule_note {
+    background: #faf9fb;
+  }
+
+  // The pill menu under Odoo's header: Home / Units / Reservations / Contracts.
+  .o_re_nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+    margin: 0 0 1.25rem;
+    padding: 0;
+    list-style: none;
+
+    a {
+      display: block;
+      padding: 0.55rem 0.9rem;
+      border-radius: 0.6rem;
+      color: $gray-700;
+      text-decoration: none;
+    }
+
+    a:hover {
+      background: $gray-100;
+    }
+
+    .active a {
+      background: rgba($primary, 0.1);
+      color: $primary;
+      font-weight: 600;
+    }
+  }
+}
+
+// The home of the portal (/my) and its header, after the design (US-19).
+// One page colour from the header down, the breadcrumb row included.
+.o_portal main {
+  background: #f7f6f8;
+}
+
+.o_portal #wrap {
+  background: transparent;
+}
+
+// The company name in place of Odoo's "Your logo" placeholder.
+.navbar-brand.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+
+  .o_re_brand_mark {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 0.5rem;
+    background: $primary;
+    color: $white;
+    font-size: 0.95rem;
+    font-weight: 700;
+  }
+
+  .o_re_brand_name {
+    color: $body-color;
+    font-size: 1rem;
+    font-weight: 600;
+  }
+}
+
+// The menu of the pages inside the header.
+.o_re_header_nav .o_re_nav {
+  margin: 0;
+}
+
+// On a phone: the brand and the user on one line, the menu under them.
+@include media-breakpoint-down(md) {
+  #wrapwrap > header .navbar > .container {
+    flex-wrap: wrap;
+  }
+
+  .navbar-brand.logo .o_re_brand_name {
+    display: none;
+  }
+
+  .o_re_header_nav {
+    order: 3;
+    flex-basis: 100%;
+    margin: 0.5rem 0 0 !important;
+    overflow-x: auto;
+
+    .o_re_nav {
+      flex-wrap: nowrap;
+    }
+  }
+}
+
+// The projects to find a unit in.
+.o_re_portal .o_re_project {
+  overflow: hidden;
+
+  .o_re_project_cover {
+    width: 100%;
+    height: 7.5rem;
+    background: linear-gradient(180deg, #cfe0ee 0%, #e9eef3 100%);
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+  }
+}
+
+// The Odoo cards under "Account" (invoices, addresses, security) as the
+// design's tiles: three in a row, with an icon each.
+.o_portal_my_home .o_portal_docs {
+  #portal_client_category,
+  #portal_common_category {
+    display: contents;
+  }
+
+  #portal_client_category .o_portal_index_card,
+  #portal_common_category .o_portal_index_card {
+    padding: 0.25rem;
+
+    > a {
+      align-items: center;
+      min-height: 4.5rem;
+      border: 1px solid $border-color;
+      border-radius: 0.75rem;
+      background: $white !important;
+      transition:
+        box-shadow 0.15s,
+        border-color 0.15s;
+
+      &:hover {
+        border-color: rgba($primary, 0.4);
+        box-shadow: 0 0.35rem 1rem rgba(0, 0, 0, 0.08);
+      }
+
+      // Odoo's drawing is replaced by the icon below.
+      .o_portal_icon {
+        display: none !important;
+      }
+
+      &::before {
+        content: "";
+        flex: 0 0 2.5rem;
+        height: 2.5rem;
+        margin-left: 0.25rem;
+        border-radius: 0.6rem;
+        background:
+          var(--re-tile-icon) center / 1.25rem no-repeat,
+          rgba($primary, 0.1);
+      }
+    }
+  }
+
+  @include media-breakpoint-up(md) {
+    #portal_client_category .o_portal_index_card.col-md-6,
+    #portal_common_category .o_portal_index_card.col-md-6 {
+      width: 33.3333%;
+    }
+  }
+
+  .o_portal_index_card > a[href^="/my/invoices"] {
+    --re-tile-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23714B67' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z'/%3E%3Cpath d='M14 2v6h6M8 13h8M8 17h5'/%3E%3C/svg%3E");
+  }
+
+  .o_portal_index_card > a[href="/my/addresses"] {
+    --re-tile-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23714B67' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z'/%3E%3Ccircle cx='12' cy='10' r='3'/%3E%3C/svg%3E");
+  }
+
+  .o_portal_index_card > a[href="/my/security"] {
+    --re-tile-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23714B67' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='11' width='18' height='11' rx='2'/%3E%3Cpath d='M7 11V7a5 5 0 0 1 10 0v4'/%3E%3C/svg%3E");
+  }
+}
+
+// The customer's name in the header: a pill with their avatar.
+#top_menu .o_re_user_pill {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.3rem 0.75rem 0.3rem 0.35rem;
+  border: 1px solid $border-color;
+  border-radius: 999px;
+  color: $body-color;
+
+  img {
+    width: 1.65rem;
+    height: 1.65rem;
+  }
+}
+
+// Right-to-left (Arabic): rtlcss turns left/right and margins around, but not
+// the arrows of Font Awesome icons: they would point the wrong way on the
+// pager (previous / next) and on the "Contract" link. rtl:raw: is read by
+// rtlcss only and added to the right-to-left bundle.
+/* rtl:raw:
+.o_re_portal .fa-chevron-left,
+.o_re_portal .fa-chevron-right,
+.o_re_portal .fa-arrow-right {
+  transform: scaleX(-1);
+}
+*/

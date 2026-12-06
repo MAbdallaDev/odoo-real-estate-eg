@@ -41,7 +41,7 @@
                 <t t-else="">On delivery <span
             class="o_re_ar"
             dir="rtl"
-          >عند الاستلام</span></t>
+          >عند التسليم</span></t>
             </td>
             <td class="o_re_money">
                 <t t-call="real_estate_eg.report_contract_amount">
@@ -206,7 +206,7 @@
                             <strong>المساحة:</strong>
                             <span dir="ltr"><t t-out="'%g' % unit.area" /> m²</span>
                             <br />
-                            <strong>الدور:</strong>
+                            <strong>الطابق:</strong>
                             <span dir="ltr" t-out="unit.floor" />
                         </td>
                     </tr>
@@ -214,7 +214,7 @@
                     <!-- Price and payment plan -->
                     <tr class="o_re_section">
                         <td class="o_re_en"><h4>Price and payment plan</h4></td>
-                        <td class="o_re_ar" dir="rtl"><h4>السعر ونظام السداد</h4></td>
+                        <td class="o_re_ar" dir="rtl"><h4>السعر وخطة السداد</h4></td>
                     </tr>
                     <tr>
                         <td class="o_re_en">
@@ -252,12 +252,12 @@
               />
                         </td>
                         <td class="o_re_ar" dir="rtl">
-                            <strong>نظام السداد:</strong>
+                            <strong>خطة السداد:</strong>
                             <span dir="ltr"><t t-out="plan.name" /> (<t
                   t-out="plan.code"
                 />)</span>
                             <br />
-                            <strong>المقدم:</strong>
+                            <strong>الدفعة المقدمة:</strong>
                             <span dir="ltr"><t
                   t-out="'%g' % plan.down_payment_percent"
                 />%</span>

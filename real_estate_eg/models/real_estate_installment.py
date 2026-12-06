@@ -178,8 +178,10 @@ class RealEstateInstallment(models.Model):
             line.late_fee_display = line.late_fee_accrued
 
     @api.depends("line_type", "number")
+    @api.depends_context("lang")
     def _compute_name(self):
-        labels = dict(LINE_TYPE)
+        # The translated names of the types (dict(LINE_TYPE) is English only).
+        labels = dict(self._fields["line_type"]._description_selection(self.env))
         for line in self:
             label = labels.get(line.line_type, "")
             if line.line_type == "installment":

@@ -19,7 +19,7 @@ class RealEstatePlanTemplate(models.Model):
     _description = "Payment Plan Template"
     _order = "code"
 
-    name = fields.Char(required=True)
+    name = fields.Char(required=True, translate=True)
     code = fields.Char(required=True, help="Short code, e.g. NH-STD-8Q.")
     down_payment_percent = fields.Float(string="Down Payment (%)", required=True)
     installment_count = fields.Integer(string="Installments", required=True)
