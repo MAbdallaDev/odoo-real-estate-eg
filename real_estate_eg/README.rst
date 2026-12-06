@@ -14,9 +14,10 @@ lists they work from every day.
 It covers contracts and their states, payment plans and whole-pound schedules,
 invoicing through standard accounting, late fees computed from payment history,
 collections screens, post-dated cheques, a bilingual Arabic / English contract PDF,
-a unit import from CSV or Excel, and demo data for an invented developer.
+a unit import from CSV or Excel, unit reservations (1.1), a full Arabic interface (1.1)
+and demo data for an invented developer.
 
-**Status:** 1.0.0. Setup, accounting configuration, demo logins, screenshots and the
+**Status:** 1.1.0. Setup, accounting configuration, demo logins, screenshots and the
 design notes are in the repository README:
 https://github.com/MAbdallaDev/odoo-real-estate-eg
 

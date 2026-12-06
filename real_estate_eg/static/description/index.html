@@ -3,8 +3,9 @@
     <h2 style="color: #714b67; font-weight: 700; margin-bottom: 8px">Real Estate Installments (Egypt)</h2>
     <p style="font-size: 17px; color: #5c4f58; max-width: 720px; margin: 0 auto">
       Installment sales and collections for Egyptian real-estate developers: contracts, payment
-      schedules, one invoice per installment, late fees, post-dated cheques and a bilingual
-      Arabic / English contract. Odoo 19 Community, on standard accounting.
+      schedules, one invoice per installment, late fees, post-dated cheques, unit reservations
+      and a bilingual Arabic / English contract, with a full Arabic interface. Odoo 19
+      Community, on standard accounting.
     </p>
   </div>
 
@@ -23,6 +24,7 @@
 
   <h3 style="color: #714b67; margin-top: 36px">What it does</h3>
   <ul>
+    <li><b>Reservations</b> before the contract (new in 1.1): a request goes to the project's sales agent, who confirms it and puts the unit on hold; once the reservation amount is paid it becomes a reservation, and the agent turns it into a draft contract. Holds expire nightly, and a unit held for one customer cannot be contracted to another.</li>
     <li><b>Contracts</b> for project units: draft &rarr; confirmed &rarr; delivered &rarr; closed, or cancelled with the developer's retention computed from what was actually paid. One live contract per unit, enforced in the database.</li>
     <li><b>Payment schedules</b> from plan templates: down payment, N monthly or quarterly installments in whole pounds with the rounding difference on the last line, and the maintenance deposit as its own line.</li>
     <li><b>One customer invoice per schedule line</b>, created by a nightly job on its due date &mdash; not all at signing. Paid and outstanding amounts are read from real payments in accounting.</li>
@@ -30,8 +32,19 @@
     <li><b>Post-dated cheques:</b> each cheque tracked on its schedule line, held &rarr; deposited &rarr; cleared or bounced, with a &ldquo;to deposit&rdquo; list. Status only &mdash; accounting alone decides what is paid.</li>
     <li><b>Security:</b> sales agents see only their own contracts; managers see all; collections officers and accountants read everything. Multi-company aware.</li>
     <li><b>Bilingual contract PDF</b>, Arabic and English side by side on the same page.</li>
+    <li><b>Arabic and right to left</b> (new in 1.1): the whole backend is translated, and names you type (project, location, plan) can be translated too.</li>
     <li><b>Unit import</b> from CSV or Excel, matched by unit code so it can be re-run without duplicates; all or nothing, with every bad row reported by number and reason.</li>
   </ul>
+
+  <h3 style="color: #714b67; margin-top: 36px">Customer portal (separate addon)</h3>
+  <p>
+    The same repository has a second addon, <code>real_estate_eg_portal</code>, for your
+    customers (Odoo portal users). It adds a REST API under <code>/api/v1/</code> and portal
+    pages under <code>/my/real-estate/</code>: available units with photos and floor plans,
+    a reservation request form, and a page for each reservation and contract showing where it
+    stands, in Arabic or English. Customers see only their own records. This module works
+    without it.
+  </p>
 
   <h3 style="color: #714b67; margin-top: 36px">The accounting</h3>
   <p>
@@ -87,17 +100,17 @@
 
   <h3 style="color: #714b67; margin-top: 36px">Not in this version</h3>
   <p>
-    Moving customer advances to revenue at delivery (planned for 1.1), ETA e-invoicing through
-    <code>l10n_eg_edi_eta</code>, cheque accounting entries, importing existing contracts, broker
-    commissions, resale, a customer portal and online payment.
+    Moving customer advances to revenue at delivery (planned for a later release), ETA
+    e-invoicing through <code>l10n_eg_edi_eta</code>, cheque accounting entries, importing
+    existing contracts, broker commissions, resale and online payment.
   </p>
 
   <div style="background: #f6f1f5; border-radius: 6px; padding: 18px 22px; margin: 36px 0 12px">
     <h4 style="color: #714b67; margin-top: 0">About this module</h4>
     <p style="margin-bottom: 8px">
       This is a reference implementation built in the open: a written business specification,
-      ten reviewed pull requests, and 107 automated tests run as real agent, manager, collections
-      and accountant users. <b>It has not been run at a real company.</b> The demo developer,
+      reviewed pull requests, and 143 automated tests in this module, run as real agent, manager,
+      collections and accountant users. <b>It has not been run at a real company.</b> The demo developer,
       <i>Nile Heights Developments</i>, and all its data are invented.
     </p>
     <p style="margin-bottom: 0">
