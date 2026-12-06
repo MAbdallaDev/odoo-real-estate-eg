@@ -62,10 +62,14 @@ test: ## Fresh $(TEST_DB), install the module, run its tests, check the log
 	grep -E 'odoo\.tests\.result|post-tests in' $(TEST_LOG) | tail -n 2 || true; \
 	scripts/check_odoo_log.sh $(TEST_LOG) && exit $$status
 
-demo: ## Fresh $(DEMO_DB) with demo data (Nile Heights + portal customers), then check the log
+demo: ## Fresh $(DEMO_DB) with demo data (Nile Heights + portal customers) and Arabic loaded, then check the log
 	dropdb -U $(DB_USER) --if-exists --force $(DEMO_DB)
 	@echo "Installing $(MODULES) with demo data in a fresh $(DEMO_DB) (full log: $(DEMO_LOG)) ..."
 	@status=0; $(ODOO) -d $(DEMO_DB) -i $(MODULES) --with-demo --stop-after-init $(ARGS) > $(DEMO_LOG) 2>&1 || status=$$?; \
+	if [ $$status -eq 0 ]; then \
+		echo "Loading Arabic (a second language, so the portal language button shows) ..."; \
+		$(ODOO) -d $(DEMO_DB) --load-language=ar_001 --stop-after-init $(ARGS) >> $(DEMO_LOG) 2>&1 || status=$$?; \
+	fi; \
 	scripts/check_odoo_log.sh $(DEMO_LOG) --no-tests && exit $$status
 
 coverage: ## Same as make test, measured by coverage.py (.coveragerc); prints the module's coverage

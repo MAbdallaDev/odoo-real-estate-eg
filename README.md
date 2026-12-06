@@ -102,7 +102,7 @@ To read about it without installing anything, see its
 [quick start](#quick-start):
 
 ```bash
-make demo                    # fresh database re_demo: Nile Heights + the portal customers
+make demo                    # fresh database re_demo: Nile Heights + the portal customers, Arabic loaded
 make run DB=re_demo          # http://localhost:8019
 ```
 
@@ -197,7 +197,7 @@ Before the first contract is confirmed:
 |---|---|
 | `make rtlcss` | Install `rtlcss` in `.tools/` (also part of `make setup`) |
 | `make run` | Odoo on database `re_dev`, port 8019 (`ARGS="..."` passes extra options) |
-| `make demo` | Fresh `re_demo` database with the demo data of both addons; fails on any warning in the log |
+| `make demo` | Fresh `re_demo` database with the demo data of both addons and Arabic loaded (so the language button shows); fails on any warning in the log |
 | `make demo-ci` | The same demo install inside Docker, exactly as CI checks it |
 | `make test` | Fresh `re_test` database, installs the module, runs its tests, checks the log |
 | `make coverage` | The same tests under `coverage.py`, then the coverage report |
