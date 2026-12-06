@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Module | `real_estate_eg` (Odoo 19 Community) |
-| Status | **v1.0.1 released (US-01–US-13). v1.1 (US-14–US-19) is built and QA-tested on `release/1.1`; its merge into `main` and the Odoo Apps rebuild come next.** |
+| Status | **v1.1.0 released (US-01–US-19): v1.0.1 plus reservations, the customer portal, Arabic / right to left and the QA fixes.** |
 | Date | 2026-11-21 (v1); 2026-11-29 (v1.1); 2026-12-06 (v1.1, QA round) |
 | Scope change | 2026-11-25: US-13 (post-dated cheques, Story 09) moved from stretch into v1. Cheque *accounting* stays beyond v1 (Chapter 7). |
 | Scope change | 2026-11-28: **v1.1** adds reservations (US-14, BR-47–BR-54, Story 11), moved out of Chapter 7, as the base for the customer portal. |

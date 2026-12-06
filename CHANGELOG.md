@@ -6,6 +6,8 @@ numbering: `19.0.x.y.z` in the manifest, tagged `vx.y.z` in git.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-06
+
 ### Added
 
 - **v1.1 — reservations** (US-14, BR-47–BR-54): requested → agent confirmed (unit on hold) →
