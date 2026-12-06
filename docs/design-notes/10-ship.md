@@ -94,7 +94,7 @@ at-risk lists are never empty, whenever the demo is installed.
 | Contract | State | Shows |
 |---|---|---|
 | Ahmed, HNC-B07-0401 | draft | A schedule waiting for the manager |
-| Mona, HNC-B07-0302 (Example A's unit) | confirmed | Every line paid on time; a cleared cheque and two held ones |
+| Mostafa, HNC-B07-0302 (Example A's unit) | confirmed | Every line paid on time; a cleared cheque and two held ones |
 | Youssef, PSS-B01-0101 | confirmed, **at risk** | Installment 1 paid 20 days late, installment 2 unpaid ~70 days; late fees billed by Hoda; a bounced cheque and its replacement in To Deposit |
 | Delta (a company), CBP-A02-0105 | confirmed | Installment 4 overdue 15 days with a deposited cheque: still overdue (BR-42) |
 | Laila, HNC-B08-1201 | delivered | The maintenance deposit invoiced on delivery |

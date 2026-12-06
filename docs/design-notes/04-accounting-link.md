@@ -27,7 +27,7 @@ the retention and the refundable amount, then credits whatever is still unpaid.
 | Cancellation, unpaid amount credited | Customer Advances (or Maintenance Deposits) | Receivable — matched with the invoice |
 
 There is no revenue line in v1 (BR-43). Until the unit is handed over, money received is an
-advance that still belongs to the customer. Moving it to revenue at delivery is v1.1.
+advance that still belongs to the customer. Moving it to revenue at delivery is planned for a later release.
 
 ## One invoice per line
 

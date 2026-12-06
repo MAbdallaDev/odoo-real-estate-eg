@@ -91,7 +91,7 @@ Questions: [`design-notes/04-accounting-link.md`](design-notes/04-accounting-lin
    Cancelled while unpaid: a credit note, debit Customer Advances 858,000, credit Receivable
    858,000, matched with the invoice. There is no revenue line because the money still belongs
    to the customer until the unit is handed over: it is an advance, a liability (BR-43).
-   Revenue at delivery is v1.1. For the payment to make the line show paid, the bank journal's
+   Revenue at delivery is planned for a later release. For the payment to make the line show paid, the bank journal's
    incoming payment method needs an Outstanding Receipts account. Without it the payment has
    no journal entry, so `amount_residual` never drops.
 2. Odoo's reversal wizard always credits the whole invoice. For a partly paid invoice, that
@@ -254,6 +254,54 @@ Questions: [`design-notes/10-ship.md`](design-notes/10-ship.md#explain-back-ques
    it also tests those methods once more. Rows written straight into the database could skip
    rules and drift from the real code after the next change.
 
+### Story 11 — Reservations
+
+Questions: [`design-notes/11-reservations.md`](design-notes/11-reservations.md#explain-back-questions)
+
+*Not answered yet.*
+
+### Story 12 — Customer portal REST API
+
+Questions: [`design-notes/12-portal-api.md`](design-notes/12-portal-api.md#explain-back-questions)
+
+*Not answered yet.*
+
+### Story 13 — Portal pages in OWL
+
+Questions: [`design-notes/13-portal-owl.md`](design-notes/13-portal-owl.md#explain-back-questions)
+
+*Not answered yet.*
+
+### Story 14 — Unit photos, plans offered and unit page
+
+Questions: [`design-notes/14-unit-details.md`](design-notes/14-unit-details.md#explain-back-questions)
+
+*Not answered yet.*
+
+### Story 15 — Reservation page and workflows
+
+Questions: [`design-notes/15-workflow-pages.md`](design-notes/15-workflow-pages.md#explain-back-questions)
+
+*Not answered yet.*
+
+### Story 17 — Customer portal redesign
+
+Questions: [`design-notes/17-portal-design.md`](design-notes/17-portal-design.md#explain-back-questions)
+
+*Not answered yet.*
+
+### Story 18 — Arabic and right to left
+
+Questions: [`design-notes/18-portal-arabic.md`](design-notes/18-portal-arabic.md#explain-back-questions)
+
+*Not answered yet.*
+
+### Story 19 — QA round fixes
+
+Questions: [`design-notes/19-qa-fixes.md`](design-notes/19-qa-fixes.md#explain-back-questions)
+
+*Not answered yet.*
+
 ## Mistakes caught
 
 | Date | Story | What was wrong | How it was caught | Fix |
@@ -293,3 +341,19 @@ Questions: [`design-notes/10-ship.md`](design-notes/10-ship.md#explain-back-ques
 | 2026-11-25 | 10 | The design note first said Odoo's standard import reports errors "for the import as a whole". It reports rows too; what it lacks is matching by unit code. | Reading `base_import` before citing it | The note and the plan corrected |
 | 2026-11-25 | 10 | A GIF caption said "32 x 241,313 (last 241,297)", which reads as 32 installments of 241,313. Example A has 31 of 241,313 and a last one of 241,297. | Looking at the captioned frame before building the GIF | Caption fixed |
 | 2026-11-25 | 10 | A pushed commit was amended, so the next push was refused. | `git push`: non-fast-forward | The amend was undone with `git reset --soft` to the pushed commit and the change made as a new commit; no force push |
+| 2026-11-28 | 13 | The CSRF check let OPTIONS through: Odoo sends OPTIONS to the endpoint when a route has no CORS, so a session OPTIONS with a JSON body skipped the header check. | Independent review of the branch | Only GET and HEAD go without the header; a test sends OPTIONS |
+| 2026-11-28 | 14 | The photo owner check ("a project or a unit") did not run when neither was given: Odoo checks a constraint only for the fields written. | CI failed on the test that creates a photo with no owner | The constraint also watches `image_1920`, which every create writes |
+| 2026-11-28 | 14 | Portal users could read every payment plan by RPC, internal and discount plans included. | Independent review of the branch | A portal rule: only plans some project offers |
+| 2026-11-29 | 11–14 | My Reservations answered 404 once a customer's request was rejected while the unit was held for someone else: the list read the unit's code through the unit rule. | Integration review of `release/1.1` (all stories together) | The unit's code is read as superuser; a test lists reservations after the reject |
+| 2026-11-29 | 11 | The first fix rejected waiting requests as soon as a draft contract existed; a draft can be cancelled, and a rejected request cannot come back. | Independent review of the fix branch | Waiting requests are rejected when the contract is confirmed |
+| 2026-11-29 | 15 | `aria-current="null"` was written on every step: OWL removes an attribute for `false`, not for `null`, so screen readers announced every step as current. | Independent review of the branch | `false` instead of `null`; the harness checks only the current step has it |
+| 2026-11-29 | 15 | After a red stop the tracker still listed later steps and dropped one (Requested ✓, Rejected ✗, Reserved, Contract); a cancelled contract could show "Delivered ✓" from a typed date. | Second independent review of the branch | The tracker ends at the stop; a cancelled contract reaches at most Confirmed |
+| 2026-11-29 | 16 | Demo holds were confirmed with the 3-day default, so a demo database kept for a few days would show them expired. | Independent review of the branch | Demo holds last a month; the expired one ended yesterday |
+| 2026-12-06 | 11 | A payment of another customer, or one already used by another open reservation, could be linked to a reservation; BR-52 was checked only when the manager reserved, so the second reservation showed the money as received. | Hand test of the release candidate (QA round) | A constraint on the reservation checks both when the payment is linked |
+| 2026-12-06 | 12 | PUT, DELETE and PATCH on the API answered Werkzeug's HTML 405 page, against BR-58 (every error is JSON). The tests only called the methods the API has. | QA round | `ir.http._match` turns the 405 of an API path into a JSON route; a test calls the three methods |
+| 2026-12-06 | 17 | The paid percent counted the maintenance deposit: a contract read 4,617,000 paid on a 4,275,000 price. | QA round, reading the contract card against its schedule | New field `price_paid`, used for the percent and the paid figures |
+| 2026-12-06 | 02 | A project accepted a negative reservation amount and a unit a negative bedroom count; only the import wizard refused them. | QA round, typing odd values in the forms | Database `CHECK` constraints with Arabic messages |
+| 2026-12-06 | 11 | The message for a refused state change named the states in English for an Arabic user: it read a plain list, not the field's translated selection. | QA round in Arabic | `_description_selection` gives the translated labels |
+| 2026-12-05 | 18 | A customer who saved Arabic and switched the portal to English still read Arabic: the API answered in the saved language and the pages asked for their translations without a language. | Switching the portal language in the browser | The API and the translation request use the language chosen on the page (`frontend_lang`); the page says its `<html lang>` |
+| 2026-12-05 | 18 | `/my` crashed (500) in Arabic: the XPath of the account tiles matched Odoo's English words. | Opening `/my` after translating Odoo's view | The XPath matches each tile's link |
+| 2026-12-06 | 19 | The new negative-value tests printed the expected SQL error in the log, and CI failed on its ERROR check. The same lines had been seen in a local run and taken for expected. | CI on the pull request | `mute_logger("odoo.sql_db")` around the whole block, flush inside it. Rule: after a run, grep the log for ERROR before pushing. |

@@ -3,7 +3,7 @@
 [![CI](https://github.com/MAbdallaDev/odoo-real-estate-eg/actions/workflows/ci.yml/badge.svg)](https://github.com/MAbdallaDev/odoo-real-estate-eg/actions/workflows/ci.yml)
 [![Odoo 19.0](https://img.shields.io/badge/Odoo-19.0%20Community-714B67)](https://www.odoo.com/documentation/19.0/)
 [![License: LGPL-3](https://img.shields.io/badge/license-LGPL--3-blue)](LICENSE)
-[![Tests: 107](https://img.shields.io/badge/tests-107%20passing-brightgreen)](addons/real_estate_eg/tests/)
+[![Tests: 196](https://img.shields.io/badge/tests-196%20passing-brightgreen)](addons/real_estate_eg/tests/)
 [![Coverage: 97%](https://img.shields.io/badge/coverage-97%25-brightgreen)](#quality-gates)
 [![Odoo Apps](https://img.shields.io/badge/Odoo%20Apps-free%20download-714B67)](https://apps.odoo.com/apps/modules/19.0/real_estate_eg)
 
@@ -15,8 +15,9 @@ quarterly or monthly installments, a maintenance deposit at delivery, and late f
 anything overdue. Odoo has no concept of any of this, so every implementation partner
 rebuilds it. This module does it once, on top of standard Odoo accounting.
 
-> **Status: v1.0.1** — all ten stories shipped, each through a reviewed pull request, and the
-> module is listed free on the
+> **Status: v1.1.0** — reservations, the customer portal and Arabic / right to left are released
+> on top of v1.0. Every story shipped through a reviewed pull request, and `real_estate_eg` is
+> listed free on the
 > [Odoo Apps store](https://apps.odoo.com/apps/modules/19.0/real_estate_eg). See the
 > [Roadmap](#roadmap) and the [changelog](CHANGELOG.md).
 
@@ -50,6 +51,32 @@ and the bilingual PDF. Built from real screenshots of `make demo`, one caption p
 - **Demo data:** an invented developer, *Nile Heights Developments*, with fifteen months of
   history.
 
+## What v1.1 adds
+
+- **Reservations** (حجز) before the contract: a customer's request goes to the project's sales
+  agent, who confirms it and puts the unit on hold; the manager marks it reserved once the
+  reservation amount is paid, and the agent turns it into a draft contract. Holds expire
+  nightly; requests waiting on a unit close once its contract is confirmed.
+- **A second addon, `real_estate_eg_portal`**, for customers (Odoo portal users):
+  - a **REST API** under `/api/v1/` (Odoo API keys, JSON errors, OpenAPI at
+    `/api/v1/openapi.json`): available units, reservation requests, the customer's
+    reservations, contracts and installments;
+  - **portal pages** under `/my/real-estate/` built with OWL on the same API (the browser
+    session plus a CSRF header): units with photos and project banners, a page per unit with
+    its gallery, floor plan and the project's payment plans worked out on its price, the
+    request form, and a page per reservation and per contract showing where it stands;
+  - **staff fields** for the portal: photos, floor plan, project description and the plans
+    each project is sold with.
+- **A designed customer experience**: a home summary with the next payment, the customer's unit and
+  open requests; cards with pale state pills; workflow steps; a unit list you can filter by top
+  price and sort; a contract page with its schedule progress and a maintenance deposit note.
+- **Arabic and right to left**, for staff and customers: both addons are fully translated,
+  names a developer types (project, location, plan, photo caption) are translatable, the portal
+  has a language button in its header, and the API and pages answer in the language the
+  customer chose.
+- Customers see only their own records, through Odoo access rights and record rules; staff
+  notes and collections figures stay internal. `real_estate_eg` works without the portal addon.
+
 The full specification — business rules `BR-xx`, user stories `US-xx` with acceptance
 criteria, and the invented developer whose numbers become the demo data and test
 fixtures — is in [`docs/business-requirements.md`](docs/business-requirements.md).
@@ -74,11 +101,11 @@ To read about it without installing anything, see its
 [quick start](#quick-start):
 
 ```bash
-make demo                    # fresh database re_demo with Nile Heights' demo data
+make demo                    # fresh database re_demo: Nile Heights + the portal customers, Arabic loaded
 make run DB=re_demo          # http://localhost:8019
 ```
 
-Log in as one of the five (fictional) people of Chapter 6. Every demo password is `demo`:
+Log in as one of the five people of Chapter 6 (all invented). Every demo password is `demo`:
 these accounts are for a local demo database only.
 
 | Login | Person | Role | Try |
@@ -92,6 +119,20 @@ these accounts are for a local demo database only.
 The demo company has contracts in every state, overdue and at-risk lines, billed late fees
 and cheques in every state, dated back from the day it is installed. Tests never use it.
 
+With `real_estate_eg_portal` (v1.1), two customers have a portal account; open
+`http://localhost:8019/my` and log in as one of them (password `demo`):
+
+| Login | Customer | Try |
+|---|---|---|
+| `mostafa` | Mostafa Abdallah | Available Units (photos, a unit page with plans and a floor plan: HNC-B08-1202), send a request; My Reservations: one waiting, one confirmed by the agent (on hold), one rejected; My Contracts: a contract paid on time |
+| `youssef` | Youssef Kamel | My Reservations: reserved, expired, converted into a draft contract; My Contracts: that draft, and a confirmed contract with overdue lines |
+
+To call the API as a customer: as an administrator, in developer mode, tick
+**Settings → General Settings → API Keys → Customers can generate API Keys**; log in as
+`mostafa`, open `http://localhost:8019/my/security?debug=1`, click **New API Key** and confirm
+with the password `demo`; then
+`curl -H "Authorization: Bearer <key>" http://localhost:8019/api/v1/units`.
+
 ## Requirements
 
 - Linux, or Windows with **WSL2 (Ubuntu)** — every command below works unchanged there
@@ -103,6 +144,9 @@ and cheques in every state, dated back from the day it is installed. Tests never
   Ubuntu it is in `fonts-noto-core`: `sudo apt install fonts-noto-core`, then
   `fc-list | grep "Noto Naskh Arabic"` must list it. Without it wkhtmltopdf prints the Arabic
   letters apart. The CI image installs it too ([`docker/Dockerfile.ci`](docker/Dockerfile.ci)).
+- **Node.js + npm** (for `rtlcss`, which Odoo needs to show Arabic right to left). `make setup`
+  installs `rtlcss` into `.tools/` and every `make` target puts it on `PATH`. Without it Arabic
+  pages still show, but left to right.
 - Docker (only to reproduce CI locally)
 
 ## Quick start
@@ -125,8 +169,8 @@ make setup          # then set admin_passwd in odoo.conf
 make run            # http://localhost:8019 → Apps → "Real Estate Installments (Egypt)"
 ```
 
-`make setup` clones Odoo 19 Community into `odoo-src/` and creates `venv/`; both are
-gitignored and rebuilt, never copied. `odoo.conf` is created from
+`make setup` clones Odoo 19 Community into `odoo-src/`, creates `venv/` and installs `rtlcss` into
+`.tools/`; all three are gitignored and rebuilt, never copied. `odoo.conf` is created from
 [`odoo.conf.example`](odoo.conf.example) and is gitignored too.
 
 ### Accounting setup
@@ -150,8 +194,10 @@ Before the first contract is confirmed:
 
 | Command | What it does |
 |---|---|
+| `make rtlcss` | Install `rtlcss` in `.tools/` (also part of `make setup`) |
 | `make run` | Odoo on database `re_dev`, port 8019 (`ARGS="..."` passes extra options) |
-| `make demo` | Fresh `re_demo` database with the demo data; fails on any warning in the log |
+| `make demo` | Fresh `re_demo` database with the demo data of both addons and Arabic loaded (so the language button shows); fails on any warning in the log |
+| `make demo-ci` | The same demo install inside Docker, exactly as CI checks it |
 | `make test` | Fresh `re_test` database, installs the module, runs its tests, checks the log |
 | `make coverage` | The same tests under `coverage.py`, then the coverage report |
 | `make test-ci` | The same test run inside Docker, exactly as CI runs it |
@@ -180,13 +226,15 @@ dashboard; until then the store keeps showing the previous release.
 
 ## Quality gates
 
-- **Tests** — 107 tests, all run as real agent, manager, collections or accountant users,
-  never as admin, and never relying on demo data. `make test` fails if a test fails, if the
-  log contains any `WARNING`, `ERROR` or `CRITICAL` line, or if no test of this module ran
-  at all ([`scripts/check_odoo_log.sh`](scripts/check_odoo_log.sh)).
-- **Coverage** — 97 % of the module's 990 statements (`make coverage`; tests, the demo
-  loader and the manifest are not counted).
-- **Traceability** — every user story `US-01`…`US-13` has at least one test naming it; a
+- **Tests** — 196 tests (143 in `real_estate_eg`, 53 in `real_estate_eg_portal`), all run as real
+  agent, manager, collections, accountant or portal users, never as admin, and never relying on
+  demo data. `make test` fails if a test fails, if the log contains any `WARNING`, `ERROR` or
+  `CRITICAL` line, or if no test of this module ran at all
+  ([`scripts/check_odoo_log.sh`](scripts/check_odoo_log.sh)).
+- **Coverage** — 97 % of `real_estate_eg`'s 1,245 statements, measured on v1.1 with all 196 tests
+  (`make coverage`; the tests, the demo loader and the manifest are not counted). The portal addon
+  is not measured: `.coveragerc` covers `real_estate_eg` only.
+- **Traceability** — every user story `US-01`…`US-19` has at least one test naming it; a
   pre-commit hook ([`scripts/check_us_tests.sh`](scripts/check_us_tests.sh)) fails otherwise.
 - **Lint** — the OCA pre-commit stack, pinned to the versions OCA uses for Odoo 19: `ruff`,
   `pylint-odoo` (OCA's mandatory checks), `oca-checks-odoo-module`,
@@ -217,13 +265,21 @@ checks that proved them.
 | 08 | [Bilingual Arabic / English contract PDF](docs/design-notes/08-bilingual-pdf.md) | Arabic and English side by side in one QWeb report |
 | 09 | [Post-dated cheques](docs/design-notes/09-post-dated-cheques.md) | A state machine in `write()`; cheque status is information only |
 | 10 | [Ship v1.0.0](docs/design-notes/10-ship.md) | Unit import, demo data that replays history, the release checklist |
+| 11 | [Reservations](docs/design-notes/11-reservations.md) | A hold before the contract; one held reservation per unit, enforced in the database |
+| 12 | [Customer portal REST API](docs/design-notes/12-portal-api.md) | Odoo API keys, portal record rules, JSON errors; one documented `sudo()` |
+| 13 | [Portal pages in OWL](docs/design-notes/13-portal-owl.md) | One API for both clients: a key, or the browser session with a CSRF header |
+| 14 | [Unit photos, plans offered and unit page](docs/design-notes/14-unit-details.md) | Images served under the customer's rights; plans worked out by the schedule generator |
+| 15 | [Reservation page and workflows](docs/design-notes/15-workflow-pages.md) | One tracker for reservations and contracts; step dates stamped on state change |
+| 17 | [Customer portal redesign](docs/design-notes/17-portal-design.md) | Same components, new markup; add-only API fields for the cards, matched to the design page by page |
+| 18 | [Arabic and right to left](docs/design-notes/18-portal-arabic.md) | Translation files, translatable names, the language the customer chose, `rtlcss` |
+| 19 | [QA round fixes](docs/design-notes/19-qa-fixes.md) | What the release test found and how each bug was fixed |
 
 ## Possible next
 
 Deliberately left out of v1; each is described, with what it would touch, in
 [Chapter 7](docs/business-requirements.md#7-beyond-v1) of the business requirements.
 
-- **Revenue recognition at delivery** — planned for v1.1. v1 books every installment to
+- **Revenue recognition at delivery** — planned for a later release. v1 books every installment to
   customer advances and records no revenue (BR-43); moving advances to revenue at delivery
   needs an agreed accounting treatment.
 - **ETA e-invoicing** through Odoo's `l10n_eg_edi_eta` (OAuth2 client-credentials token,
@@ -232,10 +288,11 @@ Deliberately left out of v1; each is described, with what it would touch, in
 - **Post-dated cheque accounting** — journals for cheques under collection, entries on
   deposit and bounce.
 - **Importing existing contracts** with their schedules and payment history.
-- **Reservation amount**, **late-fee waiver**, **broker commissions**, **discounts and
-  plan-based pricing**, **resale / assignment**, **developer-delay rights**.
-- **Customer portal**, **online payment** (Fawry, Paymob, InstaPay), **multi-currency**.
-- **A REST API** over contracts, schedules and payment state — a separate project.
+- **Late-fee waiver**, **broker commissions**, **discounts and plan-based pricing**,
+  **resale / assignment**, **developer-delay rights**.
+- **Online payment** (Fawry, Paymob, InstaPay), **multi-currency**, a contract link without
+  login, login by mobile number + OTP.
+- (Reservations, the customer portal and its REST API are in v1.1.)
 
 ## Roadmap
 
@@ -251,6 +308,15 @@ Deliberately left out of v1; each is described, with what it would touch, in
 | 08 | Bilingual Arabic / English contract PDF | done |
 | 09 | Post-dated cheques | done |
 | 10 | Ship v1.0.0: unit import, demo data | done |
+| 11 | v1.1: reservations | done (v1.1.0) |
+| 12 | v1.1: customer portal REST API (`real_estate_eg_portal`) | done (v1.1.0) |
+| 13 | v1.1: portal pages in OWL, session + CSRF auth | done (v1.1.0) |
+| 14 | v1.1: unit photos, plans offered, unit page | done (v1.1.0) |
+| 15 | v1.1: reservation page and workflows | done (v1.1.0) |
+| 16 | v1.1: portal demo data, release notes; local test and release 1.1.0 | done (v1.1.0) |
+| 17 | v1.1: customer portal redesign, matched to the design | done (v1.1.0) |
+| 18 | v1.1: Arabic and right to left | done (v1.1.0) |
+| 19 | v1.1: QA round fixes | done (v1.1.0) |
 
 ## How this is built
 

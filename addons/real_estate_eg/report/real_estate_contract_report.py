@@ -20,13 +20,13 @@ ARABIC_LABELS = {
         "annual": "سنوي",
     },
     "line_type": {
-        "down_payment": "المقدم",
+        "down_payment": "الدفعة المقدمة",
         "installment": "القسط",
         "maintenance": "وديعة الصيانة",
     },
     "maintenance_due": {
         "signing": "عند التوقيع",
-        "delivery": "عند الاستلام",
+        "delivery": "عند التسليم",
     },
 }
 
@@ -50,7 +50,7 @@ class ReportRealEstateContract(models.AbstractModel):
     @api.model
     def _english_labels(self):
         return {
-            key: dict(self.env[model]._fields[field].selection)
+            key: dict(self.env[model]._fields[field]._description_selection(self.env))
             for key, (model, field) in SELECTION_FIELDS.items()
         }
 

@@ -1,0 +1,377 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- US-16 / BR-60: the customer's real-estate pages in Odoo's portal. -->
+<odoo>
+    <!-- The portal home (/my), for customers only: the summary (next payment,
+         unit, open requests) and the units to find, then the Account title over
+         Odoo's own invoice / address / security cards. The menu to the pages is
+         in the header (see below). -->
+    <template
+    id="portal_my_home_real_estate"
+    name="Real Estate home"
+    inherit_id="portal.portal_my_home"
+    priority="40"
+  >
+        <xpath expr="//div[@id='portal_client_category']" position="before">
+            <div
+        t-if="request.env.user.has_group('base.group_portal')"
+        class="o_re_portal col-12"
+        id="portal_real_estate_summary"
+      >
+                <owl-component
+          name="real_estate_eg_portal.HomeSummary"
+          t-att-props="'{}'"
+        />
+            </div>
+            <h2
+        t-if="request.env.user.has_group('base.group_portal')"
+        class="h4 col-12 mt-4 mb-2 o_re_account_title"
+      >Account</h2>
+        </xpath>
+        <!-- The design's words on the Account tiles (a later t-set wins). The
+             tiles are found by their link, not by Odoo's English words: those
+             are translated when the page is read in another language. -->
+        <xpath
+      expr="//t[@t-set='placeholder_count'][@t-value=&quot;'invoice_count'&quot;]"
+      position="after"
+    >
+            <t t-set="title">Invoices</t>
+            <t t-set="text">Download or pay</t>
+        </xpath>
+        <xpath
+      expr="//t[@t-set='url'][@t-value=&quot;'/my/addresses'&quot;]"
+      position="after"
+    >
+            <t t-set="text">Where we send papers</t>
+        </xpath>
+        <xpath
+      expr="//t[@t-set='url'][@t-value=&quot;'/my/security'&quot;]"
+      position="after"
+    >
+            <t t-set="title">Login &amp; security</t>
+            <t t-set="text">Password, API keys</t>
+        </xpath>
+        <!-- A customer finds their addresses and password in the user menu (see
+             below), not on the home: the two cards are for staff only. The
+             cards are found by their link, as above. -->
+        <xpath
+      expr="//t[@t-call='portal.portal_docs_entry'][t[@t-set='url'][@t-value=&quot;'/my/addresses'&quot;]]"
+      position="attributes"
+    >
+            <attribute
+        name="t-if"
+      >not request.env.user.has_group('base.group_portal')</attribute>
+        </xpath>
+        <xpath
+      expr="//t[@t-call='portal.portal_docs_entry'][t[@t-set='url'][@t-value=&quot;'/my/security'&quot;]]"
+      position="attributes"
+    >
+            <attribute
+        name="t-if"
+      >not request.env.user.has_group('base.group_portal')</attribute>
+        </xpath>
+    </template>
+
+    <!-- The header of the portal, for customers: the company name where Odoo
+         shows its "Your logo" placeholder, and the menu of the pages. -->
+    <template
+    id="portal_frontend_layout_real_estate"
+    name="Real Estate header"
+    inherit_id="portal.frontend_layout"
+    priority="40"
+  >
+        <!-- The page says its language in <html lang>: Odoo asks for the
+             translations of the OWL pages with it, so without it every
+             language shares one (cached) translation file. -->
+        <xpath expr="//html" position="attributes">
+            <attribute
+        name="t-att-lang"
+        add="request.env.lang.replace('_', '-')"
+        separator=" "
+      />
+        </xpath>
+        <xpath expr="//a[hasclass('navbar-brand')]/img" position="attributes">
+            <attribute name="t-if">not res_company.uses_default_logo</attribute>
+        </xpath>
+        <xpath expr="//a[hasclass('navbar-brand')]" position="inside">
+            <t t-if="res_company.uses_default_logo">
+                <span
+          class="o_re_brand_mark"
+          t-out="''.join([w[0] for w in (res_company.name or '').split()[:2]]).upper()"
+        />
+                <span class="o_re_brand_name" t-out="res_company.name" />
+            </t>
+        </xpath>
+        <xpath expr="//t[@t-call='portal.user_dropdown']" position="inside">
+            <t
+        t-set="re_customer"
+        t-value="request.env.user.has_group('base.group_portal')"
+      />
+            <t t-set="_avatar" t-value="re_customer" />
+            <t t-set="_no_caret" t-value="re_customer" />
+            <t
+        t-set="_link_class"
+        t-value="'nav-link o_re_user_pill' if re_customer else 'nav-link'"
+      />
+        </xpath>
+        <!-- The language button next to the user menu (Odoo shows it in the
+             footer only), once a second language is active. -->
+        <xpath expr="//t[@t-call='portal.user_dropdown']" position="before">
+            <li
+        t-if="request.env.user.has_group('base.group_portal')"
+        class="nav-item o_re_lang"
+      >
+                <t
+          t-call="portal.language_selector"
+          _div_classes="'dropdown'"
+          _btn_class="'btn btn-sm btn-link nav-link text-body'"
+          _dropdown_menu_class="'dropdown-menu-end'"
+        />
+            </li>
+        </xpath>
+        <xpath expr="//ul[@id='top_menu']" position="before">
+            <div
+        t-if="request.env.user.has_group('base.group_portal')"
+        class="o_re_portal o_re_header_nav ms-3"
+      >
+                <t t-call="real_estate_eg_portal.real_estate_nav" />
+            </div>
+        </xpath>
+    </template>
+
+    <!-- The portal home (/my) of a customer, after the design: a welcome
+         with their first name in place of "My account", and the page on the
+         full width, without Odoo's contact column (their details are in the
+         user menu). Other portal pages keep Odoo's layout. -->
+    <template
+    id="portal_layout_real_estate_welcome"
+    name="Real Estate home layout"
+    inherit_id="portal.portal_layout"
+    priority="40"
+  >
+        <xpath expr="//div[hasclass('wrapper')]" position="before">
+            <t
+        t-set="re_home"
+        t-value="page_name == 'home' and request.env.user.has_group('base.group_portal')"
+      />
+        </xpath>
+        <xpath expr="//h3[hasclass('my-3')]" position="before">
+            <div t-if="re_home" class="my-3 o_re_welcome">
+                <h1 class="mb-1 fs-2 fw-bold">
+                    <t>Welcome back,</t>
+                    <t t-out="(user_id.name or '').split(' ')[0]" />
+                </h1>
+                <p class="mb-0 text-muted">
+                    Here is where your unit, payments and requests stand today.
+                </p>
+            </div>
+        </xpath>
+        <xpath expr="//h3[hasclass('my-3')]" position="attributes">
+            <attribute name="t-if">not re_home</attribute>
+        </xpath>
+        <xpath
+      expr="//button[@data-bs-target='#accountOffCanvas']"
+      position="attributes"
+    >
+            <attribute name="t-if">not re_home</attribute>
+        </xpath>
+        <xpath
+      expr="//div[contains(@t-attf-class, 'o_portal_content')]"
+      position="attributes"
+    >
+            <attribute
+        name="t-attf-class"
+      >o_portal_content col-12 #{'' if re_home else 'col-lg-8'} mb-5</attribute>
+        </xpath>
+        <xpath
+      expr="//div[hasclass('d-lg-flex')][hasclass('col-lg-4')]"
+      position="attributes"
+    >
+            <attribute name="t-if">not re_home</attribute>
+        </xpath>
+        <xpath expr="//div[@id='accountOffCanvas']" position="attributes">
+            <attribute name="t-if">not re_home</attribute>
+        </xpath>
+    </template>
+
+    <!-- The user menu of a customer: "My account" (their details page), their
+         addresses, their password and Logout. Odoo's own "My Account" (to /my/home) is the header's Home. -->
+    <template
+    id="portal_user_dropdown_real_estate"
+    name="Real Estate user menu"
+    inherit_id="portal.user_dropdown"
+    priority="40"
+  >
+        <xpath expr="//a[@href='/my/home']" position="attributes">
+            <attribute
+        name="t-if"
+      >not request.env.user.has_group('base.group_portal')</attribute>
+        </xpath>
+        <xpath expr="//div[@id='o_logout_divider']" position="before">
+            <a
+        groups="base.group_portal"
+        href="/my/account"
+        role="menuitem"
+        class="dropdown-item ps-3"
+      >
+                <i
+          class="fa fa-fw fa-id-card-o me-1 small text-primary-emphasis"
+        /> My account
+            </a>
+            <a
+        groups="base.group_portal"
+        href="/my/addresses"
+        role="menuitem"
+        class="dropdown-item ps-3"
+      >
+                <i
+          class="fa fa-fw fa-map-marker me-1 small text-primary-emphasis"
+        /> My addresses
+            </a>
+            <a
+        groups="base.group_portal"
+        href="/my/security"
+        role="menuitem"
+        class="dropdown-item ps-3"
+      >
+                <i class="fa fa-fw fa-lock me-1 small text-primary-emphasis" /> Password
+            </a>
+        </xpath>
+    </template>
+
+    <!-- /my/account of a customer: their details to read, and an Edit button
+         that opens Odoo's form (/my/account?edit=1), which comes back here
+         once saved. -->
+    <template
+    id="portal_my_details_real_estate"
+    name="Real Estate account page"
+    inherit_id="portal.portal_my_details"
+    priority="40"
+  >
+        <xpath expr="//div[@name='address_div']" position="before">
+            <t
+        t-set="re_view"
+        t-value="request.env.user.has_group('base.group_portal') and not request.params.get('edit')"
+      />
+            <t t-set="re_partner" t-value="user_id.partner_id" />
+            <div t-if="re_view" class="o_re_portal o_re_account col-12 col-lg-8">
+                <div
+          class="d-flex justify-content-between align-items-center gap-2 mb-3"
+        >
+                    <h1 class="h3 mb-0">My account</h1>
+                    <a
+            class="btn btn-primary"
+            href="/my/account?edit=1&amp;redirect=/my/account"
+          ><i class="fa fa-pencil me-1" /> Edit</a>
+                </div>
+                <div class="o_re_card">
+                    <dl class="row mb-0">
+                        <dt class="col-sm-4 text-muted fw-normal">Name</dt>
+                        <dd class="col-sm-8" t-out="re_partner.name" />
+                        <dt class="col-sm-4 text-muted fw-normal">Email</dt>
+                        <dd class="col-sm-8" t-out="re_partner.email or '—'" />
+                        <dt class="col-sm-4 text-muted fw-normal">Phone</dt>
+                        <dd class="col-sm-8" t-out="re_partner.phone or '—'" />
+                        <dt class="col-sm-4 text-muted fw-normal">Address</dt>
+                        <dd class="col-sm-8 mb-0">
+                            <span
+                t-if="re_partner.street or re_partner.city"
+                t-out="re_partner"
+                t-options="{'widget': 'contact', 'fields': ['address'], 'no_marker': True}"
+              />
+                            <t t-else="">—</t>
+                        </dd>
+                    </dl>
+                </div>
+            </div>
+        </xpath>
+        <xpath expr="//div[@name='address_div']" position="attributes">
+            <attribute name="t-if">not re_view</attribute>
+        </xpath>
+    </template>
+
+    <!-- Breadcrumbs of the pages below. -->
+    <template
+    id="portal_breadcrumbs_real_estate"
+    name="Real Estate breadcrumbs"
+    inherit_id="portal.portal_breadcrumbs"
+    priority="40"
+  >
+        <xpath expr="//ol[hasclass('o_portal_submenu')]" position="inside">
+            <li t-if="page_name == 're_units'" class="breadcrumb-item active">
+                Available Units
+            </li>
+            <t t-if="page_name == 're_unit'">
+                <li class="breadcrumb-item">
+                    <a href="/my/real-estate/units">Available Units</a>
+                </li>
+                <li class="breadcrumb-item active" t-out="re_unit.code" />
+            </t>
+            <li t-if="page_name == 're_reservations'" class="breadcrumb-item active">
+                My Reservations
+            </li>
+            <t t-if="page_name == 're_reservation'">
+                <li class="breadcrumb-item">
+                    <a href="/my/real-estate/reservations">My Reservations</a>
+                </li>
+                <li class="breadcrumb-item active" t-out="re_reservation.name" />
+            </t>
+            <li t-if="page_name == 're_contracts'" class="breadcrumb-item active">
+                My Contracts
+            </li>
+            <t t-if="page_name == 're_contract'">
+                <li class="breadcrumb-item">
+                    <a href="/my/real-estate/contracts">My Contracts</a>
+                </li>
+                <li class="breadcrumb-item active" t-out="re_contract.name" />
+            </t>
+        </xpath>
+    </template>
+
+    <!-- The menu of the pages, in the header of the portal for customers. -->
+    <template id="real_estate_nav" name="Real Estate menu">
+        <ul class="o_re_nav" aria-label="Real estate">
+                    <li t-att-class="'active' if page_name == 'home' else None"><a
+          href="/my"
+          t-att-aria-current="'page' if page_name == 'home' else None"
+        >Home</a></li>
+                    <li
+        t-att-class="'active' if page_name in ('re_units', 're_unit') else None"
+      ><a
+          href="/my/real-estate/units"
+          t-att-aria-current="'page' if page_name in ('re_units', 're_unit') else None"
+        >Units</a></li>
+                    <li
+        t-att-class="'active' if page_name in ('re_reservations', 're_reservation') else None"
+      ><a
+          href="/my/real-estate/reservations"
+          t-att-aria-current="'page' if page_name in ('re_reservations', 're_reservation') else None"
+        >Reservations</a></li>
+                    <li
+        t-att-class="'active' if page_name in ('re_contracts', 're_contract') else None"
+      ><a
+          href="/my/real-estate/contracts"
+          t-att-aria-current="'page' if page_name in ('re_contracts', 're_contract') else None"
+        >Contracts</a></li>
+                </ul>
+    </template>
+
+    <!-- One page = the portal layout + one OWL component, which loads its data
+         from the /api/v1/ API with the browser session (BR-59). -->
+    <template id="portal_my_real_estate" name="My Real Estate">
+        <t t-call="portal.portal_layout">
+            <div class="o_re_portal">
+                <owl-component t-att-name="re_component" t-att-props="re_props" />
+            </div>
+        </t>
+    </template>
+    <!-- The language button is in the header (above): not twice. -->
+    <template
+    id="no_footer_language_selector"
+    inherit_id="portal.footer_language_selector"
+    name="Real Estate: no language button in the footer"
+  >
+        <xpath expr="//t[@id='language_selector_call']" position="attributes">
+            <attribute name="t-if">False</attribute>
+        </xpath>
+    </template>
+</odoo>

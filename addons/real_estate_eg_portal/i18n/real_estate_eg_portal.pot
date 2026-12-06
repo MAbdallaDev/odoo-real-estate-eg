@@ -1,0 +1,2122 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* real_estate_eg_portal
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-06 11:00+0000\n"
+"PO-Revision-Date: 2026-12-06 11:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: real_estate_eg_portal
+#. odoo-python
+#: code:addons/real_estate_eg_portal/controllers/main.py:0
+msgid "%(name)s must be a text of at most %(limit)s characters."
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/js/workflow.js:0
+msgid "%s days"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/js/workflow.js:0
+msgid "%s of %s lines paid"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "(not part of the price), due before delivery."
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid ") are waiting for the agent"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid ""
+") are waiting for the agent. You can still ask: the first one the agent "
+"confirms holds the unit."
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "), due before delivery."
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid ", deposit included"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid ", last one"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid ""
+". A line is \"To pay\" until its\n"
+"                invoice is paid in full."
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid ". They will call you to agree the terms. Nothing to pay yet."
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "/ m²"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/js/workflow.js:0
+msgid "1 day"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "14 digits"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "14 digits, as on your card. Your agent checks it before the contract."
+msgstr ""
+
+#. module: real_estate_eg_portal
+#: model_terms:ir.ui.view,arch_db:real_estate_eg_portal.portal_user_dropdown_real_estate
+msgid ""
+"<i class=\"fa fa-fw fa-id-card-o me-1 small text-primary-emphasis\"/> My "
+"account"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#: model_terms:ir.ui.view,arch_db:real_estate_eg_portal.portal_user_dropdown_real_estate
+msgid ""
+"<i class=\"fa fa-fw fa-map-marker me-1 small text-primary-emphasis\"/> My "
+"addresses"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#: model_terms:ir.ui.view,arch_db:real_estate_eg_portal.portal_user_dropdown_real_estate
+msgid ""
+"<i class=\"fa fa-fw fa-lock me-1 small text-primary-emphasis\"/> "
+"Password"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#: model_terms:ir.ui.view,arch_db:real_estate_eg_portal.portal_my_details_real_estate
+msgid "<i class=\"fa fa-pencil me-1\"/> Edit"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-python
+#: code:addons/real_estate_eg_portal/controllers/main.py:0
+msgid "A foreign customer needs a passport number."
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-python
+#: code:addons/real_estate_eg_portal/models/real_estate_image.py:0
+msgid "A photo belongs to one project or to one unit."
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid ""
+"A request, not a booking: the project's sales agent\n"
+"                                calls you. When the agent confirms, the unit is held for you for a few days while you pay the reservation amount."
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "About"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-python
+#: code:addons/real_estate_eg_portal/models/ir_http.py:0
+msgid "Access denied."
+msgstr ""
+
+#. module: real_estate_eg_portal
+#: model_terms:ir.ui.view,arch_db:real_estate_eg_portal.portal_my_home_real_estate
+msgid "Account"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#: model:ir.model.fields,field_description:real_estate_eg_portal.field_real_estate_installment__late_fee_accrued
+msgid "Accrued Late Fee (unrounded)"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#: model:ir.model.fields,field_description:real_estate_eg_portal.field_real_estate_contract__late_fee_accrued
+msgid "Accrued Late Fees"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#: model_terms:ir.ui.view,arch_db:real_estate_eg_portal.portal_my_details_real_estate
+msgid "Address"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#: model:ir.model.fields,field_description:real_estate_eg_portal.field_real_estate_reservation__confirmed_on
+msgid "Agent Confirmed On"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/js/workflow.js:0
+msgid "Agent call"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/js/common.js:0
+#: code:addons/real_estate_eg_portal/static/src/js/workflow.js:0
+msgid "Agent confirmed"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#: model:ir.model.fields,field_description:real_estate_eg_portal.field_real_estate_installment__aging_bucket
+msgid "Aging Bucket"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/js/my_records.js:0
+msgid "All"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "All projects"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "All types"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "Amount"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "Amounts in"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-python
+#: code:addons/real_estate_eg_portal/controllers/main.py:0
+msgid "An Egyptian customer needs a valid 14-digit national ID."
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "Any"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "Any price"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "Area"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#: model_terms:ir.ui.view,arch_db:real_estate_eg_portal.real_estate_project_view_form_portal
+msgid "Area, buildings, services, transport…"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#: model:ir.model.fields,field_description:real_estate_eg_portal.field_real_estate_contract__at_risk
+msgid "At Risk"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#: model:real.estate.image,name:real_estate_eg_portal.demo_image_hnc_evening
+#: model:real.estate.image,name:real_estate_eg_portal.demo_image_pss_sunset
+msgid "At sunset"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/js/unit_list.js:0
+msgid "Available"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#: model_terms:ir.ui.view,arch_db:real_estate_eg_portal.portal_breadcrumbs_real_estate
+msgid "Available Units"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "Available units"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "Bedrooms"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#: model:ir.model.fields,field_description:real_estate_eg_portal.field_real_estate_installment__late_fee_billed
+msgid "Billed Late Fee (unrounded)"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "Browse available units"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "Browse the available units"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "Cancel"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#: model:ir.model.fields,field_description:real_estate_eg_portal.field_real_estate_contract__cancel_reason
+msgid "Cancel Reason"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/js/common.js:0
+#: code:addons/real_estate_eg_portal/static/src/js/workflow.js:0
+msgid "Cancelled"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#: model:ir.model.fields,field_description:real_estate_eg_portal.field_real_estate_image__name
+msgid "Caption"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "Close"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/js/common.js:0
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "Closed"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#: model:ir.model.fields,field_description:real_estate_eg_portal.field_real_estate_contract__closed_on
+#: model:ir.model.fields,field_description:real_estate_eg_portal.field_real_estate_reservation__closed_on
+msgid "Closed On"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#: model:ir.model.fields,field_description:real_estate_eg_portal.field_real_estate_image__company_id
+msgid "Company"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/js/common.js:0
+#: code:addons/real_estate_eg_portal/static/src/js/workflow.js:0
+msgid "Confirmed"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/js/workflow.js:0
+msgid "Confirmed · paying"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/js/workflow.js:0
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "Contract"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#: model_terms:ir.ui.view,arch_db:real_estate_eg_portal.real_estate_nav
+msgid "Contracts"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/js/common.js:0
+msgid "Converted"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#: model:ir.model.fields,field_description:real_estate_eg_portal.field_real_estate_image__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#: model:ir.model.fields,field_description:real_estate_eg_portal.field_real_estate_image__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#: model_terms:ir.ui.view,arch_db:real_estate_eg_portal.real_estate_project_view_form_portal
+#: model_terms:ir.ui.view,arch_db:real_estate_eg_portal.real_estate_unit_view_form_portal
+msgid "Customer Portal"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#: model:ir.model.fields,field_description:real_estate_eg_portal.field_real_estate_installment__days_past_due
+msgid "Days Past Due"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "Days left"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/js/common.js:0
+#: code:addons/real_estate_eg_portal/static/src/js/unit_list.js:0
+#: code:addons/real_estate_eg_portal/static/src/js/workflow.js:0
+msgid "Delivered"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#: model:ir.model.fields,field_description:real_estate_eg_portal.field_real_estate_project__portal_description
+msgid "Description (portal)"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "Details"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#: model:ir.model.fields,field_description:real_estate_eg_portal.field_ir_http__display_name
+#: model:ir.model.fields,field_description:real_estate_eg_portal.field_real_estate_contract__display_name
+#: model:ir.model.fields,field_description:real_estate_eg_portal.field_real_estate_image__display_name
+#: model:ir.model.fields,field_description:real_estate_eg_portal.field_real_estate_installment__display_name
+#: model:ir.model.fields,field_description:real_estate_eg_portal.field_real_estate_plan_template__display_name
+#: model:ir.model.fields,field_description:real_estate_eg_portal.field_real_estate_project__display_name
+#: model:ir.model.fields,field_description:real_estate_eg_portal.field_real_estate_reservation__display_name
+#: model:ir.model.fields,field_description:real_estate_eg_portal.field_real_estate_unit__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "Down payment"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "Down payment ("
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "Down payment from"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#: model_terms:ir.ui.view,arch_db:real_estate_eg_portal.portal_my_home_real_estate
+msgid "Download or pay"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/js/common.js:0
+#: code:addons/real_estate_eg_portal/static/src/js/workflow.js:0
+msgid "Draft"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "Due date"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+#: model:ir.model.fields.selection,name:real_estate_eg_portal.selection__real_estate_reservation__customer_nationality__egyptian
+msgid "Egyptian"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#: model_terms:ir.ui.view,arch_db:real_estate_eg_portal.portal_my_details_real_estate
+msgid "Email"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "Every installment and the maintenance deposit are paid. Thank you."
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "Expected delivery"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/js/common.js:0
+#: code:addons/real_estate_eg_portal/static/src/js/workflow.js:0
+msgid "Expired"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "Filter lines"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "Find your next unit"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "Floor"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#: model:ir.model.fields,field_description:real_estate_eg_portal.field_real_estate_unit__floor_plan
+msgid "Floor Plan"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "Floor plan"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/js/unit_list.js:0
+msgid "Floor plan of %s"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "Follow my request"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "Follow your payments and installments on the contract page."
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+#: model:ir.model.fields.selection,name:real_estate_eg_portal.selection__real_estate_reservation__customer_nationality__foreign
+msgid "Foreign"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/js/workflow.js:0
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "Fully paid"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-python
+#: code:addons/real_estate_eg_portal/controllers/main.py:0
+msgid "Give the nationality with the identity number."
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "Ground floor"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#: model:ir.model,name:real_estate_eg_portal.model_ir_http
+msgid "HTTP Routing"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "Held until"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#: model_terms:ir.ui.view,arch_db:real_estate_eg_portal.portal_layout_real_estate_welcome
+msgid "Here is where your unit, payments and requests stand today."
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/js/unit_list.js:0
+msgid "Highest price"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "Hold started"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#: model_terms:ir.ui.view,arch_db:real_estate_eg_portal.real_estate_nav
+msgid "Home"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#: model:ir.model.fields,field_description:real_estate_eg_portal.field_ir_http__id
+#: model:ir.model.fields,field_description:real_estate_eg_portal.field_real_estate_contract__id
+#: model:ir.model.fields,field_description:real_estate_eg_portal.field_real_estate_image__id
+#: model:ir.model.fields,field_description:real_estate_eg_portal.field_real_estate_installment__id
+#: model:ir.model.fields,field_description:real_estate_eg_portal.field_real_estate_plan_template__id
+#: model:ir.model.fields,field_description:real_estate_eg_portal.field_real_estate_project__id
+#: model:ir.model.fields,field_description:real_estate_eg_portal.field_real_estate_reservation__id
+#: model:ir.model.fields,field_description:real_estate_eg_portal.field_real_estate_unit__id
+msgid "ID"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#: model:ir.model.fields,field_description:real_estate_eg_portal.field_real_estate_image__image_1920
+msgid "Image"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#: model:ir.model.fields,field_description:real_estate_eg_portal.field_real_estate_image__image_1024
+msgid "Image 1024"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#: model:ir.model.fields,field_description:real_estate_eg_portal.field_real_estate_image__image_128
+msgid "Image 128"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#: model:ir.model.fields,field_description:real_estate_eg_portal.field_real_estate_image__image_256
+msgid "Image 256"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#: model:ir.model.fields,field_description:real_estate_eg_portal.field_real_estate_image__image_512
+msgid "Image 512"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "Installment schedule"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "Installments"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-python
+#: code:addons/real_estate_eg_portal/models/ir_http.py:0
+msgid "Internal server error."
+msgstr ""
+
+#. module: real_estate_eg_portal
+#: model_terms:ir.ui.view,arch_db:real_estate_eg_portal.portal_my_home_real_estate
+msgid "Invoices"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "Keep browsing"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/js/unit_list.js:0
+msgid "Largest area"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#: model:ir.model.fields,field_description:real_estate_eg_portal.field_real_estate_image__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#: model:ir.model.fields,field_description:real_estate_eg_portal.field_real_estate_image__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#: model:ir.model.fields,field_description:real_estate_eg_portal.field_real_estate_installment__late_fee_display
+msgid "Late Fee"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#: model:ir.model.fields,field_description:real_estate_eg_portal.field_real_estate_installment__late_fee_final
+msgid "Late Fee Final"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "Left"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "Left to pay"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "Left to pay includes the maintenance deposit ("
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "Left to pay includes the maintenance deposit,"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "Line"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "List price"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#: model:real.estate.image,name:real_estate_eg_portal.demo_image_hnc_b08_1202_living
+msgid "Living room"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "Loading…"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#: model_terms:ir.ui.view,arch_db:real_estate_eg_portal.portal_my_home_real_estate
+msgid "Login &amp; security"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/js/unit_list.js:0
+msgid "Lowest price"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#: model:real.estate.image,name:real_estate_eg_portal.demo_image_hnc_b08_1202_bedroom
+msgid "Main bedroom"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "Maintenance"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid ""
+"Maintenance deposit\n"
+"                                        ("
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-python
+#: code:addons/real_estate_eg_portal/models/ir_http.py:0
+msgid "Missing or invalid CSRF token: reload the page and try again."
+msgstr ""
+
+#. module: real_estate_eg_portal
+#: model_terms:ir.ui.view,arch_db:real_estate_eg_portal.portal_breadcrumbs_real_estate
+msgid "My Contracts"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#: model_terms:ir.ui.view,arch_db:real_estate_eg_portal.portal_breadcrumbs_real_estate
+msgid "My Reservations"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#: model_terms:ir.ui.view,arch_db:real_estate_eg_portal.portal_my_details_real_estate
+msgid "My account"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "My contracts"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "My reservations"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "My unit"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#: model_terms:ir.ui.view,arch_db:real_estate_eg_portal.portal_my_details_real_estate
+msgid "Name"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "National ID"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#: model:ir.model.fields,field_description:real_estate_eg_portal.field_real_estate_reservation__customer_national_id
+msgid "National ID (portal)"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "Nationality"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#: model:ir.model.fields,field_description:real_estate_eg_portal.field_real_estate_reservation__customer_nationality
+msgid "Nationality (portal)"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "Next"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "Next payment"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "No available unit matches these filters."
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "No installment to show."
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "No overdue amount"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "No reservation yet."
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "No units are available right now."
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "None"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-python
+#: code:addons/real_estate_eg_portal/controllers/main.py:0
+msgid "This method is not allowed here."
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-python
+#: code:addons/real_estate_eg_portal/controllers/main.py:0
+#: code:addons/real_estate_eg_portal/models/ir_http.py:0
+msgid "Not found."
+msgstr ""
+
+#. module: real_estate_eg_portal
+#: model:ir.model.fields,field_description:real_estate_eg_portal.field_real_estate_reservation__note
+msgid "Note"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "Note for your agent"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "Nothing to pay yet. To cancel your request, call your agent."
+msgstr ""
+
+#. module: real_estate_eg_portal
+#: model:ir.model.fields,field_description:real_estate_eg_portal.field_real_estate_plan_template__project_ids
+msgid "Offered in Projects"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/js/unit_list.js:0
+msgid "On hold"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "One other customer is waiting for the agent"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid ""
+"One other customer is waiting for the agent. You can still ask: the first "
+"one the agent confirms holds the unit."
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "Open"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "Open requests"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "Open the contract"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "Other customers ("
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/js/common.js:0
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "Overdue"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "Page"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/js/common.js:0
+#: code:addons/real_estate_eg_portal/static/src/js/my_records.js:0
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "Paid"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-python
+#: code:addons/real_estate_eg_portal/controllers/main.py:0
+msgid "Parameter %(name)s is not valid."
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-python
+#: code:addons/real_estate_eg_portal/controllers/main.py:0
+msgid "Parameter %(name)s must be one of: %(choices)s."
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/js/common.js:0
+msgid "Partly paid"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#: model:ir.model.fields,field_description:real_estate_eg_portal.field_real_estate_reservation__customer_passport_number
+msgid "Passport Number (portal)"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "Passport number"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#: model_terms:ir.ui.view,arch_db:real_estate_eg_portal.portal_my_home_real_estate
+msgid "Password, API keys"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "Pay"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/js/workflow.js:0
+msgid "Pay & reserve"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid ""
+"Pay at the sales office or by bank transfer. Your agent\n"
+"                                sends the invoice before the due date."
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/js/home_summary.js:0
+msgid "Pay to reserve"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#: model:ir.model,name:real_estate_eg_portal.model_real_estate_plan_template
+msgid "Payment Plan Template"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#: model:ir.model,name:real_estate_eg_portal.model_real_estate_installment
+msgid "Payment Schedule Line"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "Payment plans"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#: model_terms:ir.ui.view,arch_db:real_estate_eg_portal.portal_my_details_real_estate
+msgid "Phone"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/js/unit_list.js:0
+msgid "Photo %s"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#: model:ir.model.fields,field_description:real_estate_eg_portal.field_real_estate_project__image_ids
+#: model:ir.model.fields,field_description:real_estate_eg_portal.field_real_estate_unit__image_ids
+msgid "Photos"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#: model_terms:ir.ui.view,arch_db:real_estate_eg_portal.real_estate_unit_view_form_portal
+msgid "Photos (empty: the project's photos are shown)"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#: model_terms:ir.ui.view,arch_db:real_estate_eg_portal.real_estate_project_view_form_portal
+msgid "Photos (the first is the cover)"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#: model:ir.model.fields,field_description:real_estate_eg_portal.field_real_estate_project__plan_template_ids
+msgid "Plans Offered"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "Previous"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "Price"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "Price per m²"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "Price up to"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+#: model:ir.model.fields,field_description:real_estate_eg_portal.field_real_estate_image__project_id
+msgid "Project"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#: model:ir.model,name:real_estate_eg_portal.model_real_estate_contract
+msgid "Real Estate Contract"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#: model:ir.model,name:real_estate_eg_portal.model_real_estate_image
+msgid "Real Estate Photo"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#: model:ir.model,name:real_estate_eg_portal.model_real_estate_project
+msgid "Real Estate Project"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#: model:ir.model,name:real_estate_eg_portal.model_real_estate_unit
+msgid "Real Estate Unit"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#: model_terms:ir.ui.view,arch_db:real_estate_eg_portal.real_estate_nav
+msgid "Real estate"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "Reference"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#: model:ir.model.fields,field_description:real_estate_eg_portal.field_real_estate_contract__refundable_amount
+msgid "Refundable Amount"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/js/common.js:0
+#: code:addons/real_estate_eg_portal/static/src/js/workflow.js:0
+msgid "Rejected"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "Request"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "Request a reservation"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "Request another unit"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "Request reservation"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "Request sent"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/js/common.js:0
+#: code:addons/real_estate_eg_portal/static/src/js/workflow.js:0
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "Requested"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "Requested on"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "Reservation"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "Reservation amount"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#: model_terms:ir.ui.view,arch_db:real_estate_eg_portal.real_estate_nav
+msgid "Reservations"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/js/common.js:0
+#: code:addons/real_estate_eg_portal/static/src/js/unit_list.js:0
+msgid "Reserved"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#: model:ir.model.fields,field_description:real_estate_eg_portal.field_real_estate_reservation__reserved_on
+msgid "Reserved On"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "Reserved."
+msgstr ""
+
+#. module: real_estate_eg_portal
+#: model:ir.model.fields,field_description:real_estate_eg_portal.field_real_estate_contract__retention_amount
+msgid "Retention Amount"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "See all"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-python
+#: code:addons/real_estate_eg_portal/models/ir_http.py:0
+msgid "Send a valid API key: Authorization: Bearer <key>."
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "Send request"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "Sending…"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#: model:ir.model.fields,field_description:real_estate_eg_portal.field_real_estate_image__sequence
+msgid "Sequence"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "Show all"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "Showing"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#: model:ir.model.fields,help:real_estate_eg_portal.field_real_estate_project__portal_description
+msgid ""
+"Shown to customers on the unit page: area, buildings, services, transport…"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/js/unit_list.js:0
+msgid "Sold"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "Sort by"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "Status"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "Summary"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "The amount is part of your down payment."
+msgstr ""
+
+#. module: real_estate_eg_portal
+#: model:real.estate.image,name:real_estate_eg_portal.demo_image_pss_cover
+msgid "The beach"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-python
+#: code:addons/real_estate_eg_portal/controllers/main.py:0
+msgid "The body must be a JSON object."
+msgstr ""
+
+#. module: real_estate_eg_portal
+#: model:real.estate.image,name:real_estate_eg_portal.demo_image_cbp_cover
+msgid "The business park"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#: model:real.estate.image,name:real_estate_eg_portal.demo_image_cbp_evening
+msgid "The business park at dusk"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#: model:real.estate.image,name:real_estate_eg_portal.demo_image_pss_b06_0001
+msgid "The chalet"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#: model:real.estate.image,name:real_estate_eg_portal.demo_image_hnc_cover
+msgid "The compound by day"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "The hold ended"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#: model:ir.model.fields,help:real_estate_eg_portal.field_real_estate_project__plan_template_ids
+msgid "The payment plans customers see on this project's unit pages."
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid ""
+"The plans this project is sold with, worked out on this unit's\n"
+"                                price for a contract signed today. The agent agrees the final\n"
+"                                plan with you."
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid ""
+"The reservation amount was not confirmed in time. You can send\n"
+"                                a new request for an available unit."
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/js/api_service.js:0
+msgid "The server cannot be reached."
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "The unit"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid ""
+"The unit is held for you until then. After that the hold\n"
+"                            ends and the unit is offered to others."
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid ""
+"The unit is on hold for you. Pay at the sales office or by\n"
+"                                bank transfer; the sales manager then confirms your\n"
+"                                reservation. If it is not paid in time, the hold ends and\n"
+"                                the unit is offered to others."
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-python
+#: code:addons/real_estate_eg_portal/controllers/main.py:0
+msgid "This API is for customers with a portal account."
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "This contract was cancelled"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "This request is closed"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "This unit is no longer offered."
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/js/common.js:0
+#: code:addons/real_estate_eg_portal/static/src/js/my_records.js:0
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "To pay"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "Total"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "Type"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#: model:ir.model.fields,field_description:real_estate_eg_portal.field_real_estate_installment__late_fee_unbilled
+msgid "Unbilled Late Fee (unrounded)"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#: model:ir.model.fields,field_description:real_estate_eg_portal.field_real_estate_contract__late_fee_unbilled
+msgid "Unbilled Late Fees"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+#: model:ir.model.fields,field_description:real_estate_eg_portal.field_real_estate_image__unit_id
+msgid "Unit"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-python
+#: code:addons/real_estate_eg_portal/controllers/main.py:0
+msgid "Unit %(unit)s is not available."
+msgstr ""
+
+#. module: real_estate_eg_portal
+#: model:ir.model,name:real_estate_eg_portal.model_real_estate_reservation
+msgid "Unit Reservation"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#: model_terms:ir.ui.view,arch_db:real_estate_eg_portal.real_estate_nav
+msgid "Units"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "View details"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "View payment schedule"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "View the unit page"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/js/home_summary.js:0
+msgid "Waiting for agent"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "Waiting for the next invoice"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "Waiting for the sales manager"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "Waiting for your agent."
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "Waiting for your sales agent"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "Was held until"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid ""
+"We received the reservation amount. Your agent prepares the\n"
+"                                contract and its payment schedule; you sign it at the sales\n"
+"                                office."
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid ""
+"We received the reservation amount;\n"
+"                        your agent prepares the contract."
+msgstr ""
+
+#. module: real_estate_eg_portal
+#: model_terms:ir.ui.view,arch_db:real_estate_eg_portal.portal_layout_real_estate_welcome
+msgid "Welcome back,"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "What you have paid"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#: model_terms:ir.ui.view,arch_db:real_estate_eg_portal.portal_my_home_real_estate
+msgid "Where we send papers"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-python
+#: code:addons/real_estate_eg_portal/controllers/main.py:0
+msgid "You already have %(count)s open reservations."
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-python
+#: code:addons/real_estate_eg_portal/controllers/main.py:0
+msgid "You already have an open reservation for this unit."
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-python
+#: code:addons/real_estate_eg_portal/models/ir_http.py:0
+msgid "You are not logged in or your session has expired: log in again."
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "You can browse the available units and send a new request."
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "You have no contract yet."
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "You pay"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "You received the unit on"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "You requested this unit: view your request"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "You send"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "Your agent calls"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid ""
+"Your agent prepared the contract and its payment schedule.\n"
+"                                Once the sales manager approves it, the contract is confirmed\n"
+"                                and the first invoices are issued."
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "Your agent will contact you about any amount to be refunded."
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "Your contract is being prepared"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "Your contract is ready"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "Your next step"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "Your next step:"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "Your request for"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "Your sales agent"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid ""
+"Your sales agent will\n"
+"                        call you to agree the terms. Nothing to pay yet."
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "Your units, what you have paid and what is left."
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/js/workflow.js:0
+msgid "after payment"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "all on time"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "at delivery"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "at signing"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "available"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "bed"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "before"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "by"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "deposit"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "due today"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#: model_terms:ir.ui.view,arch_db:real_estate_eg_portal.real_estate_image_view_form
+msgid "e.g. Living room"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/js/unit_list.js:0
+msgid "every 3 months"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/js/unit_list.js:0
+msgid "every 6 months"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/js/unit_list.js:0
+msgid "every month"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/js/unit_list.js:0
+msgid "every year"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "first one"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "floor"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "ground floor"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/js/unit_list.js:0
+msgid "highest price first"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "in"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/js/my_records.js:0
+msgid "in %s"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "in progress"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "installments"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "installments,"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "is overdue: please pay it at the sales office or by bank transfer."
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "is with the sales agent of"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/js/workflow.js:0
+msgid "key handover"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/js/unit_list.js:0
+msgid "largest area first"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/js/workflow.js:0
+msgid "last line %s"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "left"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "lines"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/js/unit_list.js:0
+msgid "lowest price first"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "months after signing"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "m²"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "m² ·"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-python
+#: code:addons/real_estate_eg_portal/controllers/main.py:0
+msgid "nationality must be egyptian or foreign."
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/js/workflow.js:0
+msgid "now · %s left"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "of"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "of 5 allowed"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid ""
+"open requests of 5 allowed, one per unit. To cancel a request, call your "
+"sales agent."
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "optional, e.g. the best time to call"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "overdue"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "paid ("
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "pay the reservation amount of"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "price"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "reserve with"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "this request. Nothing to pay now."
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "to agree the terms, then holds the unit for you."
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/js/my_records.js:0
+msgid "today"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-python
+#: code:addons/real_estate_eg_portal/controllers/main.py:0
+msgid "unit_id must be a positive integer."
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "units"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "units. Send a request and your sales agent calls you."
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "when you sign"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid ""
+"will call\n"
+"                                you to agree the terms. Other customers may also have asked for\n"
+"                                this unit: the first one the agent confirms holds it."
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "within the hold to reserve it."
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "· Contract"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "· delivery expected"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "· due"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "· ends"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "· held until"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "· requested"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "· reservation amount"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "· sent"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "· signed"
+msgstr ""
