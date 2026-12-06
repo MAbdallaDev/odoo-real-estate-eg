@@ -91,14 +91,15 @@ class RealEstateCheque(models.Model):
         # BR-41: checked here, not only by hiding buttons, so the rule holds
         # for every caller: RPC, imports, code, and the superuser too.
         if "state" in vals:
+            labels = dict(self._fields["state"]._description_selection(self.env))
             for cheque in self:
                 new = vals["state"]
                 if new != cheque.state and new not in TRANSITIONS.get(cheque.state, ()):
                     raise UserError(
                         self.env._(
                             "A cheque cannot go from %(old)s to %(new)s.",
-                            old=dict(CHEQUE_STATE)[cheque.state],
-                            new=dict(CHEQUE_STATE).get(new, new),
+                            old=labels[cheque.state],
+                            new=labels.get(new, new),
                         )
                     )
         # Once the bank has the cheque, what is written on it is history.

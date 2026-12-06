@@ -517,6 +517,11 @@ def openapi_spec():
                         "project": PROJECT_REF,
                         "price": MONEY,
                         "amount_paid": MONEY,
+                        "price_paid": {
+                            **MONEY,
+                            "description": "Paid against the price: "
+                            "amount_paid without the maintenance deposit.",
+                        },
                         "amount_outstanding": {
                             **MONEY,
                             "description": "Invoiced and not paid yet: due now.",

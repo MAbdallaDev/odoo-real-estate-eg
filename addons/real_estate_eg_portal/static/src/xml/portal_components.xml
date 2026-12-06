@@ -131,7 +131,7 @@
                 class="d-flex justify-content-between small text-muted mt-1"
               >
                             <span><strong class="text-body"><t
-                      t-esc="formatMoney(state.contract.amount_paid, state.contract.currency)"
+                      t-esc="formatMoney(state.contract.price_paid, state.contract.currency)"
                     /></strong> paid (<t t-esc="paidPercent(state.contract)" />%)</span>
                             <span>of <t
                     t-esc="formatMoney(state.contract.price)"
@@ -1520,7 +1520,7 @@
             class="d-flex flex-wrap justify-content-between small text-muted mt-1 gap-2"
           >
                 <span><strong class="text-body"><t
-                  t-esc="formatMoney(contract.amount_paid, contract.currency)"
+                  t-esc="formatMoney(contract.price_paid, contract.currency)"
                 /></strong> paid (<t t-esc="paidPercent(contract)" />%)</span>
                 <span>price <t
                 t-esc="formatMoney(contract.price, contract.currency)"
@@ -1619,7 +1619,7 @@
                                 <div class="small text-muted">Paid</div>
                                 <div
                   class="o_re_contract_figure o_re_paid_text"
-                  t-esc="formatMoney(contract.amount_paid)"
+                  t-esc="formatMoney(contract.price_paid)"
                 />
                                 <div class="small text-muted"><t
                     t-esc="paidPercent(contract)"

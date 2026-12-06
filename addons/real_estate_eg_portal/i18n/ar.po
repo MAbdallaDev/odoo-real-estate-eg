@@ -850,6 +850,12 @@ msgstr "لا يوجد"
 
 #. module: real_estate_eg_portal
 #. odoo-python
+#: code:addons/real_estate_eg_portal/controllers/main.py:0
+msgid "This method is not allowed here."
+msgstr "هذه الطريقة غير مسموح بها هنا."
+
+#. module: real_estate_eg_portal
+#. odoo-python
 #: code:addons/real_estate_eg_portal/controllers/main.py:0 code:addons/real_estate_eg_portal/models/ir_http.py:0
 msgid "Not found."
 msgstr "غير موجود."

@@ -1,7 +1,12 @@
 import logging
 
 from werkzeug.datastructures import WWWAuthenticate
-from werkzeug.exceptions import Forbidden, HTTPException, Unauthorized
+from werkzeug.exceptions import (
+    Forbidden,
+    HTTPException,
+    MethodNotAllowed,
+    Unauthorized,
+)
 
 from odoo import models
 from odoo.exceptions import AccessDenied, AccessError, MissingError, UserError
@@ -45,6 +50,18 @@ class IrHttp(models.AbstractModel):
             *super()._get_translation_frontend_modules_name(),
             "real_estate_eg_portal",
         ]
+
+    @classmethod
+    def _match(cls, path):
+        """BR-58: a path of the API called with a method it does not have
+        (PUT, DELETE...) is answered in JSON, not with Werkzeug's HTML page.
+        The request is matched to one route that answers any method."""
+        try:
+            return super()._match(path)
+        except MethodNotAllowed:
+            if not path.startswith(API_PREFIX):
+                raise
+            return super()._match(API_PREFIX + "method-not-allowed")
 
     @classmethod
     def _auth_method_re_portal_api(cls):

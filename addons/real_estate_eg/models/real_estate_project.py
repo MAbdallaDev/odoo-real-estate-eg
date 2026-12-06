@@ -27,6 +27,11 @@ class RealEstateProject(models.Model):
     unit_ids = fields.One2many("real.estate.unit", "project_id", string="Units")
     unit_count = fields.Integer(compute="_compute_unit_count")
 
+    _reservation_amount_not_negative = models.Constraint(
+        "CHECK (reservation_amount >= 0)",
+        "The reservation amount cannot be negative.",
+    )
+
     # BR-01 style: codes are unique inside a company (units use the same rule).
     _code_company_unique = models.Constraint(
         "UNIQUE (company_id, code)",

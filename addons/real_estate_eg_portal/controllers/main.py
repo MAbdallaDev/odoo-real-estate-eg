@@ -431,6 +431,14 @@ class PortalApi(http.Controller):
             "project": self._project_ref(contract.project_id),
             "price": contract.price,
             "amount_paid": contract.amount_paid,
+            # Paid against the price: without the maintenance deposit, which
+            # is not part of the price.
+            "price_paid": contract.amount_paid
+            - sum(
+                contract.installment_ids.filtered(
+                    lambda line: line.line_type == "maintenance"
+                ).mapped("amount_paid")
+            ),
             # Invoiced and not paid yet (the staff figure): what is due now.
             "amount_outstanding": contract.amount_outstanding,
             # Everything still to pay on the schedule, invoiced or not.
@@ -766,3 +774,17 @@ class PortalApi(http.Controller):
     def openapi(self, **kwargs):
         """The API's description; public, it holds no data."""
         return request.make_json_response(openapi_spec())
+
+    @http.route(
+        API_PREFIX + "method-not-allowed",
+        type="http",
+        auth="none",
+        csrf=False,
+        save_session=False,
+    )
+    def method_not_allowed(self, **kwargs):
+        """BR-58: where ir.http sends an API path called with a method it
+        does not have; the answer is JSON, like every other API error."""
+        return json_error(
+            405, "method_not_allowed", request.env._("This method is not allowed here.")
+        )
