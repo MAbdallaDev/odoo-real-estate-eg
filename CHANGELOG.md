@@ -36,6 +36,8 @@ numbering: `19.0.x.y.z` in the manifest, tagged `vx.y.z` in git.
   `unit_image_url`, `maintenance_left`, `lines_total`, `lines_paid`, `open_installments`,
   `has_open_deposit`, `last_due_date`, `price_paid` (contracts), `my_request_id`,
   `other_requests` (units) and the `price_max` and `sort` parameters of `GET /units`.
+  A customer's addresses and password moved from cards on the home into the user menu ("My
+  addresses", "Password"); the Invoices card stays and staff keep Odoo's home (AC-19.9).
 - **v1.1 — Arabic and right to left** (BR-68, BR-69, Story 18): Arabic translations of
   `real_estate_eg` and of `real_estate_eg_portal` (no term left untranslated, wording from
   `docs/translation-glossary.md`); project name and location, payment plan name and photo

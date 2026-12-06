@@ -62,7 +62,7 @@ differences one page at a time (2026-12-05). The components and routes did not c
   header on every portal page; the customer's name shows in a pill with their avatar. `/my` says
   "Welcome back, <first name>", uses the full width, and shows summary cards ("Installment N of M"
   from `installments_count`, "project · place" on My unit, open requests named by their next
-  step), the projects with their cover, and Odoo's account cards as three tiles. My account is a
+  step), the projects with their cover, and Odoo's Invoices card (a customer's addresses and password are in the user menu, as "My addresses" and "Password", not on the home). My account is a
   read page with an Edit button (Odoo's form opens with `?edit=1`).
 - **Units.** Top-price filter and price sort, "Showing N units", 48 units per page, 150 px photos.
 - **Reservations.** Pale state pills (rejected and expired have their own colours), grey and amber
