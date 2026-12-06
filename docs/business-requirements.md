@@ -498,7 +498,7 @@ Rules: BR-66, BR-67
   contract's own endpoint; the existing fields stay. `price_paid` is `amount_paid` without what was
   paid on the maintenance deposit.
 - **AC-19.4** The new components and styles are in the frontend bundles; the unit card hides 0
-  bedrooms. *(manual: the look, in a browser, as `mona` and `youssef`.)*
+  bedrooms. *(manual: the look, in a browser, as `mostafa` and `youssef`.)*
 - **AC-19.5** The US-15 to US-18 suites pass unchanged.
 - **AC-19.6** The unit list takes `price_max` and `sort`; without `sort` the order is by project and
   code. *(covered by the AC-15.1 test.)*

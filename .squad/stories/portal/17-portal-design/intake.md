@@ -65,5 +65,5 @@ requests stand) in a clean, consistent layout, so that I do not have to read tab
 - **AC-19.3** The contract list gives `next_installment` and `overdue_amount`, equal to the
   contract's own endpoint; the existing fields stay.
 - **AC-19.4** The new components and styles are in the frontend bundles; the unit card hides 0
-  bedrooms. *(manual: the look, in a browser, as `mona` and `youssef`.)*
+  bedrooms. *(manual: the look, in a browser, as `mostafa` and `youssef`.)*
 - **AC-19.5** The US-15 to US-18 suites pass unchanged.

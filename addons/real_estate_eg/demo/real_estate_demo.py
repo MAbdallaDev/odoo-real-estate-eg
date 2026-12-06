@@ -43,7 +43,7 @@ class RealEstateContract(models.Model):
         contract(salma, "hnc_b07_0401", "ahmed", "std_8q", 0, 3)
 
         # 2. Confirmed, every line paid on time (Example A's unit and plan).
-        on_time = contract(salma, "hnc_b07_0302", "mona", "std_8q", 13)
+        on_time = contract(salma, "hnc_b07_0302", "mostafa", "std_8q", 13)
         on_time._demo_confirm(omar)
         on_time._demo_history(bank, today, late={})
 

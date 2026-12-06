@@ -36,7 +36,7 @@ is edited.
 2. Components and styles. **Done.**
 3. Contract list fields. **Done.**
 4. Tests, `make lint`. **Done** (see the progress file).
-5. Maintainer: look at every page as `mona` and `youssef` on `re_demo`. **Pending.**
+5. Maintainer: look at every page as `mostafa` and `youssef` on `re_demo`. **Pending.**
 
 ## Tests
 
