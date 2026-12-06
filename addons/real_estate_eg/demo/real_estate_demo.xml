@@ -438,7 +438,7 @@
         <field name="national_id">28503150100231</field>
         <field name="company_id" ref="demo_company_nile_heights" />
     </record>
-    <record id="demo_customer_mona" model="res.partner">
+    <record id="demo_customer_mostafa" model="res.partner">
         <field name="name">Mostafa Abdallah</field>
         <field name="phone">+20 100 000 0002</field>
         <field name="nationality">egyptian</field>

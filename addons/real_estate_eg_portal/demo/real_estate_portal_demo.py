@@ -35,7 +35,7 @@ def load(env):
     salma, karim = ref(DEMO + "user_salma"), ref(DEMO + "user_karim")
     _project_settings(env, salma, karim)
 
-    mona, youssef = ref(DEMO + "customer_mona"), ref(DEMO + "customer_youssef")
+    mostafa, youssef = ref(DEMO + "customer_mostafa"), ref(DEMO + "customer_youssef")
     Reservation = env["real.estate.reservation"].sudo()
 
     def request(customer, unit, note=False):
@@ -63,15 +63,15 @@ def load(env):
     Reservation._cron_expire(today)
 
     # Mostafa: a request waiting for the agent's call.
-    request(mona, "hnc_b08_1202", "Prefers a call after 5 pm.")
+    request(mostafa, "hnc_b08_1202", "Prefers a call after 5 pm.")
     # Mostafa: a request the agent confirmed; the unit is on hold for her.
-    on_hold = request(mona, "pss_b06_0001")
+    on_hold = request(mostafa, "pss_b06_0001")
     on_hold.with_user(karim).action_agent_confirm()
     on_hold.write(month_hold)
 
     # Mostafa and Youssef ask for the same chalet; the agent confirms
     # Youssef and rejects Mostafa; Youssef pays the reservation amount.
-    lost = request(mona, "pss_b01_0202")
+    lost = request(mostafa, "pss_b01_0202")
     won = request(youssef, "pss_b01_0202")
     won.with_user(karim).action_agent_confirm()
     lost.with_user(karim).action_reject()
