@@ -372,10 +372,10 @@ msgid ""
 "                    <code>code, project_code, unit_type, area, list_price</code> (required),\n"
 "                    <code>bedrooms, floor</code> (optional)."
 msgstr ""
-"ملف <b>.csv</b> (بترميز UTF-8 ومفصول بفواصل) أو ملف <b>.xlsx</b> (الورقة الأولى).\n"
+"ملف <b><bdi>.csv</bdi></b> (بترميز UTF-8 ومفصول بفواصل) أو ملف <b><bdi>.xlsx</bdi></b> (الورقة الأولى).\n"
 "يحتوي الصف 1 على أسماء الأعمدة:\n"
-"<code>code, project_code, unit_type, area, list_price</code> (إلزامية)،\n"
-"<code>bedrooms, floor</code> (اختيارية)."
+"<code dir=\"ltr\">code, project_code, unit_type, area, list_price</code> (إلزامية)،\n"
+"<code dir=\"ltr\">bedrooms, floor</code> (اختيارية)."
 
 #. module: real_estate_eg
 #. odoo-python
