@@ -12,12 +12,14 @@ class TestQaFixes(RealEstateCommon):
     import wizard (or common sense) refuses."""
 
     def test_project_reservation_amount_cannot_be_negative(self):
-        with self.assertRaises(IntegrityError), mute_logger("odoo.sql_db"):
+        with mute_logger("odoo.sql_db"), self.assertRaises(IntegrityError):
             self.project.with_user(self.manager).reservation_amount = -1
+            self.project.flush_recordset()
 
     def test_unit_bedrooms_cannot_be_negative(self):
-        with self.assertRaises(IntegrityError), mute_logger("odoo.sql_db"):
+        with mute_logger("odoo.sql_db"), self.assertRaises(IntegrityError):
             self.unit_3br.with_user(self.manager).bedrooms = -1
+            self.unit_3br.flush_recordset()
 
     def test_transition_error_names_the_states_in_the_users_language(self):
         """The state names inside the message come from the field's
