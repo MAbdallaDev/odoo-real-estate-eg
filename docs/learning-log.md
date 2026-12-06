@@ -91,7 +91,7 @@ Questions: [`design-notes/04-accounting-link.md`](design-notes/04-accounting-lin
    Cancelled while unpaid: a credit note, debit Customer Advances 858,000, credit Receivable
    858,000, matched with the invoice. There is no revenue line because the money still belongs
    to the customer until the unit is handed over: it is an advance, a liability (BR-43).
-   Revenue at delivery is v1.1. For the payment to make the line show paid, the bank journal's
+   Revenue at delivery is planned for a later release. For the payment to make the line show paid, the bank journal's
    incoming payment method needs an Outstanding Receipts account. Without it the payment has
    no journal entry, so `amount_residual` never drops.
 2. Odoo's reversal wizard always credits the whole invoice. For a partly paid invoice, that

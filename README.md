@@ -125,7 +125,7 @@ With `real_estate_eg_portal` (v1.1), two customers have a portal account; open
 
 | Login | Customer | Try |
 |---|---|---|
-| `mona` | Mona Ragab | Available Units (photos, a unit page with plans and a floor plan: HNC-B08-1202), send a request; My Reservations: one waiting, one confirmed by the agent (on hold), one rejected; My Contracts: a contract paid on time |
+| `mona` | Mostafa Abdallah | Available Units (photos, a unit page with plans and a floor plan: HNC-B08-1202), send a request; My Reservations: one waiting, one confirmed by the agent (on hold), one rejected; My Contracts: a contract paid on time |
 | `youssef` | Youssef Kamel | My Reservations: reserved, expired, converted into a draft contract; My Contracts: that draft, and a confirmed contract with overdue lines |
 
 To call the API as a customer: as an administrator, in developer mode, tick

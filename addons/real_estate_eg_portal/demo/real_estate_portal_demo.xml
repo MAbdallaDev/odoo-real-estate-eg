@@ -6,7 +6,7 @@
 
     Two customers of the real_estate_eg demo get a portal account
     (password "demo"):
-      - mona     Mona Ragab: a confirmed contract paid on time, a
+      - mona     Mostafa Abdallah: a confirmed contract paid on time, a
                  request waiting, a request confirmed by the agent, a request
                  rejected (the unit went to Youssef).
       - youssef  Youssef Kamel: a contract at risk with overdue
@@ -112,7 +112,7 @@
     />
     </record>
 
-    <!-- BR-61: a unit with its own photos (HNC-B08-1202, which Mona asked
+    <!-- BR-61: a unit with its own photos (HNC-B08-1202, which Mostafa asked
          for); the other units show their project's. -->
     <record id="demo_image_hnc_b08_1202_living" model="real.estate.image">
         <field name="unit_id" ref="real_estate_eg.demo_unit_hnc_b08_1202" />
