@@ -1467,7 +1467,7 @@ msgid ""
 "We received the reservation amount. Your agent prepares the\n"
 "                                contract and its payment schedule; you sign it at the sales\n"
 "                                office."
-msgstr "استلمنا مبلغ الحجز، شكرًا لك. يعمل مندوبك الآن على تجهيز العقد وجدول السداد، ثم توقّع العقد في مكتب المبيعات."
+msgstr "استلمنا مبلغ الحجز، شكرًا لك. يعمل مندوبك الآن على تجهيز العقد وجدول السداد، ثم تقوم بتوقيع العقد في مكتب المبيعات."
 
 #. module: real_estate_eg_portal
 #. odoo-javascript
@@ -1866,12 +1866,6 @@ msgstr "اختياري، مثل أنسب وقت للاتصال بك"
 #. module: real_estate_eg_portal
 #. odoo-javascript
 #: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
-msgid "other"
-msgstr "من العملاء الآخرين"
-
-#. module: real_estate_eg_portal
-#. odoo-javascript
-#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
 msgid "overdue"
 msgstr "متأخر"
 
@@ -1892,18 +1886,6 @@ msgstr "ادفع مبلغ الحجز"
 #: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
 msgid "price"
 msgstr "السعر"
-
-#. module: real_estate_eg_portal
-#. odoo-javascript
-#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
-msgid "request is"
-msgstr "ينتظر"
-
-#. module: real_estate_eg_portal
-#. odoo-javascript
-#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
-msgid "requests are"
-msgstr "ينتظرون"
 
 #. module: real_estate_eg_portal
 #. odoo-javascript
@@ -1946,18 +1928,6 @@ msgstr "وحدة"
 #: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
 msgid "units. Send a request and your sales agent calls you."
 msgstr "وحدة متاحة. أرسل طلبك وسيتواصل معك مندوب المبيعات."
-
-#. module: real_estate_eg_portal
-#. odoo-javascript
-#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
-msgid "waiting for the agent"
-msgstr "اتصال المندوب"
-
-#. module: real_estate_eg_portal
-#. odoo-javascript
-#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
-msgid "waiting for the agent. You can still ask: the first one the agent confirms holds the unit."
-msgstr "اتصال المندوب. ما زال بإمكانك تقديم طلب، وأول طلب يؤكده المندوب هو الذي يحجز الوحدة."
 
 #. module: real_estate_eg_portal
 #. odoo-javascript
@@ -2007,12 +1977,6 @@ msgstr "· تنتهي في"
 #. module: real_estate_eg_portal
 #. odoo-javascript
 #: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
-msgid "· held until"
-msgstr "· محجوزة لك حتى"
-
-#. module: real_estate_eg_portal
-#. odoo-javascript
-#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
 msgid "· requested"
 msgstr "· تاريخ الطلب"
 
@@ -2033,3 +1997,56 @@ msgstr "· أُرسل في"
 #: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
 msgid "· signed"
 msgstr "· وُقّع في"
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid ") are waiting for the agent"
+msgstr ") ينتظرون اتصال المندوب"
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid ") are waiting for the agent. You can still ask: the first one the agent confirms holds the unit."
+msgstr ") ينتظرون اتصال المندوب. ما زال بإمكانك تقديم طلب، وأول طلب يؤكده المندوب هو الذي يحجز الوحدة."
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "No units are available right now."
+msgstr "لا توجد وحدات متاحة حاليًا."
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "One other customer is waiting for the agent"
+msgstr "عميل آخر ينتظر اتصال المندوب"
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "One other customer is waiting for the agent. You can still ask: the first one the agent confirms holds the unit."
+msgstr "عميل آخر ينتظر اتصال المندوب. ما زال بإمكانك تقديم طلب، وأول طلب يؤكده المندوب هو الذي يحجز الوحدة."
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "Other customers ("
+msgstr "عملاء آخرون ("
+
+#. module: real_estate_eg_portal
+#: model:real.estate.image,name:real_estate_eg_portal.demo_image_cbp_evening
+msgid "The business park at dusk"
+msgstr "بيزنس بارك عند الغروب"
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "Was held until"
+msgstr "كانت محجوزة لك حتى"
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "· held until"
+msgstr "· محجوزة لك حتى"

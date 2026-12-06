@@ -242,9 +242,10 @@
     <t t-name="real_estate_eg_portal.UnitList">
         <PageTitle class="'o_re_page_title'">
             <t t-set-slot="title">Available units</t>
-            <t
-        t-esc="state.meta.total"
-      /> units. Send a request and your sales agent calls you.
+            <t t-if="state.meta.total"><t
+          t-esc="state.meta.total"
+        /> units. Send a request and your sales agent calls you.</t>
+            <t t-else="">No units are available right now.</t>
         </PageTitle>
 
         <div class="d-flex flex-wrap gap-2 mb-3" role="group" aria-label="Project">
@@ -438,9 +439,12 @@
               class="small text-muted mt-auto"
             >
                             <i class="fa fa-users me-1" aria-hidden="true" />
-                            <t t-esc="unit.other_requests" /> other <t
+                            <t
                 t-if="unit.other_requests === 1"
-              >request is</t><t t-else="">requests are</t> waiting for the agent
+              >One other customer is waiting for the agent</t>
+                            <t t-else="">Other customers (<t
+                  t-esc="unit.other_requests"
+                />) are waiting for the agent</t>
                         </div>
                         <div class="d-flex gap-2 mt-auto pt-1">
                             <a
@@ -776,11 +780,12 @@
                 t-if="unit.other_requests"
                 class="small text-muted mt-2 mb-0"
               >
-                                <t t-esc="unit.other_requests" /> other <t
+                                <t
                   t-if="unit.other_requests === 1"
-                >request is</t><t
-                  t-else=""
-                >requests are</t> waiting for the agent. You can still ask: the first one the agent confirms holds the unit.
+                >One other customer is waiting for the agent. You can still ask: the first one the agent confirms holds the unit.</t>
+                                <t t-else="">Other customers (<t
+                    t-esc="unit.other_requests"
+                  />) are waiting for the agent. You can still ask: the first one the agent confirms holds the unit.</t>
                             </p>
                         </t>
                     </div>
@@ -1082,8 +1087,9 @@
                         <t t-if="reservation.state === 'requested'">
                             <strong>Waiting for your sales agent</strong>
                             <div class="small">
-                                <t t-if="reservation.agent" t-esc="reservation.agent" />
-                                <t t-else="">Your sales agent</t> will call
+                                Your sales agent<t t-if="reservation.agent"> <t
+                    t-esc="reservation.agent"
+                  /></t> will call
                                 you to agree the terms. Other customers may also have asked for
                                 this unit: the first one the agent confirms holds it.
                             </div>
@@ -1270,7 +1276,10 @@
                             <b t-esc="formatDate(reservation.requested_on)" />
                         </div>
                         <div t-if="reservation.hold_until">
-                            <span>Held until</span>
+                            <span
+                t-if="reservation.state === 'expired'"
+              >Was held until</span>
+                            <span t-else="">Held until</span>
                             <b t-esc="formatDate(reservation.hold_until)" />
                         </div>
                         <div>

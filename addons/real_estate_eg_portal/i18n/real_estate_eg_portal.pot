@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 21:24+0000\n"
-"PO-Revision-Date: 2026-12-05 21:24+0000\n"
+"POT-Creation-Date: 2026-12-06 11:00+0000\n"
+"PO-Revision-Date: 2026-12-06 11:00+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -37,6 +37,20 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
 msgid "(not part of the price), due before delivery."
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid ") are waiting for the agent"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid ""
+") are waiting for the agent. You can still ask: the first one the agent "
+"confirms holds the unit."
 msgstr ""
 
 #. module: real_estate_eg_portal
@@ -248,6 +262,7 @@ msgstr ""
 
 #. module: real_estate_eg_portal
 #: model:real.estate.image,name:real_estate_eg_portal.demo_image_hnc_evening
+#: model:real.estate.image,name:real_estate_eg_portal.demo_image_pss_sunset
 msgid "At sunset"
 msgstr ""
 
@@ -874,6 +889,12 @@ msgstr ""
 #. module: real_estate_eg_portal
 #. odoo-javascript
 #: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "No units are available right now."
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
 msgid "None"
 msgstr ""
 
@@ -915,6 +936,20 @@ msgstr ""
 #. module: real_estate_eg_portal
 #. odoo-javascript
 #: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "One other customer is waiting for the agent"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid ""
+"One other customer is waiting for the agent. You can still ask: the first "
+"one the agent confirms holds the unit."
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
 msgid "Open"
 msgstr ""
 
@@ -928,6 +963,12 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
 msgid "Open the contract"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "Other customers ("
 msgstr ""
 
 #. module: real_estate_eg_portal
@@ -1311,6 +1352,11 @@ msgid "The business park"
 msgstr ""
 
 #. module: real_estate_eg_portal
+#: model:real.estate.image,name:real_estate_eg_portal.demo_image_cbp_evening
+msgid "The business park at dusk"
+msgstr ""
+
+#. module: real_estate_eg_portal
 #: model:real.estate.image,name:real_estate_eg_portal.demo_image_pss_b06_0001
 msgid "The chalet"
 msgstr ""
@@ -1501,6 +1547,12 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
 msgid "Waiting for your sales agent"
+msgstr ""
+
+#. module: real_estate_eg_portal
+#. odoo-javascript
+#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
+msgid "Was held until"
 msgstr ""
 
 #. module: real_estate_eg_portal
@@ -1911,12 +1963,6 @@ msgstr ""
 #. module: real_estate_eg_portal
 #. odoo-javascript
 #: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
-msgid "other"
-msgstr ""
-
-#. module: real_estate_eg_portal
-#. odoo-javascript
-#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
 msgid "overdue"
 msgstr ""
 
@@ -1936,18 +1982,6 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
 msgid "price"
-msgstr ""
-
-#. module: real_estate_eg_portal
-#. odoo-javascript
-#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
-msgid "request is"
-msgstr ""
-
-#. module: real_estate_eg_portal
-#. odoo-javascript
-#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
-msgid "requests are"
 msgstr ""
 
 #. module: real_estate_eg_portal
@@ -1990,20 +2024,6 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
 msgid "units. Send a request and your sales agent calls you."
-msgstr ""
-
-#. module: real_estate_eg_portal
-#. odoo-javascript
-#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
-msgid "waiting for the agent"
-msgstr ""
-
-#. module: real_estate_eg_portal
-#. odoo-javascript
-#: code:addons/real_estate_eg_portal/static/src/xml/portal_components.xml:0
-msgid ""
-"waiting for the agent. You can still ask: the first one the agent confirms "
-"holds the unit."
 msgstr ""
 
 #. module: real_estate_eg_portal
