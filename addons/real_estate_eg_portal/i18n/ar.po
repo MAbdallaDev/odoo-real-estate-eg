@@ -102,6 +102,16 @@ msgid "<i class=\"fa fa-fw fa-id-card-o me-1 small text-primary-emphasis\"/> My 
 msgstr "<i class=\"fa fa-fw fa-id-card-o me-1 small text-primary-emphasis\"/> حسابي"
 
 #. module: real_estate_eg_portal
+#: model_terms:ir.ui.view,arch_db:real_estate_eg_portal.portal_user_dropdown_real_estate
+msgid "<i class=\"fa fa-fw fa-map-marker me-1 small text-primary-emphasis\"/> My addresses"
+msgstr "<i class=\"fa fa-fw fa-map-marker me-1 small text-primary-emphasis\"/> عناويني"
+
+#. module: real_estate_eg_portal
+#: model_terms:ir.ui.view,arch_db:real_estate_eg_portal.portal_user_dropdown_real_estate
+msgid "<i class=\"fa fa-fw fa-lock me-1 small text-primary-emphasis\"/> Password"
+msgstr "<i class=\"fa fa-fw fa-lock me-1 small text-primary-emphasis\"/> كلمة المرور"
+
+#. module: real_estate_eg_portal
 #: model_terms:ir.ui.view,arch_db:real_estate_eg_portal.portal_my_details_real_estate
 msgid "<i class=\"fa fa-pencil me-1\"/> Edit"
 msgstr "<i class=\"fa fa-pencil me-1\"/> تعديل"
