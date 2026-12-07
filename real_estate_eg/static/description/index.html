@@ -1,5 +1,6 @@
 <section class="container" style="max-width: 980px; color: #2b2329; font-size: 15px; line-height: 1.65">
   <div style="text-align: center; padding: 32px 0 8px">
+    <p style="margin-bottom: 14px; font-size: 15px"><span style="display: inline-block; background: #714b67; color: #fff; border-radius: 14px; padding: 3px 12px; margin-right: 6px; font-size: 13px; font-weight: 600">Part 1 of 2</span>Part 2 is the <a href="https://apps.odoo.com/apps/modules/19.0/real_estate_eg_portal" target="_blank" rel="noopener">Customer Portal</a> for your buyers.</p>
     <h2 style="color: #714b67; font-weight: 700; margin-bottom: 8px">Real Estate Installments (Egypt)</h2>
     <p style="font-size: 17px; color: #5c4f58; max-width: 720px; margin: 0 auto">
       Installment sales and collections for Egyptian real-estate developers: contracts, payment
@@ -7,11 +8,20 @@
       and a bilingual Arabic / English contract, with a full Arabic interface. Odoo 19
       Community, on standard accounting.
     </p>
+    <p style="margin-top: 16px">
+      <span style="display: inline-block; background: #f1e9ef; color: #714b67; border-radius: 14px; padding: 3px 12px; margin: 3px; font-size: 13px">Odoo 19 Community</span>
+      <span style="display: inline-block; background: #f1e9ef; color: #714b67; border-radius: 14px; padding: 3px 12px; margin: 3px; font-size: 13px">LGPL-3</span>
+      <span style="display: inline-block; background: #f1e9ef; color: #714b67; border-radius: 14px; padding: 3px 12px; margin: 3px; font-size: 13px">English / Arabic, right to left</span>
+      <span style="display: inline-block; background: #f1e9ef; color: #714b67; border-radius: 14px; padding: 3px 12px; margin: 3px; font-size: 13px">196 automated tests</span>
+      <span style="display: inline-block; background: #f1e9ef; color: #714b67; border-radius: 14px; padding: 3px 12px; margin: 3px; font-size: 13px">Customer Portal add-on available</span>
+    </p>
   </div>
 
   <div style="margin: 28px 0">
-    <img src="contracts.png" alt="Contracts in every state" class="img-fluid" style="border: 1px solid #e6dfe4; border-radius: 6px" />
+    <img src="backend_tour.gif" alt="A one-minute tour of the backend" class="img-fluid" style="border: 1px solid #e6dfe4; border-radius: 6px" />
   </div>
+
+  <div class="row"><div class="col-6 col-md-3" style="margin-bottom: 12px"><div style="text-align: center; background: #f6f1f5; border-radius: 8px; padding: 12px 6px"><div style="font-size: 26px; font-weight: 700; color: #714b67">5</div><div style="font-size: 13px; color: #5c4f58">contract states</div></div></div><div class="col-6 col-md-3" style="margin-bottom: 12px"><div style="text-align: center; background: #f6f1f5; border-radius: 8px; padding: 12px 6px"><div style="font-size: 26px; font-weight: 700; color: #714b67">2</div><div style="font-size: 13px; color: #5c4f58">languages, RTL included</div></div></div><div class="col-6 col-md-3" style="margin-bottom: 12px"><div style="text-align: center; background: #f6f1f5; border-radius: 8px; padding: 12px 6px"><div style="font-size: 26px; font-weight: 700; color: #714b67">196</div><div style="font-size: 13px; color: #5c4f58">automated tests</div></div></div><div class="col-6 col-md-3" style="margin-bottom: 12px"><div style="text-align: center; background: #f6f1f5; border-radius: 8px; padding: 12px 6px"><div style="font-size: 26px; font-weight: 700; color: #714b67">97%</div><div style="font-size: 13px; color: #5c4f58">backend test coverage</div></div></div></div>
 
   <h3 style="color: #714b67; margin-top: 36px">The problem</h3>
   <p>
@@ -43,7 +53,7 @@
     pages under <code>/my/real-estate/</code>: available units with photos and floor plans,
     a reservation request form, and a page for each reservation and contract showing where it
     stands, in Arabic or English. Customers see only their own records. This module works
-    without it.
+    without it. <a href="https://apps.odoo.com/apps/modules/19.0/real_estate_eg_portal" target="_blank" rel="noopener">See it on the Odoo Apps store</a>.
   </p>
 
   <h3 style="color: #714b67; margin-top: 36px">The accounting</h3>
@@ -131,6 +141,21 @@
     Moving customer advances to revenue at delivery (planned for a later release), ETA
     e-invoicing through <code>l10n_eg_edi_eta</code>, cheque accounting entries, importing
     existing contracts, broker commissions, resale and online payment.
+  </p>
+
+  <h3 style="color: #714b67; margin-top: 36px">Install</h3>
+  <ol>
+    <li>Download the module from this page (or clone the GitHub repository) and put <code>real_estate_eg</code> in your add-ons path.</li>
+    <li>Restart Odoo, turn on developer mode and update the Apps list.</li>
+    <li>Install <i>Real Estate Installments (Egypt)</i>. To look around first, use a test database created with demo data: it holds an invented developer and its contracts.</li>
+    <li>Follow <i>Setup before the first contract</i> above.</li>
+  </ol>
+
+  <h3 style="color: #714b67; margin-top: 36px">Support and changes</h3>
+  <p>
+    Questions and bug reports: <a href="https://github.com/MAbdallaDev/odoo-real-estate-eg/issues" target="_blank" rel="noopener">GitHub Issues</a>.
+    What changed in each version:
+    <a href="https://github.com/MAbdallaDev/odoo-real-estate-eg/blob/main/CHANGELOG.md" target="_blank" rel="noopener">CHANGELOG</a>.
   </p>
 
   <div style="background: #f6f1f5; border-radius: 6px; padding: 18px 22px; margin: 36px 0 12px">

@@ -1,0 +1,117 @@
+<section class="container" style="max-width: 980px; color: #2b2329; font-size: 15px; line-height: 1.65">
+  <div style="text-align: center; padding: 32px 0 8px">
+    <p style="margin-bottom: 14px; font-size: 15px"><span style="display: inline-block; background: #714b67; color: #fff; border-radius: 14px; padding: 3px 12px; margin-right: 6px; font-size: 13px; font-weight: 600">Part 2 of 2</span>of <b>Real Estate Installments (Egypt)</b>. Part 1, the backend: <a href="https://apps.odoo.com/apps/modules/19.0/real_estate_eg" target="_blank" rel="noopener">Real Estate Installments (Egypt)</a>.</p>
+    <h2 style="color: #714b67; font-weight: 700; margin-bottom: 8px">Customer Portal for Real Estate Installments (Egypt)</h2>
+    <p style="font-size: 17px; color: #5c4f58; max-width: 740px; margin: 0 auto">
+      Let your buyers find a unit, ask for a reservation and follow their reservation, contract
+      and installments &mdash; in English or Arabic &mdash; with a REST API for
+      everything the pages do.
+    </p>
+    <p style="margin-top: 16px">
+      <span style="display: inline-block; background: #f1e9ef; color: #714b67; border-radius: 14px; padding: 3px 12px; margin: 3px; font-size: 13px">Odoo 19 Community</span>
+      <span style="display: inline-block; background: #f1e9ef; color: #714b67; border-radius: 14px; padding: 3px 12px; margin: 3px; font-size: 13px">English / Arabic, right to left</span>
+      <span style="display: inline-block; background: #f1e9ef; color: #714b67; border-radius: 14px; padding: 3px 12px; margin: 3px; font-size: 13px">REST API + OpenAPI</span>
+      <span style="display: inline-block; background: #f1e9ef; color: #714b67; border-radius: 14px; padding: 3px 12px; margin: 3px; font-size: 13px">LGPL-3</span>
+    </p>
+  </div>
+
+  <div style="margin: 24px 0">
+    <img src="portal_tour.gif" alt="A one-minute tour of the customer portal" class="img-fluid" style="border: 1px solid #e6dfe4; border-radius: 6px" />
+  </div>
+
+  <div style="background: #f6f1f5; border-left: 4px solid #714b67; border-radius: 6px; padding: 14px 20px; margin: 24px 0">
+    <b>Part 2 of 2: it builds on part 1.</b> This module needs
+    <a href="https://apps.odoo.com/apps/modules/19.0/real_estate_eg" target="_blank" rel="noopener">Real Estate Installments (Egypt)</a>
+    (<code>real_estate_eg</code>: contracts, schedules, collections). The Odoo Apps
+    download of this page already contains it, so one download is enough. The backend works
+    without this portal.
+  </div>
+
+  <h3 style="color: #714b67; margin-top: 36px">What your customers get</h3>
+  <div class="row" style="margin-top: 12px">
+    <div class="col-md-6" style="margin-bottom: 16px"><div style="border: 1px solid #e6dfe4; border-radius: 8px; padding: 14px 18px; height: 100%">
+      <b>Find a unit.</b><br />Available units with photos and project banners; filter by type, bedrooms and top price, sort by price.</div></div>
+    <div class="col-md-6" style="margin-bottom: 16px"><div style="border: 1px solid #e6dfe4; border-radius: 8px; padding: 14px 18px; height: 100%">
+      <b>A page for every unit.</b><br />Gallery, floor plan, facts, and the payment plans of the project worked out on this unit's price.</div></div>
+    <div class="col-md-6" style="margin-bottom: 16px"><div style="border: 1px solid #e6dfe4; border-radius: 8px; padding: 14px 18px; height: 100%">
+      <b>Ask for a reservation.</b><br />A short form with a checked national ID. Nothing is paid and nothing is promised until the sales agent confirms.</div></div>
+    <div class="col-md-6" style="margin-bottom: 16px"><div style="border: 1px solid #e6dfe4; border-radius: 8px; padding: 14px 18px; height: 100%">
+      <b>Follow the reservation.</b><br />Requested, agent confirmed, reserved, contract &mdash; every step with its date and what comes next.</div></div>
+    <div class="col-md-6" style="margin-bottom: 16px"><div style="border: 1px solid #e6dfe4; border-radius: 8px; padding: 14px 18px; height: 100%">
+      <b>Follow the contract.</b><br />What was paid against the price, what is left, the next payment, and the schedule line by line. Overdue lines are marked.</div></div>
+    <div class="col-md-6" style="margin-bottom: 16px"><div style="border: 1px solid #e6dfe4; border-radius: 8px; padding: 14px 18px; height: 100%">
+      <b>Arabic or English.</b><br />A language button in the header; pages and API answers use the customer's language, right to left included.</div></div>
+  </div>
+
+  <h3 style="color: #714b67; margin-top: 36px">For your team</h3>
+  <ul>
+    <li>Managers add photos, a floor plan, a project description and the plans each project is sold with, on the project and unit forms (tab <i>Customer Portal</i>).</li>
+    <li>A request goes to the project's sales agent as a to-do, in the agent's language. The agent confirms it, the unit goes on hold, and the existing reservation flow of <code>real_estate_eg</code> takes over.</li>
+    <li>Customers see only their own records. Staff notes and collections figures never reach the portal.</li>
+  </ul>
+
+  <div class="row" style="margin-top: 24px">
+    <div class="col-md-6" style="margin-bottom: 20px">
+      <img src="portal_unit_page.png" alt="A unit page" class="img-fluid" style="border: 1px solid #e6dfe4; border-radius: 6px" />
+      <p style="font-size: 13px; color: #6d6069; margin-top: 6px">A unit page: photos, facts and the plans worked out on its price.</p>
+    </div>
+    <div class="col-md-6" style="margin-bottom: 20px">
+      <img src="portal_reservation.png" alt="A reservation page" class="img-fluid" style="border: 1px solid #e6dfe4; border-radius: 6px" />
+      <p style="font-size: 13px; color: #6d6069; margin-top: 6px">The reservation page: every step reached, with dates.</p>
+    </div>
+    <div class="col-md-6" style="margin-bottom: 20px">
+      <img src="portal_contract.png" alt="A contract page" class="img-fluid" style="border: 1px solid #e6dfe4; border-radius: 6px" />
+      <p style="font-size: 13px; color: #6d6069; margin-top: 6px">The contract page: paid, what is left, the next payment.</p>
+    </div>
+    <div class="col-md-6" style="margin-bottom: 20px">
+      <img src="portal_arabic.png" alt="The portal in Arabic" class="img-fluid" style="border: 1px solid #e6dfe4; border-radius: 6px" />
+      <p style="font-size: 13px; color: #6d6069; margin-top: 6px">The same portal in Arabic, right to left.</p>
+    </div>
+  </div>
+
+  <h3 style="color: #714b67; margin-top: 36px">The REST API</h3>
+  <p>
+    Everything the pages do is available under <code>/api/v1/</code>: units, reservation requests,
+    the customer's reservations, contracts and installments. Customers call it with an Odoo API
+    key; every read goes through Odoo's access rights and record rules. JSON errors, pagination,
+    and an OpenAPI description at <code>/api/v1/openapi.json</code>.
+  </p>
+  <pre style="background: #2b2329; color: #f6f1f5; border-radius: 6px; padding: 14px 18px; font-size: 13px">curl -H "Authorization: Bearer &lt;key&gt;" https://your-odoo/api/v1/units</pre>
+
+  <h3 style="color: #714b67; margin-top: 36px">Setup</h3>
+  <ol>
+    <li>Install <code>real_estate_eg</code> and configure it (accounts, plans) as in its page. This module installs on top.</li>
+    <li>Give each customer an Odoo <b>portal user</b> linked to their contact. They sign in at <code>/my</code> and open <i>Real Estate</i>.</li>
+    <li>On each project, add photos, a description and the plans it is sold with; on each unit, a floor plan (tab <i>Customer Portal</i>).</li>
+    <li>For the API: in <i>Settings &rarr; General Settings</i> turn on <i>Customers can generate API Keys</i>. Customers then make a key on their <code>/my/security</code> page.</li>
+    <li>Install an Arabic language (Settings &rarr; Languages) so the language button appears.</li>
+  </ol>
+
+  <h3 style="color: #714b67; margin-top: 36px">Requirements</h3>
+  <ul>
+    <li>Odoo 19.0 Community. Depends on <code>real_estate_eg</code> and <code>portal</code>.</li>
+    <li>No other Python packages.</li>
+  </ul>
+
+  <h3 style="color: #714b67; margin-top: 36px">Not in this version</h3>
+  <p>
+    Online payment (Fawry, Paymob, InstaPay), a contract link without login, login by mobile
+    number and one-time code, and multi-currency.
+  </p>
+
+  <div style="background: #f6f1f5; border-radius: 6px; padding: 18px 22px; margin: 36px 0 12px">
+    <h4 style="color: #714b67; margin-top: 0">About this module</h4>
+    <p style="margin-bottom: 8px">
+      A reference implementation built in the open, together with <code>real_estate_eg</code>:
+      a written business specification, reviewed pull requests, and 53 automated tests in this
+      module run as portal customers and staff, never as admin. <b>It has not been run at a
+      real company.</b> The demo developer, <i>Nile Heights Developments</i>, and its customers
+      are invented.
+    </p>
+    <p style="margin-bottom: 0">
+      Source, issues and the full specification:
+      <a href="https://github.com/MAbdallaDev/odoo-real-estate-eg" target="_blank" rel="noopener">github.com/MAbdallaDev/odoo-real-estate-eg</a>.
+      The backend: <a href="https://apps.odoo.com/apps/modules/19.0/real_estate_eg" target="_blank" rel="noopener">Real Estate Installments (Egypt)</a>.
+    </p>
+  </div>
+</section>

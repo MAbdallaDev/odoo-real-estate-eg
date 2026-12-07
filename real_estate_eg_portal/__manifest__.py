@@ -2,8 +2,10 @@
     "name": "Real Estate Installments (Egypt): Customer Portal",
     "summary": "Customer portal pages and REST API: available units, reservation "
     "requests, their contracts and installments",
-    "version": "19.0.1.3.1",
+    "version": "19.0.1.3.2",
     "category": "Real Estate",
+    # Odoo Apps listing cover; the page is static/description/index.html.
+    "images": ["static/description/cover.png"],
     "license": "LGPL-3",
     "author": "Mostafa Abdallah",
     "website": "https://github.com/MAbdallaDev/odoo-real-estate-eg",

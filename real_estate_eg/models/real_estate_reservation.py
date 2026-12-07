@@ -275,10 +275,13 @@ class RealEstateReservation(models.Model):
 
     def _schedule_todo(self):
         for reservation in self.filtered("user_id"):
+            # The to-do is for the agent: write it in the agent's language, not
+            # in the language of whoever made the request.
+            agent_env = reservation.with_context(lang=reservation.user_id.lang).env
             reservation.activity_schedule(
                 "mail.mail_activity_data_todo",
                 user_id=reservation.user_id.id,
-                summary=self.env._("New reservation request"),
+                summary=agent_env._("New reservation request"),
             )
 
     def _check_write_rights(self, vals):

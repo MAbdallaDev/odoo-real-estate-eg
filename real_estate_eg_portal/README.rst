@@ -2,6 +2,9 @@
 Real Estate Installments (Egypt): Customer Portal
 =================================================
 
+Part 2 of 2 of *Real Estate Installments (Egypt)*: it needs ``real_estate_eg``, part 1
+(https://apps.odoo.com/apps/modules/19.0/real_estate_eg).
+
 Customer pages in Odoo's portal and a JSON REST API under ``/api/v1/`` for the customers of a developer that uses
 ``real_estate_eg``: they list the available units, ask for a reservation and
 follow their reservations, contracts and installments.
