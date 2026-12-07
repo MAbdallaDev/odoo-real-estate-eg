@@ -17,7 +17,7 @@ collections screens, post-dated cheques, a bilingual Arabic / English contract P
 a unit import from CSV or Excel, unit reservations (1.1), a full Arabic interface (1.1)
 and demo data for an invented developer.
 
-**Status:** 1.1.0. Setup, accounting configuration, demo logins, screenshots and the
+**Status:** 1.1.1. Setup, accounting configuration, demo logins, screenshots and the
 design notes are in the repository README:
 https://github.com/MAbdallaDev/odoo-real-estate-eg
 

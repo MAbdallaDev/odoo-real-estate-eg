@@ -6,6 +6,8 @@ numbering: `19.0.x.y.z` in the manifest, tagged `vx.y.z` in git.
 
 ## [Unreleased]
 
+## [1.1.1] - 2026-12-07
+
 ### Fixed
 
 - The "New reservation request" to-do is now written in the sales agent's language, not in the

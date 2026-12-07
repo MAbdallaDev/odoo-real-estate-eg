@@ -15,7 +15,7 @@ quarterly or monthly installments, a maintenance deposit at delivery, and late f
 anything overdue. Odoo has no concept of any of this, so every implementation partner
 rebuilds it. This module does it once, on top of standard Odoo accounting.
 
-> **Status: v1.1.0** — reservations, the customer portal and Arabic / right to left are released
+> **Status: v1.1.1** — reservations, the customer portal and Arabic / right to left are released
 > on top of v1.0. Every story shipped through a reviewed pull request, and `real_estate_eg` is
 > listed free on the
 > [Odoo Apps store](https://apps.odoo.com/apps/modules/19.0/real_estate_eg). See the
