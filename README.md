@@ -10,4 +10,4 @@ modules. It is rebuilt from `main` by `make release-apps`.
 
 Source, tests, documentation and issues: https://github.com/MAbdallaDev/odoo-real-estate-eg
 
-Built from `main` at `f1a9b5a`.
+Built from `main` at `58b0860`.
