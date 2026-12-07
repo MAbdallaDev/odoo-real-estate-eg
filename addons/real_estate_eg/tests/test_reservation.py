@@ -81,6 +81,15 @@ class TestReservation(RealEstateCommon):
         self.assertEqual(reservation.sudo().activity_ids.user_id, self.agent_a)
         self.assertEqual(self.unit_3br.state, "available")
 
+    def test_us_14_activity_is_in_the_agent_language(self):
+        """The to-do is for the agent: written in the agent's language, not in
+        the language of whoever made the request."""
+        self.env["res.lang"]._activate_lang("ar_001")
+        self.env["ir.module.module"]._load_module_terms(["real_estate_eg"], ["ar_001"])
+        self.agent_a.lang = "ar_001"
+        reservation = self._request()
+        self.assertEqual(reservation.sudo().activity_ids.summary, "طلب حجز جديد")
+
     def test_ac_14_1_request_refused_on_unit_not_available(self):
         self.create_contract(unit=self.unit_2br)  # draft: the unit is reserved
         with self.assertRaisesRegex(UserError, "not available"):
