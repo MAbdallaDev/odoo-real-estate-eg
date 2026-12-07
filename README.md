@@ -3,8 +3,8 @@
 [![CI](https://github.com/MAbdallaDev/odoo-real-estate-eg/actions/workflows/ci.yml/badge.svg)](https://github.com/MAbdallaDev/odoo-real-estate-eg/actions/workflows/ci.yml)
 [![Odoo 19.0](https://img.shields.io/badge/Odoo-19.0%20Community-714B67)](https://www.odoo.com/documentation/19.0/)
 [![License: LGPL-3](https://img.shields.io/badge/license-LGPL--3-blue)](LICENSE)
-[![Tests: 196](https://img.shields.io/badge/tests-196%20passing-brightgreen)](addons/real_estate_eg/tests/)
-[![Coverage: 97%](https://img.shields.io/badge/coverage-97%25-brightgreen)](#quality-gates)
+[![Tests: 201](https://img.shields.io/badge/tests-201%20passing-brightgreen)](addons/real_estate_eg/tests/)
+[![Coverage: 96%](https://img.shields.io/badge/coverage-96%25-brightgreen)](#quality-gates)
 [![Odoo Apps](https://img.shields.io/badge/Odoo%20Apps-free%20download-714B67)](https://apps.odoo.com/apps/modules/19.0/real_estate_eg)
 
 `real_estate_eg` is an Odoo 19 Community addon for Egyptian real-estate developers who sell
@@ -249,14 +249,15 @@ dashboard; until then the store keeps showing the previous release.
 
 ## Quality gates
 
-- **Tests** — 196 tests (143 in `real_estate_eg`, 53 in `real_estate_eg_portal`), all run as real
+- **Tests** — 201 tests (144 in `real_estate_eg`, 57 in `real_estate_eg_portal`), all run as real
   agent, manager, collections, accountant or portal users, never as admin, and never relying on
   demo data. `make test` fails if a test fails, if the log contains any `WARNING`, `ERROR` or
   `CRITICAL` line, or if no test of this module ran at all
   ([`scripts/check_odoo_log.sh`](scripts/check_odoo_log.sh)).
-- **Coverage** — 97 % of `real_estate_eg`'s 1,245 statements, measured on v1.1 with all 196 tests
-  (`make coverage`; the tests, the demo loader and the manifest are not counted). The portal addon
-  is not measured: `.coveragerc` covers `real_estate_eg` only.
+- **Coverage** — 96 % of the 1,797 statements in `real_estate_eg` (97 %) and
+  `real_estate_eg_portal` (95 %) together, measured at v1.1.1 with all 201 tests
+  (`make coverage`; the tests, the demo loaders and the manifests are not counted). It is a
+  local report: CI runs the tests but does not enforce a minimum.
 - **Traceability** — every user story `US-01`…`US-19` has at least one test naming it; a
   pre-commit hook ([`scripts/check_us_tests.sh`](scripts/check_us_tests.sh)) fails otherwise.
 - **Lint** — the OCA pre-commit stack, pinned to the versions OCA uses for Odoo 19: `ruff`,
