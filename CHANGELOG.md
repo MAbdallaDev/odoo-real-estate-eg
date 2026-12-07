@@ -8,6 +8,8 @@ numbering: `19.0.x.y.z` in the manifest, tagged `vx.y.z` in git.
 
 ### Changed
 
+- New v1.1 screenshots and demo GIF: in the README, and six screenshots on the Odoo Apps
+  store page.
 - Odoo Apps store page and module README now describe v1.1 (reservations, Arabic, the portal
   addon) and no longer list the portal as missing.
 - `make release-apps` now builds the `19.0` Odoo Apps branch with both modules,

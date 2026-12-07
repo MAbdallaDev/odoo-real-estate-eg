@@ -21,11 +21,19 @@ rebuilds it. This module does it once, on top of standard Odoo accounting.
 > [Odoo Apps store](https://apps.odoo.com/apps/modules/19.0/real_estate_eg). See the
 > [Roadmap](#roadmap) and the [changelog](CHANGELOG.md).
 
-![A 60-second click-through of the demo data](docs/images/demo.gif)
+![A 1-minute click-through of v1.1: reservations, the customer portal and Arabic](docs/images/demo-v1.1.gif)
 
-*A 60-second click-through of the demo data: a sales agent creates a contract and its
-schedule, the manager confirms it, then the collections screens, cheques, units, the import
-and the bilingual PDF. Built from real screenshots of `make demo`, one caption per screen.*
+*A 1-minute click-through of v1.1: a customer finds a unit in the portal and asks for it, the
+agent confirms, the manager marks it reserved and makes the contract, then the customer's
+contract page and the same screens in Arabic. Built from real screenshots of `make demo`,
+one caption per screen.*
+
+<details>
+<summary>The v1.0 click-through (contracts, collections, cheques, import, PDF)</summary>
+
+![A 60-second click-through of the v1 demo data](docs/images/demo.gif)
+
+</details>
 
 ## What v1 does
 
@@ -82,6 +90,21 @@ criteria, and the invented developer whose numbers become the demo data and test
 fixtures — is in [`docs/business-requirements.md`](docs/business-requirements.md).
 
 ## Screenshots
+
+### New in v1.1
+
+| | |
+|---|---|
+| ![The customer's home: next payment, her unit and open requests](docs/images/v11-portal-home.png) | ![A unit page: photos, facts and the plans worked out on its price](docs/images/v11-portal-unit-page.png) |
+| The customer's home: next payment, her unit and open requests | A unit page: photos, facts and the plans worked out on its price |
+| ![The agent confirms a request: the unit is on hold](docs/images/v11-agent-hold.png) | ![The customer's reservation page: every step reached](docs/images/v11-portal-reservation.png) |
+| The agent confirms a request: the unit is on hold | The customer's reservation page: every step reached |
+| ![A contract page: paid, what is left, the next payment](docs/images/v11-portal-contract.png) | ![The same portal in Arabic, right to left](docs/images/v11-arabic-portal.png) |
+| A contract page: paid, what is left, the next payment | The same portal in Arabic, right to left |
+| ![The contract page in Arabic](docs/images/v11-arabic-contract.png) | ![Staff screens in Arabic: fields, buttons and states](docs/images/v11-arabic-backend.png) |
+| The contract page in Arabic | Staff screens in Arabic: fields, buttons and states |
+
+### v1.0 (backend)
 
 | | |
 |---|---|
