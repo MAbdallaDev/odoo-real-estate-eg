@@ -1,13 +1,13 @@
 {
     "name": "Real Estate Installments (Egypt)",
     "summary": "Installment sales and collections for Egyptian real-estate developers",
-    "version": "19.0.1.1.0",
+    "version": "19.0.1.1.1",
     "category": "Real Estate",
     "license": "LGPL-3",
     "author": "Mostafa Abdallah",
     "website": "https://github.com/MAbdallaDev/odoo-real-estate-eg",
     # Odoo Apps listing cover; the page is static/description/index.html.
-    "images": ["static/description/contracts.png"],
+    "images": ["static/description/cover.png"],
     "depends": ["account", "mail"],
     # US-08: .xlsx import; already in Odoo's own requirements.
     "external_dependencies": {"python": ["openpyxl"]},
