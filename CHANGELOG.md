@@ -13,6 +13,10 @@ numbering: `19.0.x.y.z` in the manifest, tagged `vx.y.z` in git.
 
 ### Changed
 
+- Odoo Apps pages: a cover image for each app; the backend page is "part 1 of 2" and links to the
+  portal; a new store page for `real_estate_eg_portal` ("part 2 of 2") with its own cover,
+  screenshots and tour GIF; the backend page has a tour GIF, install steps and a support section.
+- `real_estate_eg_portal` 19.0.1.3.2: manifest `images` (cover) only, no code change.
 - New v1.1 screenshots and demo GIF: in the README, and six screenshots on the Odoo Apps
   store page.
 - Odoo Apps store page and module README now describe v1.1 (reservations, Arabic, the portal
